@@ -1,6 +1,6 @@
 # OMP Documenter user guide
 
-Version 2.0.0 · 26 November 2026
+Version 2.0.3 · 30 November 2026
 
 ## Contents
 
@@ -52,7 +52,7 @@ git --version
 Download `omp-documenter-install.sh` and `omp-documenter-uninstall.sh` from the `v2.0.2` release. The install wrapper verifies the installer checksum, installs into `~/.local/share/omp-documenter`, performs a no-script dependency install, approves only the pinned Tree-sitter packages, rebuilds native bindings, and links the package to the user OMP profile.
 
 ```bash
-curl -fLO https://github.com/Geeboh/omp-documenter/releases/download/v2.0.2/omp-documenter-install.sh
+curl -fLO https://github.com/Geeboh/omp-documenter/releases/download/v2.0.3/omp-documenter-install.sh
 chmod +x omp-documenter-install.sh
 ./omp-documenter-install.sh
 ```
@@ -68,12 +68,12 @@ Use `--fresh` only for deliberate replacement. Use `--dir /absolute/path` for a 
 Uninstall the package without touching project `.documenter` state:
 
 ```bash
-curl -fLO https://github.com/Geeboh/omp-documenter/releases/download/v2.0.2/omp-documenter-uninstall.sh
+curl -fLO https://github.com/Geeboh/omp-documenter/releases/download/v2.0.3/omp-documenter-uninstall.sh
 chmod +x omp-documenter-uninstall.sh
 ./omp-documenter-uninstall.sh
 ```
 
-For manual installation, use the self-contained `omp-documenter-2.0.2-install.mjs`, run the documented dependency setup, and link the result with `omp plugin link --scope=user /absolute/path/to/omp-documenter`.
+For manual installation, use the self-contained `omp-documenter-2.0.3-install.mjs`, run the documented dependency setup, and link the result with `omp plugin link --scope=user /absolute/path/to/omp-documenter`.
 
 Start a new OMP session from the repository root:
 
@@ -90,7 +90,7 @@ If you do not want a persistent plugin link, load the entire package directory f
 
 ```bash
 cd /path/to/your/project
-omp --extension "$HOME/.local/share/omp-documenter-2.0.1"
+omp --extension "$HOME/.local/share/omp-documenter"
 ```
 
 Use the package directory so OMP can discover the bundled skill. Loading only `src/index.js` is not the recommended installation method.

@@ -17,7 +17,7 @@ export function resolveRoot(cwd, requested = ".") {
 }
 
 export function workflowPrompt(mode, cwd) {
-  if (!["initial", "maintain", "wizard", "wizard-yolo"].includes(mode)) throw new Error("Mode must be initial, maintain or wizard.");
+  if (!["initial", "maintain", "overhaul", "wizard", "wizard-yolo"].includes(mode)) throw new Error("Mode must be initial, maintain, overhaul or wizard.");
   const wizard = mode === "wizard" || mode === "wizard-yolo";
   const skill = readFileSync(skillPath, "utf8");
   const instruction = mode === "wizard-yolo"
@@ -144,15 +144,19 @@ export default function documenter(pi) {
       const valid = new Set(["wizard", "initial", "maintain", "status", "check", "preview", "plan", "overhaul", "archive", "stage", "validate", "promote", "resume", "archives", "restore", "page", "style", "doctor", "details", "ocr"]);
       if (!valid.has(mode)) { ctx.ui.notify("Usage: /documenter wizard [yolo] | initial | maintain | status | check [--strict] | overhaul [options]", "info"); return; }
       try {
-        if (mode === "wizard" || mode === "initial" || mode === "maintain") {
+        if (mode === "wizard" || mode === "initial" || mode === "maintain" || mode === "overhaul") {
           let promptMode = mode;
+          let commandOptions = "";
           if (mode === "wizard" && words.length) {
             const variant = words.shift();
             if (variant !== "yolo" && variant !== "--yolo") throw new Error("Usage: /documenter wizard [yolo]");
             promptMode = "wizard-yolo";
+          } else if (mode === "overhaul" && words.length) {
+            commandOptions = `Complete the authorized overhaul with these command options: ${JSON.stringify(words)}.`;
           }
-          if (words.length) throw new Error(`Usage: /documenter ${mode}${mode === "wizard" ? " [yolo]" : ""} does not accept command options.`);
-          pi.sendUserMessage(workflowPrompt(promptMode, ctx.cwd), { attribution: "agent", ...(ctx.isIdle() ? {} : { deliverAs: "followUp" }) });
+          if (mode !== "overhaul" && words.length) throw new Error(`Usage: /documenter ${mode}${mode === "wizard" ? " [yolo]" : ""} does not accept command options.`);
+          const prompt = [workflowPrompt(promptMode, ctx.cwd), commandOptions].filter(Boolean).join("\n\n");
+          pi.sendUserMessage(prompt, { attribution: "agent", ...(ctx.isIdle() ? {} : { deliverAs: "followUp" }) });
           return;
         }
         if (mode === "ocr") {
