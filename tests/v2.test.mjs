@@ -38,6 +38,7 @@ test('v2 plan through promotion preserves exact staged bytes and generation iden
   const runId = planned.runId;
   const archived = runOperation('archive', { root, input: { runId } });
   assert.equal(archived.verified, true);
+  assert.ok(archived.stateEntries > 0);
   const content = '# API\n\nUse `answer`.\n';
   const staged = runOperation('stage', { root, input: { runId, pages: [{ path: 'docs/api/api.md', content }] } });
   assert.equal(staged.stagedFiles[0].sha256, sha256(content));
@@ -85,6 +86,10 @@ test('v2 ownership migration retires legacy hashes and checks accepted v2 pages'
     pages: [{ path: 'docs/documenter/guide.md', sha256: sha256('legacy'), updatedAt: new Date().toISOString() }],
   }));
   runOperation('plan', { root, input: { dest: 'docs/documenter', style: 'fresh' } });
+  const migratedConfig = JSON.parse(fs.readFileSync(path.join(root, '.documenter/config.json'), 'utf8'));
+  assert.equal(migratedConfig.schemaVersion, 2);
+  assert.equal(migratedConfig.version, undefined);
+  assert.ok(fs.existsSync(path.join(root, '.documenter/sets/default/config.json')));
   const accepted = runOperation('page', {
     root,
     input: { operation: 'accept', path: 'docs/documenter/guide.md', expectedSha256: sha256(current), reason: 'Migrate reviewed page ownership.' },
@@ -119,6 +124,17 @@ test('front-page manifest permits selected root entry pages during staging', t =
   assert.equal(staged.ok, true);
 });
 
+test('front-page all discovers component entry pages without scanning tooling', t => {
+  const root = fixture(t);
+  put(root, 'README.md', '# Root\n');
+  put(root, 'src/README.md', '# Source\n');
+  put(root, '.overhaul/documenter-v2/README.md', '# Pack\n');
+  const result = runOperation('preview', { root, input: { dest: 'docs/api', frontpage: 'all', style: 'fresh' } });
+  assert.ok(result.plan.scope.frontpages.includes('README.md'));
+  assert.ok(result.plan.scope.frontpages.includes('src/README.md'));
+  assert.equal(result.plan.scope.frontpages.some(page => page.startsWith('.overhaul/')), false);
+});
+
 test('resume reconciles a promotion checkpoint from observed live hashes', t => {
   const root = fixture(t);
   const planned = runOperation('plan', { root, input: { dest: 'docs/api', style: 'fresh' } });
@@ -141,8 +157,13 @@ test('restore requires live hashes and rejects non-document archive paths', t =>
   const pagePath = path.join(root, 'docs/documenter/guide.md');
   fs.writeFileSync(pagePath, '# Human edit\\n');
   assert.throws(() => runOperation('restore', { root, input: { archiveId: archived.archiveId } }), /expectedDocumentHashes/);
-  const restored = runOperation('restore', { root, input: { archiveId: archived.archiveId, expectedDocumentHashes: { 'docs/documenter/guide.md': sha256('# Human edit\\n') } } });
+  const archiveManifest = JSON.parse(fs.readFileSync(path.join(root, `.documenter/archives/${archived.archiveId}/manifest.json`), 'utf8'));
+  const expectedStateHashes = Object.fromEntries(archiveManifest.stateEntries.map(entry => [entry.path, sha256(fs.readFileSync(path.join(root, '.documenter', entry.path)))]));
+  const restored = runOperation('restore', { root, input: { archiveId: archived.archiveId, restoreState: true, expectedStateHashes, expectedDocumentHashes: { 'docs/documenter/guide.md': sha256('# Human edit\\n') } } });
   assert.equal(restored.ok, true);
+  assert.equal(restored.status, 'restored');
+  assert.ok(restored.runId);
+  assert.ok(restored.restoredState.length > 0);
   const manifestPath = path.join(root, `.documenter/archives/${archived.archiveId}/manifest.json`);
   const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
   manifest.entries[0].path = 'src/app.js';

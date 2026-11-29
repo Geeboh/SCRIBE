@@ -19,7 +19,7 @@
 
 OMP Documenter is an Oh My Pi extension package with an agent skill and a deterministic integrity engine. The agent investigates the repository and writes the explanation. The engine inventories files, checks evidence locations and hashes, tracks coverage, and protects existing documentation when pages are published.
 
-Documentation must be clear, consistent and user friendly. Every factual explanation must have sufficient evidence. Unknown facts remain visible, with their impact and a practical way to resolve them.
+Unknown facts remain visible, with their impact and a practical way to resolve them. This repository has also documented itself with OMP Documenter.
 
 ## Start here
 
@@ -43,6 +43,14 @@ Documentation must be clear, consistent and user friendly. Every factual explana
    /documenter initial
    ```
 
+For a guided run, use the wizard. It collects workflow, destination, style, front-page, checking, and optional project/release update choices before continuing:
+
+```text
+
+/documenter wizard
+```
+For autonomous defaults, use `/documenter wizard yolo`. It still collects required operational settings in one form, records autonomous decisions as `agent-yolo`, and does not wait for approval pauses.
+
 5. After code changes, run the maintenance workflow:
 
    ```text
@@ -50,6 +58,26 @@ Documentation must be clear, consistent and user friendly. Every factual explana
    ```
 
 The directory passed to `plugin link` must remain available. For a single session, load the package directory with `omp --extension /absolute/path/to/omp-documenter` instead.
+
+## Release install and uninstall
+
+Download the release wrappers. The install wrapper verifies the installer checksum, installs or upgrades an owned directory, approves only the four pinned Tree-sitter native scripts, rebuilds them, and links the package.
+
+```bash
+curl -fLO https://github.com/Geeboh/omp-documenter/releases/download/v2.0.2/omp-documenter-install.sh
+chmod +x omp-documenter-install.sh
+./omp-documenter-install.sh
+```
+
+Upgrade the existing default installation with the same command. Use `--fresh` only when replacing it deliberately. Use `--dir /absolute/path` for another installation location.
+
+Uninstall without touching project `.documenter` state:
+
+```bash
+curl -fLO https://github.com/Geeboh/omp-documenter/releases/download/v2.0.2/omp-documenter-uninstall.sh
+chmod +x omp-documenter-uninstall.sh
+./omp-documenter-uninstall.sh
+```
 
 ## What is included
 
@@ -67,6 +95,7 @@ The directory passed to `plugin link` must remain available. For a single sessio
 | Command in OMP | Result |
 | --- | --- |
 | `/documenter initial` | Inventory the repository, investigate components, fill missing documentation and report remaining gaps. |
+| `/documenter wizard` | Collect run choices in one form, then complete the selected documentation workflow and optional project/release updates. |
 | `/documenter maintain` | Compare the current repository with previous evidence, update safe-to-replace pages, preserve edited content and flag uncertainty. |
 | `/documenter status` | Recheck live files and show current coverage and attention items without changing state. |
 | `/documenter check` | Check mechanical integrity, stale records, page changes and supported local links. |
@@ -85,7 +114,7 @@ Parallel component reviews default to **automatic, with up to three workers plus
 
 ## Compatibility and v2 lifecycle
 
-Documenter 2.0.0 requires Node.js 22 or later. The current qualification run passes 88 tests on Node.js 24.22.3 and Bun 1.4.5, including real Xberg PDF/DOCX extraction, authenticated acquisition and local Tesseract OCR.
+Documenter 2.0.1 requires Node.js 22 or later. The current qualification run passes 105 tests on Node.js 24.22.3 and Bun 1.4.5, including real Xberg PDF/DOCX extraction, Tree-sitter symbol graphs, offline ranking evaluation and local Tesseract OCR.
 
 The v2 engine retains `scan`, `status`, `record`, `publish`, and `check`. It adds guarded `preview`, `plan`, `overhaul`, `archive`, `stage`, `validate`, `promote`, `resume`, `archives`, `restore`, `page`, `style`, `doctor`, `details`, and `ocr` actions. Use the repository-relative lifecycle documented in [the user guide](../../docs/USER-GUIDE.md) and [the documentation-set reference](../../docs/DOCUMENTATION-SET.md).
 
@@ -150,29 +179,27 @@ omp --version
 git --version
 ```
 
-### Install from the self-contained installer
+### Install or upgrade from the release wrappers
 
-The distribution includes `omp-documenter-2.0.0-install.mjs`. It contains the package files and their hashes. It writes to a new directory, verifies the contents, and does not contact the network or change OMP settings.
-
-Run this from the directory where you downloaded the installer:
+Download `omp-documenter-install.sh` and `omp-documenter-uninstall.sh` from the `v2.0.2` release. The install wrapper verifies the installer checksum, installs or upgrades an owned directory, performs a no-script dependency install, approves only the pinned Tree-sitter packages, rebuilds native bindings, and links OMP.
 
 ```bash
-node ./omp-documenter-2.0.0-install.mjs "$HOME/.local/share/omp-documenter-2.0.0"
+curl -fLO https://github.com/Geeboh/omp-documenter/releases/download/v2.0.2/omp-documenter-install.sh
+chmod +x omp-documenter-install.sh
+./omp-documenter-install.sh
 ```
 
-After installation, install the pinned runtime dependency before linking:
+Run the same command to upgrade the default installation. Use `--fresh` only for deliberate replacement. Use `--dir /absolute/path` for another location.
+
+Uninstall the package without touching project `.documenter` state:
 
 ```bash
-cd "$HOME/.local/share/omp-documenter-2.0.0"
-npm install --omit=dev
+curl -fLO https://github.com/Geeboh/omp-documenter/releases/download/v2.0.2/omp-documenter-uninstall.sh
+chmod +x omp-documenter-uninstall.sh
+./omp-documenter-uninstall.sh
 ```
 
-
-Link the package to OMP:
-
-```bash
-omp plugin link "$HOME/.local/share/omp-documenter-2.0.0"
-```
+For manual installation, use the self-contained `omp-documenter-2.0.2-install.mjs`, then run `npm install --omit=dev --ignore-scripts`, approve the four pinned Tree-sitter packages with `npm install-scripts approve`, run `npm rebuild`, and link with `omp plugin link`.
 
 Start a new OMP session from the repository root:
 
@@ -189,7 +216,7 @@ If you do not want a persistent plugin link, load the entire package directory f
 
 ```bash
 cd /path/to/your/project
-omp --extension "$HOME/.local/share/omp-documenter-2.0.0"
+omp --extension "$HOME/.local/share/omp-documenter-2.0.1"
 ```
 
 Use the package directory so OMP can discover the bundled skill. Loading only `src/index.js` is not the recommended installation method.
@@ -218,6 +245,18 @@ Documenter should continue through the following work without pausing merely bec
 8. Rescan after publication to obtain current page hashes, confirm the source snapshot is unchanged, then record reviews and evidence against that analysis snapshot.
 9. Check links, freshness, coverage, clarity and unresolved issues.
 10. Report the outcome and the exact remaining gaps.
+
+### Run the guided wizard
+
+Use the wizard when you want one prompt to collect run settings before the agent starts the full workflow:
+
+```text
+/documenter wizard
+```
+
+The form asks for the workflow (`initial`, `maintain`, or `overhaul`), documentation destination, style and front-page choices, strict checking, and whether to update project and release material. The agent continues through inventory, review, publication, evidence recording, and checks without pausing at stage boundaries. It updates project or release material only when selected and still preserves protected human-written pages.
+
+For autonomous defaults, run `/documenter wizard yolo`. It keeps the required settings form, records unspecified choices with actor `agent-yolo`, and does not wait for approval pauses. This mode does not expand the requested scope or treat autonomous decisions as user approval.
 
 ### Default chapter structure
 
