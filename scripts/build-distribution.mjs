@@ -79,7 +79,7 @@ try {
       fs.writeFileSync(absolute, Buffer.from(file.base64, "base64"), { flag: "wx", mode: file.mode });
       if (hash(fs.readFileSync(absolute)) !== file.sha256) throw new Error("Installed content check failed: " + file.path);
     }
-    fs.writeFileSync(path.join(destination, ".omp-documenter-install.json"), JSON.stringify({ schemaVersion: 1, package: distribution.name, version: distribution.version, managedBy: "omp-documenter-installer" }) + "\n", { flag: "wx", mode: 0o600 });
+    fs.writeFileSync(path.join(destination, ".omp-documenter-install.json"), JSON.stringify({ schemaVersion: 1, package: distribution.name, version: distribution.version, managedBy: "omp-documenter-installer" }) + "\\n", { flag: "wx", mode: 0o600 });
     process.stdout.write("Installed OMP Documenter " + distribution.version + " (" + (distribution.files.length + 1) + " files) in:\n" + destination + "\n\nNext: run omp plugin link with this directory as its argument, then start OMP in your project and run /documenter initial.\n");
   }
 } catch (error) {
