@@ -111,18 +111,18 @@ Parallel component reviews default to **automatic, with up to three workers plus
 
 ## Read next
 
-- [User guide](USER-GUIDE.md): installation, initial runs, maintenance, configuration and recovery.
-- [Architecture and recommendations](ARCHITECTURE.md): responsibilities, evidence model, parallel work and tradeoffs.
-- [Engine reference](ENGINE.md): exact CLI and JSON contracts.
-- [Validation and limits](VALIDATION.md): what has been checked and what needs a real OMP host.
-- [Roadmap](ROADMAP.md): useful next improvements, in priority order.
-- [Agent skill](../skills/omp-documenter/SKILL.md): the instructions OMP follows.
+- [User guide](../../../code/helpers/omp-documenter-v2/docs/USER-GUIDE.md): installation, initial runs, maintenance, configuration and recovery.
+- [Architecture and recommendations](../../../code/helpers/omp-documenter-v2/docs/ARCHITECTURE.md): responsibilities, evidence model, parallel work and tradeoffs.
+- [Engine reference](../../../code/helpers/omp-documenter-v2/docs/ENGINE.md): exact CLI and JSON contracts.
+- [Validation and limits](../../../code/helpers/omp-documenter-v2/docs/VALIDATION.md): what has been checked and what needs a real OMP host.
+- [Roadmap](../../../code/helpers/omp-documenter-v2/docs/ROADMAP.md): useful next improvements, in priority order.
+- [Agent skill](../../../code/helpers/omp-documenter-v2/skills/omp-documenter/SKILL.md): the instructions OMP follows.
 
 ## Compatibility and v2 lifecycle
 
 Documenter 2.0.1 requires Node.js 22 or later. The current qualification run passes 105 tests on Node.js 24.22.3 and Bun 1.4.5, including real Xberg PDF/DOCX extraction, Tree-sitter symbol graphs, offline ranking evaluation and local Tesseract OCR.
 
-The v2 engine retains `scan`, `status`, `record`, `publish`, and `check`. It adds guarded `preview`, `plan`, `overhaul`, `archive`, `stage`, `validate`, `promote`, `resume`, `archives`, `restore`, `page`, `style`, `doctor`, `details`, and `ocr` actions. Use the repository-relative lifecycle documented in [the user guide](USER-GUIDE.md) and [the documentation-set reference](DOCUMENTATION-SET.md).
+The v2 engine retains `scan`, `status`, `record`, `publish`, and `check`. It adds guarded `preview`, `plan`, `overhaul`, `archive`, `stage`, `validate`, `promote`, `resume`, `archives`, `restore`, `page`, `style`, `doctor`, `details`, and `ocr` actions. Use the repository-relative lifecycle documented in [the user guide](../../../code/helpers/omp-documenter-v2/docs/USER-GUIDE.md) and [the documentation-set reference](../../../code/helpers/omp-documenter-v2/docs/DOCUMENTATION-SET.md).
 
 External output, semantic search, automatic section merging and proprietary providers remain unsupported core capabilities. PDF and DOCX style sources are qualified through pinned `@xberg-io/xberg` 1.5.4. Generic authenticated acquisition is origin-scoped and rejects login pages, redirects and rejected credentials. `tessdata_best`, visual layout fidelity and named-provider login remain unqualified.
 Local OCR uses the installed Xberg Tesseract backend. `ocr status`, `ocr doctor`, `ocr models list`, `ocr models verify` and `ocr test` expose readiness and receipts. Model downloads are not automatic.
@@ -172,7 +172,7 @@ Documenter’s core engine has one pinned runtime dependency, `@xberg-io/xberg` 
 
 ### Prerequisites
 
-- An existing OMP installation supporting the extension interfaces listed in [validation](VALIDATION.md).
+- An existing OMP installation supporting the extension interfaces listed in [validation](../../../code/helpers/omp-documenter-v2/docs/VALIDATION.md).
 - Node.js 22 or later for the supplied installer, standalone CLI and package tests.
 - Read access to the repository, and write access to the chosen documentation and state directories.
 - Git available on `PATH` when the target is a Git repository. Non-Git folders are supported with a filesystem inventory.
@@ -437,7 +437,7 @@ Exit codes:
 | `1` | Invalid input, unavailable paths, malformed state or another execution error. |
 | `2` | A check did not satisfy its criteria, or publication encountered a protected-content conflict. |
 
-See [engine reference](ENGINE.md) for `record` and `publish` payloads. Batch related review records to reduce repeated full-inventory scans.
+See [engine reference](../../../code/helpers/omp-documenter-v2/docs/ENGINE.md) for `record` and `publish` payloads. Batch related review records to reduce repeated full-inventory scans.
 
 ## 10. Git workflow
 
@@ -1101,7 +1101,7 @@ This small exercise is evidence that the skill can follow the workflow on a real
 
 ## OMP API evidence
 
-The adapter follows current upstream documentation for an extension factory, `omp.extensions`, conventional sibling skills, command/tool registration, injected `pi.zod`, `sendUserMessage` scheduling and `isError` results. Relevant source links are listed in [architecture](ARCHITECTURE.md#upstream-references).
+The adapter follows current upstream documentation for an extension factory, `omp.extensions`, conventional sibling skills, command/tool registration, injected `pi.zod`, `sendUserMessage` scheduling and `isError` results. Relevant source links are listed in [architecture](../../../code/helpers/omp-documenter-v2/docs/ARCHITECTURE.md#upstream-references).
 
 The adapter's mock-host tests are supplemented by live OMP 19.2.1 extension loading and read/write tool invocations. An unrelated auto-loaded plugin reports an API compatibility error; busy scheduling, approval prompts, and worker fallback remain unqualified. Bun 1.4.5 is qualified for the product suite.
 The isolated OMP launcher returned public OCR `status` and `doctor` reports and a live `documenter_inspect status` tool result in JSON mode using the repository-local fixture. Normal-profile scheduling, approval prompts, worker fallback and unrelated-plugin compatibility remain partial.
@@ -1152,7 +1152,7 @@ The output path must not already exist. The build includes code, skill reference
 
 ## Implemented foundation
 
-The initial package combines a reusable OMP skill, explicit commands, automatic worker guidance, repository inventory, evidence records, coverage reporting, unknown tracking and protected whole-page publishing. Read [validation](VALIDATION.md) for actual test evidence and integration limits.
+The initial package combines a reusable OMP skill, explicit commands, automatic worker guidance, repository inventory, evidence records, coverage reporting, unknown tracking and protected whole-page publishing. Read [validation](../../../code/helpers/omp-documenter-v2/docs/VALIDATION.md) for actual test evidence and integration limits.
 
 ## Completed roadmap increments
 
