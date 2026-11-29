@@ -38,9 +38,9 @@ For autonomous defaults, use `/documenter wizard yolo`. It still collects requir
 
 The directory passed to `plugin link` must remain available. For a single session, load the package directory with `omp --extension /absolute/path/to/omp-documenter` instead.
 
-## Release install and uninstall
+## Release install, update, and uninstall
 
-Download the release wrappers. The install wrapper verifies the installer checksum, installs or upgrades an owned directory, approves only the four pinned Tree-sitter native scripts, rebuilds them, and links the package.
+Download the release wrappers. The install wrapper verifies the installer checksum, installs into `~/.local/share/omp-documenter`, approves only the four pinned Tree-sitter native scripts, rebuilds them, and links the package to the user OMP profile.
 
 ```bash
 curl -fLO https://github.com/Geeboh/omp-documenter/releases/download/v2.0.2/omp-documenter-install.sh
@@ -48,7 +48,13 @@ chmod +x omp-documenter-install.sh
 ./omp-documenter-install.sh
 ```
 
-Upgrade the existing default installation with the same command. Use `--fresh` only when replacing it deliberately. Use `--dir /absolute/path` for another installation location.
+Update the existing installation explicitly:
+
+```bash
+./omp-documenter-install.sh --update
+```
+
+Use `--fresh` only to replace an owned installation deliberately. Use `--dir /absolute/path` for a separate installation. The wrapper migrates an owned versioned installation to the stable directory.
 
 Uninstall without touching project `.documenter` state:
 

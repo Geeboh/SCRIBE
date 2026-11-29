@@ -4,18 +4,20 @@ set -euo pipefail
 VERSION='2.0.2'
 PACKAGE='omp-documenter'
 BASE_URL="${DOCUMENTER_RELEASE_BASE_URL:-https://github.com/Geeboh/omp-documenter/releases/download/v${VERSION}}"
-DEFAULT_DIR="${HOME}/.local/share/omp-documenter-${VERSION}"
-LEGACY_DIR="${HOME}/.local/share/omp-documenter-2.0.1"
+DEFAULT_DIR="${HOME}/.local/share/omp-documenter"
+LEGACY_DIRS=("${HOME}/.local/share/omp-documenter-${VERSION}" "${HOME}/.local/share/omp-documenter-2.0.1")
 DEST="$DEFAULT_DIR"
 FRESH=0
+UPDATE=0
 
 usage() {
   cat <<'EOF'
-Usage: omp-documenter-install.sh [--dir PATH] [--fresh]
+Usage: omp-documenter-install.sh [--update|--fresh] [--dir PATH]
 
-Installs a fresh copy or upgrades an existing owned OMP Documenter 2.0.0
-directory. It approves only the four pinned Tree-sitter native install
-scripts before npm install, then rebuilds them and links the package to OMP.
+Installs or updates OMP Documenter in the stable user directory
+`~/.local/share/omp-documenter`. It migrates owned versioned installs,
+refuses unmanaged paths, approves only four pinned Tree-sitter native install
+scripts, rebuilds them, and links the package to the user OMP profile.
 EOF
 }
 
@@ -26,7 +28,12 @@ while (($#)); do
       DEST=$2
       shift 2
       ;;
+    --update)
+      UPDATE=1
+      shift
+      ;;
     --fresh)
+      [[ "$FRESH" == 0 ]] || { echo '--fresh specified more than once' >&2; exit 2; }
       FRESH=1
       shift
       ;;
@@ -41,6 +48,10 @@ while (($#)); do
       ;;
   esac
 done
+if [[ "$UPDATE" == 1 && "$FRESH" == 1 ]]; then
+  echo '--update and --fresh are mutually exclusive' >&2
+  exit 2
+fi
 
 command -v curl >/dev/null || { echo 'curl is required' >&2; exit 1; }
 command -v node >/dev/null || { echo 'Node.js 22 or later is required' >&2; exit 1; }
@@ -48,23 +59,24 @@ command -v npm >/dev/null || { echo 'npm is required' >&2; exit 1; }
 command -v omp >/dev/null || { echo 'OMP is required' >&2; exit 1; }
 node -e 'if (Number(process.versions.node.split(".")[0]) < 22) process.exit(1)' || { echo 'Node.js 22 or later is required' >&2; exit 1; }
 
-owned_version() {
+owned_package() {
   [[ -f "$1/package.json" ]] || return 1
-  node -e 'const p=require(process.argv[1]); if(p.name!=="omp-documenter" || p.version!==process.argv[2]) process.exit(1)' "$1/package.json" "$2"
+  node -e 'const p=require(process.argv[1]); if(p.name!=="omp-documenter" || !/^[0-9]+\.[0-9]+\.[0-9]+/.test(p.version)) process.exit(1)' "$1/package.json"
 }
 
-owned_destination() {
-  owned_version "$1" "$VERSION"
-}
-
-if [[ -e "$DEST" ]] && ! owned_destination "$DEST"; then
+if [[ -e "$DEST" ]] && ! owned_package "$DEST"; then
   echo "Refusing an unmanaged destination: $DEST" >&2
   exit 1
 fi
 LEGACY_SOURCE=''
-if [[ "$DEST" == "$DEFAULT_DIR" && ! -e "$DEST" && -e "$LEGACY_DIR" ]]; then
-  owned_version "$LEGACY_DIR" '2.0.1' || { echo "Refusing unmanaged legacy installation: $LEGACY_DIR" >&2; exit 1; }
-  LEGACY_SOURCE="$LEGACY_DIR"
+if [[ "$DEST" == "$DEFAULT_DIR" && ! -e "$DEST" ]]; then
+  for candidate in "${LEGACY_DIRS[@]}"; do
+    if [[ -e "$candidate" ]]; then
+      owned_package "$candidate" || { echo "Refusing unmanaged legacy installation: $candidate" >&2; exit 1; }
+      LEGACY_SOURCE="$candidate"
+      break
+    fi
+  done
 fi
 
 work=$(mktemp -d "${TMPDIR:-/tmp}/omp-documenter-install.XXXXXX")
@@ -113,16 +125,20 @@ if [[ "$upgrade" == 1 ]]; then
   mv "$old" "$backup"
   mv "$staging" "$DEST"
   staging="$DEST"
-  if ! omp plugin link "$DEST"; then
+  if ! omp plugin link --scope=user "$DEST"; then
     rm -rf -- "$DEST"
     mv "$backup" "$old"
-    omp plugin link "$old" >/dev/null 2>&1 || true
+    omp plugin link --scope=user "$old" >/dev/null 2>&1 || true
     exit 1
   fi
   rm -rf -- "$backup"
 else
-  omp plugin link "$DEST"
+  omp plugin link --scope=user "$DEST"
 fi
 
-printf 'Installed OMP Documenter %s at %s\n' "$VERSION" "$DEST"
+if [[ "$upgrade" == 1 ]]; then
+  printf 'Updated OMP Documenter %s at %s\n' "$VERSION" "$DEST"
+else
+  printf 'Installed OMP Documenter %s at %s\n' "$VERSION" "$DEST"
+fi
 printf 'Run a new OMP session, then use /documenter status.\n'

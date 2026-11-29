@@ -59,9 +59,9 @@ For autonomous defaults, use `/documenter wizard yolo`. It still collects requir
 
 The directory passed to `plugin link` must remain available. For a single session, load the package directory with `omp --extension /absolute/path/to/omp-documenter` instead.
 
-## Release install and uninstall
+## Release install, update, and uninstall
 
-Download the release wrappers. The install wrapper verifies the installer checksum, installs or upgrades an owned directory, approves only the four pinned Tree-sitter native scripts, rebuilds them, and links the package.
+Download the release wrappers. The install wrapper verifies the installer checksum, installs into `~/.local/share/omp-documenter`, approves only the four pinned Tree-sitter native scripts, rebuilds them, and links the package to the user OMP profile.
 
 ```bash
 curl -fLO https://github.com/Geeboh/omp-documenter/releases/download/v2.0.2/omp-documenter-install.sh
@@ -69,7 +69,13 @@ chmod +x omp-documenter-install.sh
 ./omp-documenter-install.sh
 ```
 
-Upgrade the existing default installation with the same command. Use `--fresh` only when replacing it deliberately. Use `--dir /absolute/path` for another installation location.
+Update the existing installation explicitly:
+
+```bash
+./omp-documenter-install.sh --update
+```
+
+Use `--fresh` only to replace an owned installation deliberately. Use `--dir /absolute/path` for a separate installation. The wrapper migrates an owned versioned installation to the stable directory.
 
 Uninstall without touching project `.documenter` state:
 
@@ -105,18 +111,18 @@ Parallel component reviews default to **automatic, with up to three workers plus
 
 ## Read next
 
-- [User guide](../../docs/USER-GUIDE.md): installation, initial runs, maintenance, configuration and recovery.
-- [Architecture and recommendations](../../docs/ARCHITECTURE.md): responsibilities, evidence model, parallel work and tradeoffs.
-- [Engine reference](../../docs/ENGINE.md): exact CLI and JSON contracts.
-- [Validation and limits](../../docs/VALIDATION.md): what has been checked and what needs a real OMP host.
-- [Roadmap](../../docs/ROADMAP.md): useful next improvements, in priority order.
-- [Agent skill](../../skills/omp-documenter/SKILL.md): the instructions OMP follows.
+- [User guide](USER-GUIDE.md): installation, initial runs, maintenance, configuration and recovery.
+- [Architecture and recommendations](ARCHITECTURE.md): responsibilities, evidence model, parallel work and tradeoffs.
+- [Engine reference](ENGINE.md): exact CLI and JSON contracts.
+- [Validation and limits](VALIDATION.md): what has been checked and what needs a real OMP host.
+- [Roadmap](ROADMAP.md): useful next improvements, in priority order.
+- [Agent skill](../skills/omp-documenter/SKILL.md): the instructions OMP follows.
 
 ## Compatibility and v2 lifecycle
 
 Documenter 2.0.1 requires Node.js 22 or later. The current qualification run passes 105 tests on Node.js 24.22.3 and Bun 1.4.5, including real Xberg PDF/DOCX extraction, Tree-sitter symbol graphs, offline ranking evaluation and local Tesseract OCR.
 
-The v2 engine retains `scan`, `status`, `record`, `publish`, and `check`. It adds guarded `preview`, `plan`, `overhaul`, `archive`, `stage`, `validate`, `promote`, `resume`, `archives`, `restore`, `page`, `style`, `doctor`, `details`, and `ocr` actions. Use the repository-relative lifecycle documented in [the user guide](../../docs/USER-GUIDE.md) and [the documentation-set reference](../../docs/DOCUMENTATION-SET.md).
+The v2 engine retains `scan`, `status`, `record`, `publish`, and `check`. It adds guarded `preview`, `plan`, `overhaul`, `archive`, `stage`, `validate`, `promote`, `resume`, `archives`, `restore`, `page`, `style`, `doctor`, `details`, and `ocr` actions. Use the repository-relative lifecycle documented in [the user guide](USER-GUIDE.md) and [the documentation-set reference](DOCUMENTATION-SET.md).
 
 External output, semantic search, automatic section merging and proprietary providers remain unsupported core capabilities. PDF and DOCX style sources are qualified through pinned `@xberg-io/xberg` 1.5.4. Generic authenticated acquisition is origin-scoped and rejects login pages, redirects and rejected credentials. `tessdata_best`, visual layout fidelity and named-provider login remain unqualified.
 Local OCR uses the installed Xberg Tesseract backend. `ocr status`, `ocr doctor`, `ocr models list`, `ocr models verify` and `ocr test` expose readiness and receipts. Model downloads are not automatic.
@@ -166,7 +172,7 @@ Documenter’s core engine has one pinned runtime dependency, `@xberg-io/xberg` 
 
 ### Prerequisites
 
-- An existing OMP installation supporting the extension interfaces listed in [validation](../../docs/VALIDATION.md).
+- An existing OMP installation supporting the extension interfaces listed in [validation](VALIDATION.md).
 - Node.js 22 or later for the supplied installer, standalone CLI and package tests.
 - Read access to the repository, and write access to the chosen documentation and state directories.
 - Git available on `PATH` when the target is a Git repository. Non-Git folders are supported with a filesystem inventory.
@@ -179,9 +185,9 @@ omp --version
 git --version
 ```
 
-### Install or upgrade from the release wrappers
+### Install, update, or uninstall release wrappers
 
-Download `omp-documenter-install.sh` and `omp-documenter-uninstall.sh` from the `v2.0.2` release. The install wrapper verifies the installer checksum, installs or upgrades an owned directory, performs a no-script dependency install, approves only the pinned Tree-sitter packages, rebuilds native bindings, and links OMP.
+Download `omp-documenter-install.sh` and `omp-documenter-uninstall.sh` from the `v2.0.2` release. The install wrapper verifies the installer checksum, installs into `~/.local/share/omp-documenter`, performs a no-script dependency install, approves only the pinned Tree-sitter packages, rebuilds native bindings, and links the package to the user OMP profile.
 
 ```bash
 curl -fLO https://github.com/Geeboh/omp-documenter/releases/download/v2.0.2/omp-documenter-install.sh
@@ -189,7 +195,13 @@ chmod +x omp-documenter-install.sh
 ./omp-documenter-install.sh
 ```
 
-Run the same command to upgrade the default installation. Use `--fresh` only for deliberate replacement. Use `--dir /absolute/path` for another location.
+Update the existing installation:
+
+```bash
+./omp-documenter-install.sh --update
+```
+
+Use `--fresh` only for deliberate replacement. Use `--dir /absolute/path` for a separate installation. The wrapper migrates an owned versioned installation to the stable directory.
 
 Uninstall the package without touching project `.documenter` state:
 
@@ -199,7 +211,7 @@ chmod +x omp-documenter-uninstall.sh
 ./omp-documenter-uninstall.sh
 ```
 
-For manual installation, use the self-contained `omp-documenter-2.0.2-install.mjs`, then run `npm install --omit=dev --ignore-scripts`, approve the four pinned Tree-sitter packages with `npm install-scripts approve`, run `npm rebuild`, and link with `omp plugin link`.
+For manual installation, use the self-contained `omp-documenter-2.0.2-install.mjs`, run the documented dependency setup, and link the result with `omp plugin link --scope=user /absolute/path/to/omp-documenter`.
 
 Start a new OMP session from the repository root:
 
@@ -425,7 +437,7 @@ Exit codes:
 | `1` | Invalid input, unavailable paths, malformed state or another execution error. |
 | `2` | A check did not satisfy its criteria, or publication encountered a protected-content conflict. |
 
-See [engine reference](../../docs/ENGINE.md) for `record` and `publish` payloads. Batch related review records to reduce repeated full-inventory scans.
+See [engine reference](ENGINE.md) for `record` and `publish` payloads. Batch related review records to reduce repeated full-inventory scans.
 
 ## 10. Git workflow
 
@@ -1089,7 +1101,7 @@ This small exercise is evidence that the skill can follow the workflow on a real
 
 ## OMP API evidence
 
-The adapter follows current upstream documentation for an extension factory, `omp.extensions`, conventional sibling skills, command/tool registration, injected `pi.zod`, `sendUserMessage` scheduling and `isError` results. Relevant source links are listed in [architecture](../../docs/ARCHITECTURE.md#upstream-references).
+The adapter follows current upstream documentation for an extension factory, `omp.extensions`, conventional sibling skills, command/tool registration, injected `pi.zod`, `sendUserMessage` scheduling and `isError` results. Relevant source links are listed in [architecture](ARCHITECTURE.md#upstream-references).
 
 The adapter's mock-host tests are supplemented by live OMP 19.2.1 extension loading and read/write tool invocations. An unrelated auto-loaded plugin reports an API compatibility error; busy scheduling, approval prompts, and worker fallback remain unqualified. Bun 1.4.5 is qualified for the product suite.
 The isolated OMP launcher returned public OCR `status` and `doctor` reports and a live `documenter_inspect status` tool result in JSON mode using the repository-local fixture. Normal-profile scheduling, approval prompts, worker fallback and unrelated-plugin compatibility remain partial.
@@ -1140,7 +1152,7 @@ The output path must not already exist. The build includes code, skill reference
 
 ## Implemented foundation
 
-The initial package combines a reusable OMP skill, explicit commands, automatic worker guidance, repository inventory, evidence records, coverage reporting, unknown tracking and protected whole-page publishing. Read [validation](../../docs/VALIDATION.md) for actual test evidence and integration limits.
+The initial package combines a reusable OMP skill, explicit commands, automatic worker guidance, repository inventory, evidence records, coverage reporting, unknown tracking and protected whole-page publishing. Read [validation](VALIDATION.md) for actual test evidence and integration limits.
 
 ## Completed roadmap increments
 

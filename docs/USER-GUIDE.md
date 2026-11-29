@@ -47,9 +47,9 @@ omp --version
 git --version
 ```
 
-### Install or upgrade from the release wrappers
+### Install, update, or uninstall release wrappers
 
-Download `omp-documenter-install.sh` and `omp-documenter-uninstall.sh` from the `v2.0.2` release. The install wrapper verifies the installer checksum, installs or upgrades an owned directory, performs a no-script dependency install, approves only the pinned Tree-sitter packages, rebuilds native bindings, and links OMP.
+Download `omp-documenter-install.sh` and `omp-documenter-uninstall.sh` from the `v2.0.2` release. The install wrapper verifies the installer checksum, installs into `~/.local/share/omp-documenter`, performs a no-script dependency install, approves only the pinned Tree-sitter packages, rebuilds native bindings, and links the package to the user OMP profile.
 
 ```bash
 curl -fLO https://github.com/Geeboh/omp-documenter/releases/download/v2.0.2/omp-documenter-install.sh
@@ -57,7 +57,13 @@ chmod +x omp-documenter-install.sh
 ./omp-documenter-install.sh
 ```
 
-Run the same command to upgrade the default installation. Use `--fresh` only for deliberate replacement. Use `--dir /absolute/path` for another location.
+Update the existing installation:
+
+```bash
+./omp-documenter-install.sh --update
+```
+
+Use `--fresh` only for deliberate replacement. Use `--dir /absolute/path` for a separate installation. The wrapper migrates an owned versioned installation to the stable directory.
 
 Uninstall the package without touching project `.documenter` state:
 
@@ -67,7 +73,7 @@ chmod +x omp-documenter-uninstall.sh
 ./omp-documenter-uninstall.sh
 ```
 
-For manual installation, use the self-contained `omp-documenter-2.0.2-install.mjs`, then run `npm install --omit=dev --ignore-scripts`, approve the four pinned Tree-sitter packages with `npm install-scripts approve`, run `npm rebuild`, and link with `omp plugin link`.
+For manual installation, use the self-contained `omp-documenter-2.0.2-install.mjs`, run the documented dependency setup, and link the result with `omp plugin link --scope=user /absolute/path/to/omp-documenter`.
 
 Start a new OMP session from the repository root:
 
