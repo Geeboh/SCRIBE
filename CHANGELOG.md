@@ -4,7 +4,6 @@
 
 - Documented this repository with OMP Documenter itself, as a compact example of the workflow.
 
-- Added explicit `/documenter wizard yolo` mode with agent-owned defaults and no approval pauses.
 
 
 ## 2.0.3 — 30 November 2026
@@ -12,6 +11,7 @@
 - Hardened v2 migration, archive, restore, promotion, ownership, and front-page guards.
 - Standardized stable OMP install, update, uninstall, and user-scoped link flows.
 - Deferred Busy queueing as future work outside the release scope.
+- Added explicit `/documenter wizard yolo` mode with agent-owned defaults and no approval pauses.
 
 ## 2.0.2 — 28 November 2026
 
