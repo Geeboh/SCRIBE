@@ -90,6 +90,7 @@ cleanup() {
 trap cleanup EXIT
 
 if [[ "$FRESH" == 0 && ( -e "$DEST" || -n "$LEGACY_SOURCE" ) ]]; then
+  [[ "$UPDATE" == 1 ]] || { echo "OMP Documenter is already installed at ${LEGACY_SOURCE:-$DEST}. Use --update or --fresh." >&2; exit 2; }
   upgrade=1
   staging="${DEST}.staging.$$"
 elif [[ -e "$DEST" ]]; then
@@ -116,6 +117,7 @@ npm install-scripts approve \
   tree-sitter-typescript@0.23.2 \
   --allow-scripts-pin
 npm rebuild tree-sitter tree-sitter-javascript tree-sitter-python tree-sitter-typescript
+printf '{"schemaVersion":1,"package":"%s","version":"%s","managedBy":"omp-documenter-install.sh"}\n' "$PACKAGE" "$VERSION" > "$staging/.omp-documenter-install.json"
 
 if [[ "$upgrade" == 1 ]]; then
   cd /

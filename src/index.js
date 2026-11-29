@@ -112,7 +112,7 @@ export default function documenter(pi) {
   if (!pi.zod || typeof pi.registerTool !== "function" || typeof pi.registerCommand !== "function") throw new Error("OMP Documenter requires the OMP extension API with pi.zod, registerTool and registerCommand. Use a compatible OMP release or the standalone Node CLI.");
   const z = pi.zod;
   const readActions = ["status", "check", "preview", "archives", "doctor", "details", "style", "ocr"];
-  const writeActions = [...actions.filter(action => !readActions.includes(action) && !["initial", "maintain"].includes(action)), "ocr"];
+  const writeActions = [...actions.filter(action => !readActions.includes(action) && !["initial", "maintain"].includes(action)), "style", "ocr"];
   const parameters = allowed => z.object({ action: z.enum(allowed), root: z.string().optional(), inputJson: z.string().optional(), strict: z.boolean().optional() });
   const registerStateTool = (name, label, approval, allowed) => pi.registerTool({
     name, label, description: `${label} Documenter operations with ${approval}-classified host approval.`, approval,

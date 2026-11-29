@@ -57,7 +57,11 @@ if [[ ! -f "$DEST/package.json" ]]; then
   echo "Refusing an unmanaged destination: $DEST" >&2
   exit 1
 fi
-installed_version=$(node -e 'const p=require(process.argv[1]); if(p.name!=="omp-documenter" || !/^[0-9]+\.[0-9]+\.[0-9]+/.test(p.version)) process.exit(1); process.stdout.write(p.version)' "$DEST/package.json") || {
+if [[ ! -f "$DEST/.omp-documenter-install.json" ]]; then
+  echo "Refusing an unmanaged destination: $DEST" >&2
+  exit 1
+fi
+installed_version=$(node -e 'const p=require(process.argv[1]); const marker=require(process.argv[2]); if(p.name!=="omp-documenter" || marker.package!=="omp-documenter" || marker.managedBy!=="omp-documenter-install.sh" || marker.version!==p.version) process.exit(1); process.stdout.write(p.version)' "$DEST/package.json" "$DEST/.omp-documenter-install.json") || {
   echo "Refusing an unmanaged destination: $DEST" >&2
   exit 1
 }
