@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Documented this repository with OMP Documenter itself, as a compact example of the workflow.
+
 - Added explicit `/documenter wizard yolo` mode with agent-owned defaults and no approval pauses.
 
 ## 2.0.2 — 28 November 2026

@@ -17,7 +17,8 @@ export function resolveRoot(cwd, requested = ".") {
 }
 
 export function workflowPrompt(mode, cwd) {
-  if (!["initial", "maintain"].includes(mode)) throw new Error("Mode must be initial or maintain.");
+  if (!["initial", "maintain", "wizard", "wizard-yolo"].includes(mode)) throw new Error("Mode must be initial, maintain or wizard.");
+  const wizard = mode === "wizard" || mode === "wizard-yolo";
   const skill = readFileSync(skillPath, "utf8");
   const instruction = mode === "wizard-yolo"
     ? "Run the wizard in explicit yolo mode. Use one HTML form to collect workflow mode (initial, maintain or overhaul), documentation destination, style and front-page choices, strict checking, and whether to update project and release material. After the form, complete the entire selected run without pausing for approval. Make unspecified choices from saved project state and the bundled skill, record autonomous decisions with actor agent-yolo, never label them as user approval, and update project or release material only when selected; preserve other human-written content."
@@ -27,6 +28,7 @@ export function workflowPrompt(mode, cwd) {
   return [
     `Run OMP Documenter in ${mode} mode for repository ${JSON.stringify(realpathSync(cwd))}.`,
     `The bundled skill is ${JSON.stringify(skillPath)}. Resolve its reference links relative to that file.`,
+    instruction,
     "Use documenter_state for inventory, evidence, coverage and safe publication. Continue authorized documentation work and record unresolved facts.",
     "Produce clear documentation grounded in source evidence. The bundled skill workflow follows:",
     skill
@@ -134,17 +136,23 @@ export default function documenter(pi) {
   registerStateTool("documenter_state", "Documenter", "write", writeActions);
   registerStateTool("documenter_inspect", "Documenter inspection", "read", readActions);
   pi.registerCommand("documenter", {
-    description: "Create, maintain, inspect or overhaul documentation. Supports quoted paths and guarded lifecycle actions.",
+    description: "Create, maintain, inspect or overhaul documentation, or run the guided wizard. Supports quoted paths and guarded lifecycle actions.",
     handler: async (args, ctx) => {
       let words;
       try { words = commandWords(args.trim()); } catch (error) { ctx.ui.notify(`Documenter: ${error.message}`, "error"); return; }
       const mode = words.shift() || "help";
-      const valid = new Set(["initial", "maintain", "status", "check", "preview", "plan", "overhaul", "archive", "stage", "validate", "promote", "resume", "archives", "restore", "page", "style", "doctor", "details", "ocr"]);
-      if (!valid.has(mode)) { ctx.ui.notify("Usage: /documenter initial | maintain | status | check [--strict] | overhaul [options]", "info"); return; }
+      const valid = new Set(["wizard", "initial", "maintain", "status", "check", "preview", "plan", "overhaul", "archive", "stage", "validate", "promote", "resume", "archives", "restore", "page", "style", "doctor", "details", "ocr"]);
+      if (!valid.has(mode)) { ctx.ui.notify("Usage: /documenter wizard [yolo] | initial | maintain | status | check [--strict] | overhaul [options]", "info"); return; }
       try {
-        if (mode === "initial" || mode === "maintain") {
-          if (words.length) throw new Error(`Usage: /documenter ${mode} does not accept command options; use overhaul for an explicit plan.`);
-          pi.sendUserMessage(workflowPrompt(mode, ctx.cwd), { attribution: "agent", ...(ctx.isIdle() ? {} : { deliverAs: "followUp" }) });
+        if (mode === "wizard" || mode === "initial" || mode === "maintain") {
+          let promptMode = mode;
+          if (mode === "wizard" && words.length) {
+            const variant = words.shift();
+            if (variant !== "yolo" && variant !== "--yolo") throw new Error("Usage: /documenter wizard [yolo]");
+            promptMode = "wizard-yolo";
+          }
+          if (words.length) throw new Error(`Usage: /documenter ${mode}${mode === "wizard" ? " [yolo]" : ""} does not accept command options.`);
+          pi.sendUserMessage(workflowPrompt(promptMode, ctx.cwd), { attribution: "agent", ...(ctx.isIdle() ? {} : { deliverAs: "followUp" }) });
           return;
         }
         if (mode === "ocr") {

@@ -28,8 +28,14 @@ Unknown facts remain visible, with their impact and a practical way to resolve t
    /documenter initial
    ```
 
+For a guided run, use the wizard. It collects workflow, destination, style, front-page, checking, and optional project/release update choices before continuing:
 
+```text
+
+/documenter wizard
+```
 For autonomous defaults, use `/documenter wizard yolo`. It still collects required operational settings in one form, records autonomous decisions as `agent-yolo`, and does not wait for approval pauses.
+
 5. After code changes, run the maintenance workflow:
 
    ```text
@@ -80,6 +86,7 @@ chmod +x omp-documenter-uninstall.sh
 | Command in OMP | Result |
 | --- | --- |
 | `/documenter initial` | Inventory the repository, investigate components, fill missing documentation and report remaining gaps. |
+| `/documenter wizard` | Collect run choices in one form, then complete the selected documentation workflow and optional project/release updates. |
 | `/documenter maintain` | Compare the current repository with previous evidence, update safe-to-replace pages, preserve edited content and flag uncertainty. |
 | `/documenter status` | Recheck live files and show current coverage and attention items without changing state. |
 | `/documenter check` | Check mechanical integrity, stale records, page changes and supported local links. |

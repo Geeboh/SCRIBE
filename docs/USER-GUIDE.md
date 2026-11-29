@@ -120,6 +120,16 @@ Documenter should continue through the following work without pausing merely bec
 9. Check links, freshness, coverage, clarity and unresolved issues.
 10. Report the outcome and the exact remaining gaps.
 
+### Run the guided wizard
+
+Use the wizard when you want one prompt to collect run settings before the agent starts the full workflow:
+
+```text
+/documenter wizard
+```
+
+The form asks for the workflow (`initial`, `maintain`, or `overhaul`), documentation destination, style and front-page choices, strict checking, and whether to update project and release material. The agent continues through inventory, review, publication, evidence recording, and checks without pausing at stage boundaries. It updates project or release material only when selected and still preserves protected human-written pages.
+
 For autonomous defaults, run `/documenter wizard yolo`. It keeps the required settings form, records unspecified choices with actor `agent-yolo`, and does not wait for approval pauses. This mode does not expand the requested scope or treat autonomous decisions as user approval.
 
 ### Default chapter structure
