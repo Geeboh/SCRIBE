@@ -57,14 +57,32 @@ if [[ ! -f "$DEST/package.json" ]]; then
   echo "Refusing an unmanaged destination: $DEST" >&2
   exit 1
 fi
-if [[ ! -f "$DEST/.omp-documenter-install.json" ]]; then
-  echo "Refusing an unmanaged destination: $DEST" >&2
-  exit 1
-fi
-installed_version=$(node -e 'const p=require(process.argv[1]); const marker=require(process.argv[2]); if(p.name!=="omp-documenter" || marker.package!=="omp-documenter" || marker.managedBy!=="omp-documenter-install.sh" || marker.version!==p.version) process.exit(1); process.stdout.write(p.version)' "$DEST/package.json" "$DEST/.omp-documenter-install.json") || {
-  echo "Refusing an unmanaged destination: $DEST" >&2
-  exit 1
+legacy_version() {
+  local candidate
+  for candidate in "${LEGACY_DIRS[@]}"; do
+    if [[ "$1" == "$candidate" ]]; then
+      basename "$candidate" | sed 's/^omp-documenter-//'
+      return 0
+    fi
+  done
+  return 1
 }
+installed_version=''
+if [[ -f "$DEST/.omp-documenter-install.json" ]]; then
+  installed_version=$(node -e 'const p=require(process.argv[1]); const marker=require(process.argv[2]); if(p.name!=="omp-documenter" || marker.package!=="omp-documenter" || !["omp-documenter-install.sh","omp-documenter-installer"].includes(marker.managedBy) || marker.version!==p.version) process.exit(1); process.stdout.write(p.version)' "$DEST/package.json" "$DEST/.omp-documenter-install.json") || {
+    echo "Refusing an unmanaged destination: $DEST" >&2
+    exit 1
+  }
+else
+  expected=$(legacy_version "$DEST") || {
+    echo "Refusing an unmanaged destination: $DEST" >&2
+    exit 1
+  }
+  installed_version=$(node -e 'const p=require(process.argv[1]); if(p.name!=="omp-documenter" || p.version!==process.argv[2]) process.exit(1); process.stdout.write(p.version)' "$DEST/package.json" "$expected") || {
+    echo "Refusing an unmanaged destination: $DEST" >&2
+    exit 1
+  }
+fi
 
 omp plugin uninstall "$PACKAGE" --scope=user >/dev/null 2>&1 || true
 rm -rf -- "$DEST"

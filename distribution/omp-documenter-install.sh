@@ -59,9 +59,28 @@ command -v npm >/dev/null || { echo 'npm is required' >&2; exit 1; }
 command -v omp >/dev/null || { echo 'OMP is required' >&2; exit 1; }
 node -e 'if (Number(process.versions.node.split(".")[0]) < 22) process.exit(1)' || { echo 'Node.js 22 or later is required' >&2; exit 1; }
 
+managed_marker() {
+  [[ -f "$1/.omp-documenter-install.json" ]] || return 1
+  node -e 'const p=require(process.argv[1]); const marker=require(process.argv[2]); if(p.name!=="omp-documenter" || marker.package!=="omp-documenter" || !["omp-documenter-install.sh","omp-documenter-installer"].includes(marker.managedBy) || marker.version!==p.version) process.exit(1)' "$1/package.json" "$1/.omp-documenter-install.json"
+}
+
+legacy_version() {
+  local candidate
+  for candidate in "${LEGACY_DIRS[@]}"; do
+    if [[ "$1" == "$candidate" ]]; then
+      basename "$candidate" | sed 's/^omp-documenter-//'
+      return 0
+    fi
+  done
+  return 1
+}
+
 owned_package() {
   [[ -f "$1/package.json" ]] || return 1
-  node -e 'const p=require(process.argv[1]); if(p.name!=="omp-documenter" || !/^[0-9]+\.[0-9]+\.[0-9]+/.test(p.version)) process.exit(1)' "$1/package.json"
+  if managed_marker "$1"; then return 0; fi
+  local expected
+  expected=$(legacy_version "$1") || return 1
+  node -e 'const p=require(process.argv[1]); if(p.name!=="omp-documenter" || p.version!==process.argv[2]) process.exit(1)' "$1/package.json" "$expected"
 }
 
 if [[ -e "$DEST" ]] && ! owned_package "$DEST"; then
