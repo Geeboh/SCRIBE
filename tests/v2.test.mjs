@@ -88,6 +88,10 @@ test('v2 ownership migration retires legacy hashes and checks accepted v2 pages'
   runOperation('plan', { root, input: { dest: 'docs/documenter', style: 'fresh' } });
   const migratedConfig = JSON.parse(fs.readFileSync(path.join(root, '.documenter/config.json'), 'utf8'));
   assert.equal(migratedConfig.schemaVersion, 2);
+  assert.equal(migratedConfig.limits.maxInputBytes, 2 * 1024 * 1024);
+  assert.equal(migratedConfig.parallel.maxTasks, 3);
+  assert.equal(migratedConfig.gitPolicy.uncommittedSource, 'include-with-hashes');
+  assert.equal(migratedConfig.adapterPolicy.defaultRenderer, 'github-markdown');
   assert.equal(migratedConfig.version, undefined);
   assert.ok(fs.existsSync(path.join(root, '.documenter/sets/default/config.json')));
   const accepted = runOperation('page', {
@@ -106,6 +110,13 @@ test('explicit missing style source fails without selecting Fresh', t => {
   const root = fixture(t);
   assert.throws(() => runOperation('style', { root, input: { operation: 'import', source: 'missing-style.md' } }), /style source|STYLE_SOURCE_UNAVAILABLE/i);
   assert.equal(fs.existsSync(path.join(root, '.documenter/styles')), false);
+});
+
+test('style show is read-only and does not initialize v2 state', t => {
+  const root = fixture(t);
+  const shown = runOperation('style', { root, input: { operation: 'show' } });
+  assert.equal(shown.ok, true);
+  assert.equal(fs.existsSync(path.join(root, '.documenter')), false);
 });
 
 test('explicit destination values preserve quoted-path semantics at the engine boundary', t => {
@@ -128,6 +139,8 @@ test('front-page all discovers component entry pages without scanning tooling', 
   const root = fixture(t);
   put(root, 'README.md', '# Root\n');
   put(root, 'src/README.md', '# Source\n');
+  put(root, 'vendor/README.md', '# Vendor\n');
+  put(root, '.documenter/config.json', JSON.stringify({ version: 1, docsRoot: 'docs/documenter', exclude: ['vendor'], maxFileBytes: 2 * 1024 * 1024, gitPolicy: { branchMode: 'manual', branchPrefix: 'docs/' }, parallel: { mode: 'auto', maxWorkers: 3 } }));
   put(root, '.overhaul/documenter-v2/README.md', '# Pack\n');
   const result = runOperation('preview', { root, input: { dest: 'docs/api', frontpage: 'all', style: 'fresh' } });
   assert.ok(result.plan.scope.frontpages.includes('README.md'));
@@ -159,6 +172,9 @@ test('restore requires live hashes and rejects non-document archive paths', t =>
   assert.throws(() => runOperation('restore', { root, input: { archiveId: archived.archiveId } }), /expectedDocumentHashes/);
   const archiveManifest = JSON.parse(fs.readFileSync(path.join(root, `.documenter/archives/${archived.archiveId}/manifest.json`), 'utf8'));
   const expectedStateHashes = Object.fromEntries(archiveManifest.stateEntries.map(entry => [entry.path, sha256(fs.readFileSync(path.join(root, '.documenter', entry.path)))]));
+  const staleStateHashes = { ...expectedStateHashes, [archiveManifest.stateEntries[0].path]: '0'.repeat(64) };
+  assert.throws(() => runOperation('restore', { root, input: { archiveId: archived.archiveId, restoreState: true, expectedStateHashes: staleStateHashes, expectedDocumentHashes: { 'docs/documenter/guide.md': sha256('# Human edit\\n') } } }), /State changed during restore/);
+  assert.equal(fs.readFileSync(pagePath, 'utf8'), '# Human edit\\n');
   const restored = runOperation('restore', { root, input: { archiveId: archived.archiveId, restoreState: true, expectedStateHashes, expectedDocumentHashes: { 'docs/documenter/guide.md': sha256('# Human edit\\n') } } });
   assert.equal(restored.ok, true);
   assert.equal(restored.status, 'restored');
