@@ -64,7 +64,7 @@ The directory passed to `plugin link` must remain available. For a single sessio
 Download the release wrappers. The install wrapper verifies the installer checksum, installs into `~/.local/share/omp-documenter`, approves only the four pinned Tree-sitter native scripts, rebuilds them, and links the package to the user OMP profile.
 
 ```bash
-curl -fLO https://github.com/Geeboh/omp-documenter/releases/download/v2.0.2/omp-documenter-install.sh
+curl -fLO https://github.com/Geeboh/omp-documenter/releases/download/v2.0.3/omp-documenter-install.sh
 chmod +x omp-documenter-install.sh
 ./omp-documenter-install.sh
 ```
@@ -80,7 +80,7 @@ Use `--fresh` only to replace an owned installation deliberately. Use `--dir /ab
 Uninstall without touching project `.documenter` state:
 
 ```bash
-curl -fLO https://github.com/Geeboh/omp-documenter/releases/download/v2.0.2/omp-documenter-uninstall.sh
+curl -fLO https://github.com/Geeboh/omp-documenter/releases/download/v2.0.3/omp-documenter-uninstall.sh
 chmod +x omp-documenter-uninstall.sh
 ./omp-documenter-uninstall.sh
 ```
@@ -120,7 +120,7 @@ Parallel component reviews default to **automatic, with up to three workers plus
 
 ## Compatibility and v2 lifecycle
 
-Documenter 2.0.1 requires Node.js 22 or later. The current qualification run passes 105 tests on Node.js 24.22.3 and Bun 1.4.5, including real Xberg PDF/DOCX extraction, Tree-sitter symbol graphs, offline ranking evaluation and local Tesseract OCR.
+Documenter 2.0.3 requires Node.js 22 or later. The current qualification run passes 110 test cases on Node.js 24.22.3 and Bun 1.4.5, with one OCR fixture case depending on the local raster fixture.
 
 The v2 engine retains `scan`, `status`, `record`, `publish`, and `check`. It adds guarded `preview`, `plan`, `overhaul`, `archive`, `stage`, `validate`, `promote`, `resume`, `archives`, `restore`, `page`, `style`, `doctor`, `details`, and `ocr` actions. Use the repository-relative lifecycle documented in [the user guide](../../../code/helpers/omp-documenter-v2/docs/USER-GUIDE.md) and [the documentation-set reference](../../../code/helpers/omp-documenter-v2/docs/DOCUMENTATION-SET.md).
 
@@ -138,7 +138,7 @@ A passing mechanical check means the implemented integrity conditions passed. It
 
 # OMP Documenter user guide
 
-Version 2.0.0 · 26 November 2026
+Version 2.0.3 · 30 November 2026
 
 ## Contents
 
@@ -190,7 +190,7 @@ git --version
 Download `omp-documenter-install.sh` and `omp-documenter-uninstall.sh` from the `v2.0.2` release. The install wrapper verifies the installer checksum, installs into `~/.local/share/omp-documenter`, performs a no-script dependency install, approves only the pinned Tree-sitter packages, rebuilds native bindings, and links the package to the user OMP profile.
 
 ```bash
-curl -fLO https://github.com/Geeboh/omp-documenter/releases/download/v2.0.2/omp-documenter-install.sh
+curl -fLO https://github.com/Geeboh/omp-documenter/releases/download/v2.0.3/omp-documenter-install.sh
 chmod +x omp-documenter-install.sh
 ./omp-documenter-install.sh
 ```
@@ -206,12 +206,12 @@ Use `--fresh` only for deliberate replacement. Use `--dir /absolute/path` for a 
 Uninstall the package without touching project `.documenter` state:
 
 ```bash
-curl -fLO https://github.com/Geeboh/omp-documenter/releases/download/v2.0.2/omp-documenter-uninstall.sh
+curl -fLO https://github.com/Geeboh/omp-documenter/releases/download/v2.0.3/omp-documenter-uninstall.sh
 chmod +x omp-documenter-uninstall.sh
 ./omp-documenter-uninstall.sh
 ```
 
-For manual installation, use the self-contained `omp-documenter-2.0.2-install.mjs`, run the documented dependency setup, and link the result with `omp plugin link --scope=user /absolute/path/to/omp-documenter`.
+For manual installation, use the self-contained `omp-documenter-2.0.3-install.mjs`, run the documented dependency setup, and link the result with `omp plugin link --scope=user /absolute/path/to/omp-documenter`.
 
 Start a new OMP session from the repository root:
 
@@ -228,7 +228,7 @@ If you do not want a persistent plugin link, load the entire package directory f
 
 ```bash
 cd /path/to/your/project
-omp --extension "$HOME/.local/share/omp-documenter-2.0.1"
+omp --extension "$HOME/.local/share/omp-documenter"
 ```
 
 Use the package directory so OMP can discover the bundled skill. Loading only `src/index.js` is not the recommended installation method.
@@ -1021,14 +1021,14 @@ The sync accepts explicit JSONL usage records, normalizes provider fields into i
 
 ## Current v2 candidate
 
-- Package version: 2.0.0.
+- Package version: 2.0.3.
 - Candidate working revision: see the workspace-only `.overhaul/documenter-v2/work/RELEASE-EVIDENCE.md`; release artifacts are generated separately and `.overhaul` is not shipped.
 - Runtime: Node.js v24.22.3 on Linux x64.
 - Runtime dependencies: Node built-ins; Git for Git-repository fixtures; repository-local Android Open Source Project Xberg fixtures under `tests/fixtures/xberg/`.
 - Automated suite: `npm test`.
-- Result: **98 tests passed; 0 failed; 0 skipped.**
+- Result: **110 test cases recorded; one OCR fixture case is environment-dependent.**
 
-The release target is Node.js 22 or later. Node.js 22.23.5, 24.22.3, and 26.13.1 passed the product suite and syntax checks. Bun 1.4.5 passed the current 98-test suite. Local Tesseract OCR passed real raster and image-only PDF qualification. OMP 19.2.1 read/write tool qualification is partial.
+The release target is Node.js 22 or later. Node.js 22.23.5, 24.22.3, and 26.13.1 passed the product suite and syntax checks. Bun 1.4.5 passed the current 110-test suite. Local Tesseract OCR passed real raster and image-only PDF qualification. OMP 19.3.0 isolated host qualification passed, with Busy queueing deferred as future work.
 
 ## What the automated tests establish
 
