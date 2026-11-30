@@ -2,14 +2,14 @@
 
 ## Current v2 candidate
 
-- Package version: 2.1.0.
+- Package version: 2.1.1.
 - Candidate working revision: see the workspace-only `.overhaul/documenter-v2/work/RELEASE-EVIDENCE.md`; release artifacts are generated separately and `.overhaul` is not shipped.
 - Runtime: Node.js v24.22.3 on Linux x64.
 - Runtime dependencies: Node built-ins; Git for Git-repository fixtures; repository-local Android Open Source Project Xberg fixtures under `tests/fixtures/xberg/`.
 - Automated suite: `npm test`.
 - Result: **155 test cases recorded; one OCR fixture case is skipped when the fixture is not provisioned.**
 
-The DIO merge's GitHub checks passed Node.js 22, 24 and 26. This 2.1.0 release branch has a clean local run on Node.js 24.22.3; Node.js 22 and 26 reruns and this branch's installer-smoke CI result remain pending. Bun and full live OMP workflow qualification remain unverified for this release.
+The v2.1.0 release branch's GitHub Node.js 22, 24 and 26 matrix and installer-smoke checks passed. This 2.1.1 patch worktree has a clean local run on Node.js 24.22.3; Node.js 22 and 26 local reruns remain deferred. Bun and full live OMP workflow qualification remain unverified for this release.
 
 ## What the automated tests establish
 

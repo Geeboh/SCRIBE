@@ -101,7 +101,7 @@ chmod +x /tmp/omp-documenter-install.sh
 Pin a release when you need reproducibility:
 
 ```bash
-curl -fsSL https://github.com/Geeboh/omp-documenter/releases/download/v2.1.0/omp-documenter-install.sh \
+curl -fsSL https://github.com/Geeboh/omp-documenter/releases/download/v2.1.1/omp-documenter-install.sh \
   -o /tmp/omp-documenter-install.sh
 chmod +x /tmp/omp-documenter-install.sh
 /tmp/omp-documenter-install.sh
@@ -183,7 +183,7 @@ Use `--update` to repair the installed package. Use `doctor`, `resume`, and a re
 
 ## Compatibility and v2 lifecycle
 
-Documenter 2.1.0 requires Node.js 22 or later. The merged release branch passed Node.js 22, 24 and 26 CI checks. Live OMP workflow qualification remains partial.
+Documenter 2.1.1 requires Node.js 22 or later. The merged release branch passed Node.js 22, 24 and 26 CI checks. Live OMP workflow qualification remains partial.
 
 The v2 engine retains `scan`, `status`, `record`, `publish`, and `check`. It adds guarded `preview`, `plan`, `overhaul`, `archive`, `stage`, `validate`, `promote`, `resume`, `archives`, `restore`, `page`, `style`, `doctor`, `details`, and `ocr` actions. Use the repository-relative lifecycle documented in [the user guide](USER-GUIDE.md) and [the documentation-set reference](DOCUMENTATION-SET.md).
 
@@ -201,7 +201,7 @@ A passing mechanical check means the implemented integrity conditions passed. It
 
 # OMP Documenter user guide
 
-Version 2.1.0 · 30 November 2026
+Version 2.1.1 · 30 November 2026
 
 ## Contents
 
@@ -259,12 +259,12 @@ chmod +x /tmp/omp-documenter-install.sh
 /tmp/omp-documenter-install.sh
 ```
 
-Pin `v2.1.0` when you need a reproducible release:
+Pin `v2.1.1` when you need reproducible release:
 
-```bash
-curl -fsSL https://github.com/Geeboh/omp-documenter/releases/download/v2.1.0/omp-documenter-install.sh \
+curl -fsSL https://github.com/Geeboh/omp-documenter/releases/download/v2.1.1/omp-documenter-install.sh \
   -o /tmp/omp-documenter-install.sh
 chmod +x /tmp/omp-documenter-install.sh
+/tmp/omp-documenter-install.sh
 ```
 
 Repair or update an owned installation with `--update`. The wrapper redownloads the verified installer, rebuilds dependencies, and promotes a staged replacement with rollback protection:
@@ -293,10 +293,10 @@ chmod +x /tmp/omp-documenter-uninstall.sh
 For a manual install without the wrapper, download the latest self-contained installer. Use a new directory, then install dependencies and link that directory:
 
 ```bash
-curl -fsSL https://github.com/Geeboh/omp-documenter/releases/latest/download/omp-documenter-2.1.0-install.mjs \
-  -o /tmp/omp-documenter-2.1.0-install.mjs
-node /tmp/omp-documenter-2.1.0-install.mjs "$HOME/.local/share/omp-documenter-2.1.0"
-cd "$HOME/.local/share/omp-documenter-2.1.0"
+curl -fsSL https://github.com/Geeboh/omp-documenter/releases/latest/download/omp-documenter-2.1.1-install.mjs \
+ -o /tmp/omp-documenter-2.1.1-install.mjs
+node /tmp/omp-documenter-2.1.1-install.mjs "$HOME/.local/share/omp-documenter-2.1.1"
+cd "$HOME/.local/share/omp-documenter-2.1.1"
 npm install --omit=dev --ignore-scripts
 omp plugin link --scope=user "$PWD"
 ```
@@ -1123,14 +1123,14 @@ The sync accepts explicit JSONL usage records, normalizes provider fields into i
 
 ## Current v2 candidate
 
-- Package version: 2.1.0.
+- Package version: 2.1.1.
 - Candidate working revision: see the workspace-only `.overhaul/documenter-v2/work/RELEASE-EVIDENCE.md`; release artifacts are generated separately and `.overhaul` is not shipped.
 - Runtime: Node.js v24.22.3 on Linux x64.
 - Runtime dependencies: Node built-ins; Git for Git-repository fixtures; repository-local Android Open Source Project Xberg fixtures under `tests/fixtures/xberg/`.
 - Automated suite: `npm test`.
 - Result: **155 test cases recorded; one OCR fixture case is skipped when the fixture is not provisioned.**
 
-The DIO merge's GitHub checks passed Node.js 22, 24 and 26. This 2.1.0 release branch has a clean local run on Node.js 24.22.3; Node.js 22 and 26 reruns and this branch's installer-smoke CI result remain pending. Bun and full live OMP workflow qualification remain unverified for this release.
+The v2.1.0 release branch's GitHub Node.js 22, 24 and 26 matrix and installer-smoke checks passed. This 2.1.1 patch worktree has a clean local run on Node.js 24.22.3; Node.js 22 and 26 local reruns remain deferred. Bun and full live OMP workflow qualification remain unverified for this release.
 
 ## What the automated tests establish
 

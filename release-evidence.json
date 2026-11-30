@@ -1,13 +1,13 @@
 {
   "schemaVersion": 2,
-  "productVersion": "2.1.0",
-  "sourceCommit": "7c36737c6fd4d7dcf154ac55f32c6c7ac5d680ec",
+  "productVersion": "2.1.1",
+  "sourceCommit": "7b6c41bb766b185ddb243921fe285824a1bba7f4",
   "workingTree": {
     "dirty": true,
-    "status": "M distribution/omp-documenter-2.1.0-install.mjs\n M distribution/omp-documenter-2.1.0-install.mjs.sha256\n M docs/DOCUMENTATION-GUIDE.md\n M docs/DOCUMENTATION-SET.md\n M docs/RELEASE-CHECKLIST.md\n M docs/USER-GUIDE.md\n M docs/VALIDATION.md\n M docs/release-2.1.0-evidence.json\n M release-evidence.json",
-    "digest": "a3a5cd0a179f2690d73ed598f18c96ec9c2c185a28226736943296d15cfc6254"
+    "status": "M CHANGELOG.md\n M README.md\n M distribution/omp-documenter-install.sh\n M distribution/omp-documenter-uninstall.sh\n M docs/DOCUMENTATION-GUIDE.md\n M docs/RELEASE-CHECKLIST.md\n M docs/USER-GUIDE.md\n M docs/VALIDATION.md\n M docs/release-2.1.0-evidence.json\n M package-lock.json\n M package.json\n M release-evidence.json\n M scripts/documenter.mjs\n M scripts/release-evidence.mjs\n?? distribution/omp-documenter-2.1.1-install.mjs\n?? distribution/omp-documenter-2.1.1-install.mjs.sha256\n?? release-2.1.1-evidence.json",
+    "digest": "b6f66cbba6e0859c576b9dbee8409ce31c9545a10fea4c72717d72c0f64659bc"
   },
-  "generatedAt": "2026-11-30T07:45:10.000Z",
+  "generatedAt": "2026-11-30T08:16:05.000Z",
   "implementationStatus": "checkpointed",
   "qualificationStatus": "not-qualified",
   "runtimeResults": [
@@ -60,12 +60,12 @@
   "acceptanceResults": [],
   "readerJourneys": [],
   "artifactHashes": {
-    "package.json": "444ac210766908454a3c408f4950158a083e0f5281ec2e88a542ade6bb02c132"
+    "package.json": "39e590b8cec833899e7484835d4fc465331737e714ef53aef509a369cc3a405d"
   },
   "decisions": [
-    "Handoff pack version 1.0.0; product target version is 2.1.0.",
-    "Package metadata reports version 2.1.0.",
-    "Source revision is 7c36737c6fd4d7dcf154ac55f32c6c7ac5d680ec.",
+    "Handoff pack version 1.0.0; product target version is 2.1.1.",
+    "Package metadata reports version 2.1.1.",
+    "Source revision is 7b6c41bb766b185ddb243921fe285824a1bba7f4.",
     "Generator runtime is v24.22.3 on linux/x64; this is an observation, not product qualification.",
     "Pack integrity qualification is separate from product implementation and host qualification.",
     "Product qualification is not claimed by this metadata generator.",
