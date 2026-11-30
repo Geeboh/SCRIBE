@@ -47,33 +47,62 @@ omp --version
 git --version
 ```
 
-### Install, update, or uninstall release wrappers
+### Install, repair, update, or uninstall release wrappers
 
-Download `omp-documenter-install.sh` and `omp-documenter-uninstall.sh` from the `v2.0.3` release. The install wrapper verifies the installer checksum, installs into `~/.local/share/omp-documenter`, performs a no-script dependency install, approves only the pinned Tree-sitter packages, rebuilds native bindings, and links the package to the user OMP profile.
-
-```bash
-curl -fLO https://github.com/Geeboh/omp-documenter/releases/download/v2.0.3/omp-documenter-install.sh
-chmod +x omp-documenter-install.sh
-./omp-documenter-install.sh
-```
-
-Update the existing installation:
+Download the latest wrapper directly from GitHub. The install wrapper verifies the installer checksum, installs into `~/.local/share/omp-documenter`, performs a no-script dependency install, approves only the pinned Tree-sitter packages, rebuilds native bindings, and links the package to the user OMP profile:
 
 ```bash
-./omp-documenter-install.sh --update
+curl -fsSL https://github.com/Geeboh/omp-documenter/releases/latest/download/omp-documenter-install.sh \
+  -o /tmp/omp-documenter-install.sh
+chmod +x /tmp/omp-documenter-install.sh
+/tmp/omp-documenter-install.sh
 ```
 
-Use `--fresh` only for deliberate replacement. Use `--dir /absolute/path` for a separate installation. The wrapper migrates an owned versioned installation to the stable directory.
+Pin `v2.0.3` when you need a reproducible release:
+
+```bash
+curl -fsSL https://github.com/Geeboh/omp-documenter/releases/download/v2.0.3/omp-documenter-install.sh \
+  -o /tmp/omp-documenter-install.sh
+chmod +x /tmp/omp-documenter-install.sh
+/tmp/omp-documenter-install.sh
+```
+
+Repair or update an owned installation with `--update`. The wrapper redownloads the verified installer, rebuilds dependencies, and promotes a staged replacement with rollback protection:
+
+```bash
+/tmp/omp-documenter-install.sh --update
+```
+
+Use `--fresh` only when `--update` cannot repair an owned installation:
+
+```bash
+/tmp/omp-documenter-install.sh --fresh
+```
+
+Use `--dir /absolute/path` for a separate owned installation. The wrapper migrates an owned versioned installation to the stable directory.
 
 Uninstall the package without touching project `.documenter` state:
 
 ```bash
-curl -fLO https://github.com/Geeboh/omp-documenter/releases/download/v2.0.3/omp-documenter-uninstall.sh
-chmod +x omp-documenter-uninstall.sh
-./omp-documenter-uninstall.sh
+curl -fsSL https://github.com/Geeboh/omp-documenter/releases/latest/download/omp-documenter-uninstall.sh \
+  -o /tmp/omp-documenter-uninstall.sh
+chmod +x /tmp/omp-documenter-uninstall.sh
+/tmp/omp-documenter-uninstall.sh
 ```
 
-For manual installation, use the self-contained `omp-documenter-2.0.3-install.mjs`, run the documented dependency setup, and link the result with `omp plugin link --scope=user /absolute/path/to/omp-documenter`.
+For a manual install without the wrapper, download the latest self-contained installer. Use a new directory, then install dependencies and link that directory:
+
+```bash
+tmp="$(mktemp -d)"
+curl -fsSL https://github.com/Geeboh/omp-documenter/releases/latest/download/omp-documenter-2.0.3-install.mjs \
+  -o "$tmp/omp-documenter-install.mjs"
+node "$tmp/omp-documenter-install.mjs" "$HOME/.local/share/omp-documenter-2.0.3"
+cd "$HOME/.local/share/omp-documenter-2.0.3"
+npm install --omit=dev --ignore-scripts
+omp plugin link --scope=user "$PWD"
+```
+
+The wrapper remains the recommended path because it verifies the checksum, approves the pinned native install scripts, rebuilds native bindings, and handles rollback.
 
 Start a new OMP session from the repository root:
 
@@ -284,11 +313,23 @@ If you want a distinct new generated chapter, publish it at a new, meaningful pa
 The CLI runs inventory and integrity operations. It does not generate prose or contact a model.
 
 ```bash
-DOCUMENTER="$HOME/.local/share/omp-documenter-1.0.0"
+DOCUMENTER="$HOME/.local/share/omp-documenter"
+node "$DOCUMENTER/scripts/documenter.mjs" --help
 node "$DOCUMENTER/scripts/documenter.mjs" scan --root /path/to/your/project
 node "$DOCUMENTER/scripts/documenter.mjs" status --root /path/to/your/project
-node "$DOCUMENTER/scripts/documenter.mjs" check --root /path/to/your/project
 node "$DOCUMENTER/scripts/documenter.mjs" check --root /path/to/your/project --strict
+node "$DOCUMENTER/scripts/documenter.mjs" doctor --root /path/to/your/project
+node "$DOCUMENTER/scripts/documenter.mjs" resume --root /path/to/your/project --run-id RUN_ID
+node "$DOCUMENTER/scripts/documenter.mjs" archives --root /path/to/your/project
+```
+
+Use `status` and `check` for read-only reports. Use `doctor` to inspect locks and retained state. Use `resume` after an interrupted run. Use `restore` only with the archive ID and expected hashes from a reviewed recovery plan.
+
+```bash
+node "$DOCUMENTER/scripts/documenter.mjs" page --root /path/to/your/project \
+  --operation accept --path docs/documenter/guide.md \
+  --expected-sha256 HASH --reason "Reviewed the current page"
+node "$DOCUMENTER/scripts/documenter.mjs" style --root /path/to/your/project --operation show
 ```
 
 Exit codes:
@@ -299,7 +340,7 @@ Exit codes:
 | `1` | Invalid input, unavailable paths, malformed state or another execution error. |
 | `2` | A check did not satisfy its criteria, or publication encountered a protected-content conflict. |
 
-See [engine reference](ENGINE.md) for `record` and `publish` payloads. Batch related review records to reduce repeated full-inventory scans.
+See [engine reference](ENGINE.md) for `record`, `publish`, `restore`, and JSON payloads. Batch related review records reduce repeated full-inventory scans.
 
 ## 10. Git workflow
 

@@ -44,30 +44,53 @@ For autonomous defaults, use `/documenter wizard yolo`. It still collects requir
 
 The directory passed to `plugin link` must remain available. For a single session, load the package directory with `omp --extension /absolute/path/to/omp-documenter` instead.
 
-## Release install, update, and uninstall
+## Install, repair, update, and uninstall
 
-Download the release wrappers. The install wrapper verifies the installer checksum, installs into `~/.local/share/omp-documenter`, approves only the four pinned Tree-sitter native scripts, rebuilds them, and links the package to the user OMP profile.
+### Install the latest GitHub release
+
+Download the release wrapper directly from GitHub. It verifies the installer checksum, installs into `~/.local/share/omp-documenter`, approves only the four pinned Tree-sitter native scripts, rebuilds them, and links the package to the user OMP profile.
 
 ```bash
-curl -fLO https://github.com/Geeboh/omp-documenter/releases/download/v2.0.3/omp-documenter-install.sh
-chmod +x omp-documenter-install.sh
-./omp-documenter-install.sh
+curl -fsSL https://github.com/Geeboh/omp-documenter/releases/latest/download/omp-documenter-install.sh \
+  -o /tmp/omp-documenter-install.sh
+chmod +x /tmp/omp-documenter-install.sh
+/tmp/omp-documenter-install.sh
 ```
 
-Update the existing installation explicitly:
+Pin a release when you need reproducibility:
 
 ```bash
-./omp-documenter-install.sh --update
+curl -fsSL https://github.com/Geeboh/omp-documenter/releases/download/v2.0.3/omp-documenter-install.sh \
+  -o /tmp/omp-documenter-install.sh
+chmod +x /tmp/omp-documenter-install.sh
+/tmp/omp-documenter-install.sh
 ```
 
-Use `--fresh` only to replace an owned installation deliberately. Use `--dir /absolute/path` for a separate installation. The wrapper migrates an owned versioned installation to the stable directory.
+### Repair or update the installation
 
-Uninstall without touching project `.documenter` state:
+Run `--update` to redownload the verified installer, rebuild dependencies, and replace the owned stable installation with rollback protection:
 
 ```bash
-curl -fLO https://github.com/Geeboh/omp-documenter/releases/download/v2.0.3/omp-documenter-uninstall.sh
-chmod +x omp-documenter-uninstall.sh
-./omp-documenter-uninstall.sh
+/tmp/omp-documenter-install.sh --update
+```
+
+Use `--fresh` only when `--update` cannot repair an owned installation:
+
+```bash
+/tmp/omp-documenter-install.sh --fresh
+```
+
+Use `--dir /absolute/path` for a separate owned installation. The wrapper migrates an owned versioned installation to the stable directory.
+
+### Uninstall
+
+Download and run the matching latest wrapper. It unlinks the user OMP plugin and removes only an owned stable or legacy installation. Project `.documenter` state remains:
+
+```bash
+curl -fsSL https://github.com/Geeboh/omp-documenter/releases/latest/download/omp-documenter-uninstall.sh \
+  -o /tmp/omp-documenter-uninstall.sh
+chmod +x /tmp/omp-documenter-uninstall.sh
+/tmp/omp-documenter-uninstall.sh
 ```
 
 ## What is included
@@ -94,6 +117,20 @@ chmod +x omp-documenter-uninstall.sh
 
 Parallel component reviews default to **automatic, with up to three workers plus the coordinator**, where OMP exposes worker tools. The coordinator owns the final documentation and state. If workers are unavailable, the same workflow runs sequentially.
 
+## Standalone CLI and recovery
+
+Use the installed package for read-only reports and interrupted-run recovery:
+
+```bash
+DOCUMENTER="$HOME/.local/share/omp-documenter"
+node "$DOCUMENTER/scripts/documenter.mjs" status --root /path/to/your/project
+node "$DOCUMENTER/scripts/documenter.mjs" check --root /path/to/your/project --strict
+node "$DOCUMENTER/scripts/documenter.mjs" doctor --root /path/to/your/project
+node "$DOCUMENTER/scripts/documenter.mjs" resume --root /path/to/your/project --run-id RUN_ID
+```
+
+Use `--update` to repair the installed package. Use `doctor`, `resume`, and a reviewed `restore` plan to repair interrupted repository operations.
+
 ## Read next
 
 - [User guide](docs/USER-GUIDE.md): installation, initial runs, maintenance, configuration and recovery.
@@ -105,7 +142,7 @@ Parallel component reviews default to **automatic, with up to three workers plus
 
 ## Compatibility and v2 lifecycle
 
-Documenter 2.0.3 requires Node.js 22 or later. The current qualification run passes 110 test cases on Node.js 24.22.3 and Bun 1.4.5, with one OCR fixture case depending on the local raster fixture.
+Documenter 2.0.3 requires Node.js 22 or later. The current qualification run passes 111 tests on Node.js 22, 24, and 26, plus Bun 1.4.5.
 
 The v2 engine retains `scan`, `status`, `record`, `publish`, and `check`. It adds guarded `preview`, `plan`, `overhaul`, `archive`, `stage`, `validate`, `promote`, `resume`, `archives`, `restore`, `page`, `style`, `doctor`, `details`, and `ocr` actions. Use the repository-relative lifecycle documented in [the user guide](docs/USER-GUIDE.md) and [the documentation-set reference](docs/DOCUMENTATION-SET.md).
 
