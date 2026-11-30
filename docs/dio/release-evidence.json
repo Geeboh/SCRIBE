@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "productVersion": "2.0.3",
+  "productVersion": "2.1.0",
   "packVersion": "1.0.0",
   "commits": ["1c1a180a400c3eeb8a114bd56772352fcc002980", "20d3e879bfaadad095de43722b9ff2491e0e23c7", "3d61f7cd1895d1e63f4a2e3a976ee4ecd1d30b24", "553608f1b52883f218c26430339b4465db6545e0"],
   "repositoryHead": "553608f1b52883f218c26430339b4465db6545e0",

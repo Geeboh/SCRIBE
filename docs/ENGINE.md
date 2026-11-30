@@ -242,7 +242,7 @@ The path checks protect ordinary workflows but do not form a sandbox against an 
 
 ## V2 lifecycle actions
 
-Documenter 2.0.0 keeps the five v1 actions and adds guarded lifecycle actions:
+Documenter 2.1.0 keeps the five v1 actions and adds guarded lifecycle actions:
 `preview`, `plan`, `overhaul`, `archive`, `stage`, `validate`, `promote`,
 `resume`, `archives`, `restore`, `page`, `style`, `doctor`, `details` and `ocr`.
 

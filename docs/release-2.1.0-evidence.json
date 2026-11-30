@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "productVersion": "2.1.0",
+  "sourceBase": "6f18140bb1d1ed88dcd9753087eae387abb6e269",
+  "runtime": "Node.js 24.22.3 on linux/x64",
+  "checks": {
+    "npm run check": "passed",
+    "npm test": {"total":155,"passed":154,"skipped":1,"failed":0,"skipReason":"OCR fixture not provisioned in clean release worktree"},
+    "wrapperSyntax": "passed",
+    "wrapperHelp": "passed",
+    "generatedGuide": {"passed":true,"sources":10},
+    "releaseEvidenceGenerator": {"passed":true,"qualificationStatus":"not-qualified"},
+    "ciInstallerSmoke": "added to .github/workflows/ci.yml; pending branch CI"
+  },
+  "installer": {
+    "artifact":"distribution/omp-documenter-2.1.0-install.mjs",
+    "sha256":"11c12ec92a1cf348f6ffe0ab16f423d73a1f4f87c1f227249c24ed3e7877ea0f",
+    "lifecycle":"install/update/uninstall passed against a local HTTP artifact server with a fake OMP host",
+    "ownership":"marker and checksum verified; unmanaged destinations rejected"
+  },
+  "documentation": {
+    "guide":"docs/DOCUMENTATION-GUIDE.md",
+    "sources":["README.md","docs/USER-GUIDE.md","docs/ARCHITECTURE.md","docs/ENGINE.md","docs/VALIDATION.md","docs/ROADMAP.md","docs/dio/README.md","docs/dio/COMPATIBILITY.md","docs/dio/UPGRADE-AND-ROLLBACK.md","docs/dio/RELEASE-NOTES.md"],
+    "changelog":"CHANGELOG.md",
+    "documenterSkill":"skills/omp-documenter/SKILL.md"
+  },
+  "qualificationGaps":["Node.js 22 and 26 clean-worktree reruns are deferred","Live OMP host workflow remains partial","Bun, Vale, lychee and remote-link checks are not run"],
+  "releaseDisposition":"IMPLEMENTATION_VERIFIED_QUALIFICATION_GAPS_DOCUMENTED"
+}

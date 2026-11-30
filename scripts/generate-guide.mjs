@@ -9,9 +9,12 @@ const DEFAULT_SOURCES = Object.freeze([
   "docs/ARCHITECTURE.md",
   "docs/ENGINE.md",
   "docs/VALIDATION.md",
-  "docs/ROADMAP.md"
+  "docs/ROADMAP.md",
+  "docs/dio/README.md",
+  "docs/dio/COMPATIBILITY.md",
+  "docs/dio/UPGRADE-AND-ROLLBACK.md",
+  "docs/dio/RELEASE-NOTES.md"
 ]);
-
 function usage() {
   return [
     "Usage: node scripts/generate-guide.mjs [options]",

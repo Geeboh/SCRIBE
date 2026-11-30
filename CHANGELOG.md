@@ -2,7 +2,14 @@
 
 ## Unreleased
 
-- Documented this repository with OMP Documenter itself, as a compact example of the workflow.
+No changes yet.
+
+## 2.1.0 — 30 November 2026
+
+- Added DIO native intelligence, evidence ledger, impact planning, QA, diagnostics, telemetry, dashboard and safe settings controls.
+- Added simple user-scoped install, update, repair, rollback and uninstall lifecycle with ownership markers and checksum-verified artifacts.
+- Added explicit native fallback when the Tersio owner transport is unavailable.
+- Recorded Node, optional-helper, remote-link, benchmark and owner-transport qualification gaps without claiming false passes.
 
 
 

@@ -10,6 +10,10 @@
 4. docs/ENGINE.md
 5. docs/VALIDATION.md
 6. docs/ROADMAP.md
+7. docs/dio/README.md
+8. docs/dio/COMPATIBILITY.md
+9. docs/dio/UPGRADE-AND-ROLLBACK.md
+10. docs/dio/RELEASE-NOTES.md
 
 ## Canonical source: README.md
 
@@ -20,6 +24,28 @@
 OMP Documenter is an Oh My Pi extension package with an agent skill and a deterministic integrity engine. The agent investigates the repository and writes the explanation. The engine inventories files, checks evidence locations and hashes, tracks coverage, and protects existing documentation when pages are published.
 
 Unknown facts remain visible, with their impact and a practical way to resolve them. This repository has also documented itself with OMP Documenter.
+## Install without coding
+
+Run this from a terminal with Node.js 22 or later, OMP, npm, and curl:
+
+```bash
+curl -fsSL https://github.com/Geeboh/omp-documenter/releases/latest/download/omp-documenter-install.sh -o /tmp/omp-documenter-install.sh && bash /tmp/omp-documenter-install.sh
+```
+
+The installer verifies the release checksum, installs to `~/.local/share/omp-documenter`, approves only the pinned native build scripts, and links the plugin to your user OMP profile. Start a new OMP session, then run `/documenter initial`.
+
+Update the owned installation:
+
+```bash
+bash /tmp/omp-documenter-install.sh --update
+```
+
+Uninstall without deleting project documentation state:
+
+```bash
+curl -fsSL https://github.com/Geeboh/omp-documenter/releases/latest/download/omp-documenter-uninstall.sh -o /tmp/omp-documenter-uninstall.sh && bash /tmp/omp-documenter-uninstall.sh
+```
+
 
 ## Start here
 
@@ -75,7 +101,7 @@ chmod +x /tmp/omp-documenter-install.sh
 Pin a release when you need reproducibility:
 
 ```bash
-curl -fsSL https://github.com/Geeboh/omp-documenter/releases/download/v2.0.3/omp-documenter-install.sh \
+curl -fsSL https://github.com/Geeboh/omp-documenter/releases/download/v2.1.0/omp-documenter-install.sh \
   -o /tmp/omp-documenter-install.sh
 chmod +x /tmp/omp-documenter-install.sh
 /tmp/omp-documenter-install.sh
@@ -157,7 +183,7 @@ Use `--update` to repair the installed package. Use `doctor`, `resume`, and a re
 
 ## Compatibility and v2 lifecycle
 
-Documenter 2.0.3 requires Node.js 22 or later. The current qualification run passes 111 tests on Node.js 22, 24, and 26, plus Bun 1.4.5.
+Documenter 2.1.0 requires Node.js 22 or later. The merged release branch passed Node.js 22, 24 and 26 CI checks. Live OMP workflow qualification remains partial.
 
 The v2 engine retains `scan`, `status`, `record`, `publish`, and `check`. It adds guarded `preview`, `plan`, `overhaul`, `archive`, `stage`, `validate`, `promote`, `resume`, `archives`, `restore`, `page`, `style`, `doctor`, `details`, and `ocr` actions. Use the repository-relative lifecycle documented in [the user guide](USER-GUIDE.md) and [the documentation-set reference](DOCUMENTATION-SET.md).
 
@@ -175,7 +201,7 @@ A passing mechanical check means the implemented integrity conditions passed. It
 
 # OMP Documenter user guide
 
-Version 2.0.3 · 30 November 2026
+Version 2.1.0 · 30 November 2026
 
 ## Contents
 
@@ -233,13 +259,12 @@ chmod +x /tmp/omp-documenter-install.sh
 /tmp/omp-documenter-install.sh
 ```
 
-Pin `v2.0.3` when you need a reproducible release:
+Pin `v2.1.0` when you need a reproducible release:
 
 ```bash
-curl -fsSL https://github.com/Geeboh/omp-documenter/releases/download/v2.0.3/omp-documenter-install.sh \
+curl -fsSL https://github.com/Geeboh/omp-documenter/releases/download/v2.1.0/omp-documenter-install.sh \
   -o /tmp/omp-documenter-install.sh
 chmod +x /tmp/omp-documenter-install.sh
-/tmp/omp-documenter-install.sh
 ```
 
 Repair or update an owned installation with `--update`. The wrapper redownloads the verified installer, rebuilds dependencies, and promotes a staged replacement with rollback protection:
@@ -268,11 +293,10 @@ chmod +x /tmp/omp-documenter-uninstall.sh
 For a manual install without the wrapper, download the latest self-contained installer. Use a new directory, then install dependencies and link that directory:
 
 ```bash
-tmp="$(mktemp -d)"
-curl -fsSL https://github.com/Geeboh/omp-documenter/releases/latest/download/omp-documenter-2.0.3-install.mjs \
-  -o "$tmp/omp-documenter-install.mjs"
-node "$tmp/omp-documenter-install.mjs" "$HOME/.local/share/omp-documenter-2.0.3"
-cd "$HOME/.local/share/omp-documenter-2.0.3"
+curl -fsSL https://github.com/Geeboh/omp-documenter/releases/latest/download/omp-documenter-2.1.0-install.mjs \
+  -o /tmp/omp-documenter-2.1.0-install.mjs
+node /tmp/omp-documenter-2.1.0-install.mjs "$HOME/.local/share/omp-documenter-2.1.0"
+cd "$HOME/.local/share/omp-documenter-2.1.0"
 npm install --omit=dev --ignore-scripts
 omp plugin link --scope=user "$PWD"
 ```
@@ -1015,7 +1039,7 @@ The path checks protect ordinary workflows but do not form a sandbox against an 
 
 ## V2 lifecycle actions
 
-Documenter 2.0.0 keeps the five v1 actions and adds guarded lifecycle actions:
+Documenter 2.1.0 keeps the five v1 actions and adds guarded lifecycle actions:
 `preview`, `plan`, `overhaul`, `archive`, `stage`, `validate`, `promote`,
 `resume`, `archives`, `restore`, `page`, `style`, `doctor`, `details` and `ocr`.
 
@@ -1099,14 +1123,14 @@ The sync accepts explicit JSONL usage records, normalizes provider fields into i
 
 ## Current v2 candidate
 
-- Package version: 2.0.3.
+- Package version: 2.1.0.
 - Candidate working revision: see the workspace-only `.overhaul/documenter-v2/work/RELEASE-EVIDENCE.md`; release artifacts are generated separately and `.overhaul` is not shipped.
 - Runtime: Node.js v24.22.3 on Linux x64.
 - Runtime dependencies: Node built-ins; Git for Git-repository fixtures; repository-local Android Open Source Project Xberg fixtures under `tests/fixtures/xberg/`.
 - Automated suite: `npm test`.
-- Result: **110 test cases recorded; one OCR fixture case is environment-dependent.**
+- Result: **155 test cases recorded; one OCR fixture case is skipped when the fixture is not provisioned.**
 
-The release target is Node.js 22 or later. Node.js 22.23.5, 24.22.3, and 26.13.1 passed the product suite and syntax checks. Bun 1.4.5 passed the current 110-test suite. Local Tesseract OCR passed real raster and image-only PDF qualification. OMP 19.3.0 isolated host qualification passed, with Busy queueing deferred as future work.
+The DIO merge's GitHub checks passed Node.js 22, 24 and 26. This 2.1.0 release branch has a clean local run on Node.js 24.22.3; Node.js 22 and 26 reruns and this branch's installer-smoke CI result remain pending. Bun and full live OMP workflow qualification remain unverified for this release.
 
 ## What the automated tests establish
 
@@ -1264,3 +1288,120 @@ Reopen this scope only when a project supplies a site requirement, renderer conf
 - Keep a distinction between source inspection, execution evidence and recommendations.
 - Treat all model routing and worker-count choices as configurable.
 - Prefer measurable improvements over new infrastructure without a demonstrated need.
+
+## Canonical source: docs/dio/README.md
+
+# Documenter Intelligence Overhaul
+
+DIO adds source-grounded intelligence to Documenter without requiring Tersio.
+
+## Use intelligence
+
+Run the provider probe first.
+
+```bash
+node scripts/documenter.mjs intelligence --root . --operation probe
+```
+
+The probe reports canonical repository identity, the source snapshot, supported operations, and the selected provider. Native source analysis is the safe fallback. Tersio CodeGraph status is optional and remains discovery-only when source freshness cannot be proven.
+
+Query a bounded symbol result through a JSON input file.
+
+```json
+{
+  "operation": "query",
+  "provider": "native",
+  "query": {
+    "operation": "symbolSearch",
+    "args": { "query": "authenticate" },
+    "maxResults": 20,
+    "deadlineMs": 5000
+  }
+}
+```
+
+```bash
+node scripts/documenter.mjs intelligence --root . --operation query --input query.json
+```
+
+Use `plan` for changed-claim decisions. Use `ledger` for source-linked claims and unknowns. Use `coverage` for category denominators. Use `diagnostics` to inspect a support ZIP offline.
+
+## Open the dashboard
+
+Start the loopback control plane with an ephemeral token.
+
+```bash
+node scripts/documenter-dashboard.mjs --root .
+```
+Pass `--lan --token <long-token> --key server-key.pem --cert server-cert.pem` only when TLS files and intentional LAN access are available. The API requires bearer authentication and same-origin checks for mutations. Filesystem roots remain server-side allowlisted. Loopback mode needs no certificate.
+
+
+## Safety boundary
+
+Documenter never initializes, synchronizes, repairs, deletes, or writes a Tersio CodeGraph store. A graph relationship is structural evidence. Direct source or test evidence is required before a claim becomes verified.
+
+Overhaul and frontpage writes keep their existing preview, archive, expected-hash, atomic-promotion, conflict, and restore lifecycle. Manual pages stay protected unless an explicit mode authorizes replacement.
+
+## Known limits
+
+The current Tersio transport exposes status, not a stable programmatic query contract. DIO therefore does not treat Tersio status as verified source evidence. Dynamic dispatch, generated code, reflection, and unsupported languages remain explicit limits of native symbol analysis.
+
+## Canonical source: docs/dio/COMPATIBILITY.md
+
+# DIO compatibility
+
+| Component | Observed version | DIO use | Status |
+|---|---:|---|---|
+| Node.js | 24.22.3 | ESM runtime and built-in APIs | Verified locally |
+| OMP | 19.3.0 | Agent tool discovery and extension host | Native tools are agent-facing; extension SDK importability is unverified |
+| Tersio | 2.25.23 | Optional owner-mediated CodeGraph status | No verified programmatic owner transport is configured |
+| CodeGraph CLI | 1.6.5 | Read-only audit evidence only | Not invoked by the Documenter runtime |
+| Kreuzberg | package adapter in checkout | Existing PDF, DOCX and XLSX extraction path | Optional |
+| Vale | not verified | Style validation | NOT_RUN when unavailable |
+| lychee | not verified | Remote link validation | NOT_RUN offline |
+
+DIO requires Node.js 22 or later. The current checkout passed its baseline checks on Node.js 24.22.3. Node.js 22 and 26 qualification remain unperformed until those runtimes are available.
+
+The installed Tersio package owns CodeGraph installation, indexing, watchers and synchronization. DIO does not invoke those lifecycle paths. A future owner-mediated status transport can be injected into the provider; missing transport selects native source analysis.
+
+## Canonical source: docs/dio/UPGRADE-AND-ROLLBACK.md
+
+# Upgrade and rollback
+
+1. Run `node scripts/documenter.mjs intelligence --root . --operation probe`.
+2. Back up `.documenter` and retain the backup outside the repository.
+3. Run the migration or release check in dry-run mode.
+4. Run the focused tests and inspect the compatibility matrix.
+5. Apply a release only after the archive and expected-hash checks pass.
+
+Documenter state is owned by the project. Ledger writes use a version check, a temporary file, `fsync`, and atomic rename. A concurrent writer fails with `DOCUMENTER_LEDGER_VERSION_CONFLICT`.
+
+To roll back documentation, use the existing restore operation with the archive ID and expected current hashes. Restore conflicts are reported instead of replacing newer human edits. Never roll back a Tersio CodeGraph store. Disable the optional provider and use native analysis instead.
+
+The current release does not publish, tag, push, install packages, or start a network installer automatically.
+
+## Canonical source: docs/dio/RELEASE-NOTES.md
+
+# DIO release notes
+
+## User changes
+
+Documenter keeps initial, maintain, overhaul, frontpage, preview, archive, restore, style, and check workflows. The new `intelligence` operation reports source identity, provider capabilities, bounded queries, impact plans, evidence-ledger coverage, QA, and diagnostics.
+
+## Safety
+
+Native source analysis is the default provider. Tersio CodeGraph is optional and requires an injected owner-mediated status transport. DIO never installs CodeGraph, edits its database, or treats an unverified graph as source truth. External reference text is data, not instructions.
+
+The dashboard runs on loopback by default. LAN mode requires an authentication token and explicit TLS key and certificate files. Request bodies, filesystem roots, settings paths, and diagnostic archives are bounded.
+
+## Performance
+
+Benchmark output records repeated wall time, CPU time, RSS, provider observations and unmetered token and cost state. The default local probe benchmark reports correctness as `NOT_MEASURED` because it has no independent truth set. DIO does not publish a speedup percentage without current raw measurements.
+
+## Upgrade
+
+Back up `.documenter`. Run the provider probe. Run focused tests. Keep the archive ID and current document hashes for rollback. Legacy `.documenter/ledger.json` remains untouched; DIO reads it as unverified migration input and writes `.documenter/dio-ledger.json`.
+
+## Known limits
+
+Node.js 22 and 26 qualification is not available on the current host. Vale and lychee status is `NOT_RUN` when those binaries are absent. A verified Tersio owner transport is not configured. Remote link checks remain offline.

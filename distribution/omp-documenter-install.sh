@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-VERSION='2.0.3'
+VERSION='2.1.0'
 PACKAGE='omp-documenter'
 BASE_URL="${DOCUMENTER_RELEASE_BASE_URL:-https://github.com/Geeboh/omp-documenter/releases/download/v${VERSION}}"
 DEFAULT_DIR="${HOME}/.local/share/omp-documenter"
-LEGACY_DIRS=("${HOME}/.local/share/omp-documenter-${VERSION}" "${HOME}/.local/share/omp-documenter-2.0.2" "${HOME}/.local/share/omp-documenter-2.0.1")
+LEGACY_DIRS=("${HOME}/.local/share/omp-documenter-${VERSION}" "${HOME}/.local/share/omp-documenter-2.0.3" "${HOME}/.local/share/omp-documenter-2.0.2" "${HOME}/.local/share/omp-documenter-2.0.1")
 DEST="$DEFAULT_DIR"
 FRESH=0
 UPDATE=0

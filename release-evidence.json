@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 2,
+  "productVersion": "2.1.0",
+  "sourceCommit": "7c36737c6fd4d7dcf154ac55f32c6c7ac5d680ec",
+  "workingTree": {
+    "dirty": true,
+    "status": "M distribution/omp-documenter-2.1.0-install.mjs\n M distribution/omp-documenter-2.1.0-install.mjs.sha256\n M docs/DOCUMENTATION-GUIDE.md\n M docs/DOCUMENTATION-SET.md\n M docs/RELEASE-CHECKLIST.md\n M docs/USER-GUIDE.md\n M docs/VALIDATION.md\n M docs/release-2.1.0-evidence.json\n M release-evidence.json",
+    "digest": "a3a5cd0a179f2690d73ed598f18c96ec9c2c185a28226736943296d15cfc6254"
+  },
+  "generatedAt": "2026-11-30T07:45:10.000Z",
+  "implementationStatus": "checkpointed",
+  "qualificationStatus": "not-qualified",
+  "runtimeResults": [
+    {
+      "runtime": "node (generator runtime)",
+      "version": "v24.22.3",
+      "status": "not_run",
+      "artifactPaths": [],
+      "limitations": [
+        "Observed v24.22.3 on linux/x64; this generator did not run product checks."
+      ]
+    },
+    {
+      "runtime": "Node.js 22 qualification matrix",
+      "version": "22.x",
+      "status": "not_run",
+      "artifactPaths": [],
+      "limitations": [
+        "No Documenter product qualification run was recorded on Node.js 22."
+      ]
+    },
+    {
+      "runtime": "Node.js 24 qualification matrix",
+      "version": "24.x",
+      "status": "not_run",
+      "artifactPaths": [],
+      "limitations": [
+        "No Documenter product qualification run was recorded on Node.js 24."
+      ]
+    },
+    {
+      "runtime": "Node.js 26 qualification matrix",
+      "version": "26.x",
+      "status": "not_run",
+      "artifactPaths": [],
+      "limitations": [
+        "No Documenter product qualification run was recorded on Node.js 26."
+      ]
+    },
+    {
+      "runtime": "OMP host qualification",
+      "version": "unavailable",
+      "status": "not_run",
+      "artifactPaths": [],
+      "limitations": [
+        "Live OMP load, skill discovery, tool, command, queue, approval, and fallback checks were not run by this generator."
+      ]
+    }
+  ],
+  "acceptanceResults": [],
+  "readerJourneys": [],
+  "artifactHashes": {
+    "package.json": "444ac210766908454a3c408f4950158a083e0f5281ec2e88a542ade6bb02c132"
+  },
+  "decisions": [
+    "Handoff pack version 1.0.0; product target version is 2.1.0.",
+    "Package metadata reports version 2.1.0.",
+    "Source revision is 7c36737c6fd4d7dcf154ac55f32c6c7ac5d680ec.",
+    "Generator runtime is v24.22.3 on linux/x64; this is an observation, not product qualification.",
+    "Pack integrity qualification is separate from product implementation and host qualification.",
+    "Product qualification is not claimed by this metadata generator.",
+    "No licensing or third-party provenance decision is asserted by this skeleton."
+  ],
+  "remainingGaps": [
+    "Pack integrity checks are not run by this metadata generator.",
+    "Product implementation checks are not run; implementation status remains checkpointed.",
+    "Node.js 22 product qualification is not_run.",
+    "Node.js 24 product qualification is not_run.",
+    "Node.js 26 product qualification is not_run.",
+    "Real OMP host qualification is not_run. Run plugin load, skill discovery, tool schema, command scheduling, approval, read-only, and worker fallback checks.",
+    "Licensing and third-party provenance remain an owner decision before publication."
+  ],
+  "productQualified": false,
+  "scope": "Metadata skeleton from repository and generator runtime facts. It does not run tests, host checks, adapters, benchmarks, or licensing review."
+}

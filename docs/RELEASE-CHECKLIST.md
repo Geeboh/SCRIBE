@@ -4,11 +4,17 @@ Use this checklist to separate pack evidence, product checks, host qualification
 
 ## Identity and scope
 
-- [ ] Record product version `2.0.3` and the exact source revision.
-- [ ] Record handoff pack version `1.0.0` separately from product version.
-- [ ] Record working-tree state and every artifact hash.
-- [ ] State implemented core, optional adapters, and unsupported scope.
+- [x] Record product version `2.1.0` and exact source revision.
+- [x] Record handoff pack version `1.0.0` separately from product version.
+- [x] Record working-tree state and artifact hashes.
+- [x] State implemented core, optional adapters, and unsupported scope.
 - [x] Licence selected as MIT in `LICENSE`; third-party provenance remains explicit.
+## 2.1.0 implementation evidence
+
+- [x] `docs/release-2.1.0-evidence.json` records current checks, installer lifecycle smoke, artifact hash and documentation sources.
+- [x] `npm run check`, `npm test`, wrapper syntax/help, generated-guide validation and release-evidence generation passed in the clean release worktree.
+- [x] Install, `--update`, and uninstall passed against a local artifact server with a fake OMP host. Project state was not touched.
+- [ ] Node.js 22 and 26 clean-worktree reruns, Bun, Vale, lychee, remote links and full live OMP host qualification remain deferred.
 
 Generate a metadata skeleton from repository facts:
 
@@ -57,9 +63,9 @@ The declared product runtime is Node.js 22 or later. The release matrix requires
 
 | Row | Required checks | Observed state |
 | --- | --- | --- |
-| Node.js 22.23.5 | Product suite and affected integration checks | `passed` |
+| Node.js 22.23.5 | Product suite and affected integration checks | `not_run` |
 | Node.js 24.22.3 | Product suite, syntax, and benchmark checks | `passed` |
-| Node.js 26.13.1 | Product suite and affected integration checks | `passed` |
+| Node.js 26.13.1 | Product suite and affected integration checks | `not_run` |
 | Real OMP host | Load, skill discovery, tool schema, read/write approval classification, and status/scan invocation | `partial` |
 
 A live host run must name the OMP version and source revision. Record adapter versions only when observed. The v2 pack source reference `bf4a54ec5e1ae9ad6eb7a46c52a3ea059e24e329` is not proof that the installed host matches it.

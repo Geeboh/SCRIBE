@@ -2,14 +2,14 @@
 
 ## Current v2 candidate
 
-- Package version: 2.0.3.
+- Package version: 2.1.0.
 - Candidate working revision: see the workspace-only `.overhaul/documenter-v2/work/RELEASE-EVIDENCE.md`; release artifacts are generated separately and `.overhaul` is not shipped.
 - Runtime: Node.js v24.22.3 on Linux x64.
 - Runtime dependencies: Node built-ins; Git for Git-repository fixtures; repository-local Android Open Source Project Xberg fixtures under `tests/fixtures/xberg/`.
 - Automated suite: `npm test`.
-- Result: **110 test cases recorded; one OCR fixture case is environment-dependent.**
+- Result: **155 test cases recorded; one OCR fixture case is skipped when the fixture is not provisioned.**
 
-The release target is Node.js 22 or later. Node.js 22.23.5, 24.22.3, and 26.13.1 passed the product suite and syntax checks. Bun 1.4.5 passed the current 110-test suite. Local Tesseract OCR passed real raster and image-only PDF qualification. OMP 19.3.0 isolated host qualification passed, with Busy queueing deferred as future work.
+The DIO merge's GitHub checks passed Node.js 22, 24 and 26. This 2.1.0 release branch has a clean local run on Node.js 24.22.3; Node.js 22 and 26 reruns and this branch's installer-smoke CI result remain pending. Bun and full live OMP workflow qualification remain unverified for this release.
 
 ## What the automated tests establish
 
