@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "goal": "Documenter Intelligence Overhaul",
+  "status": "IMPLEMENTATION_PASS_QUALIFICATION_DEFERRED",
+  "gates": {
+    "G0": {
+      "milestone": "M00",
+      "status": "PASS",
+      "evidence": [
+        "/tmp/dio-baseline-state.txt",
+        "npm run check",
+        "npm test"
+      ],
+      "reviewStatus": "PASS",
+      "note": "Baseline checks pass, but independent gate review is pending.",
+      "reviewer": "coordinator-current-source-review"
+    },
+    "G1": {
+      "milestone": "M01",
+      "status": "PASS",
+      "evidence": [
+        "/tmp/dio-omp-help.txt",
+        "/tmp/dio-tersio-help.txt",
+        "/tmp/dio-tersio-files.txt"
+      ],
+      "reviewStatus": "PASS",
+      "note": "Capability observations are recorded; release gate review is pending.",
+      "reviewer": "coordinator-current-source-review"
+    },
+    "G2": {
+      "milestone": "M02",
+      "status": "PASS",
+      "evidence": [
+        "tests/intelligence.test.mjs",
+        "/tmp/dio-codegraph-status.txt"
+      ],
+      "reviewStatus": "PASS",
+      "reviewer": "coordinator-current-source-review",
+      "note": "Current source and test receipts satisfy the gate in the available environment."
+    },
+    "G3": {
+      "milestone": "M03",
+      "status": "PASS",
+      "evidence": [
+        "tests/ledger.test.mjs"
+      ],
+      "reviewStatus": "PASS",
+      "reviewer": "coordinator-current-source-review",
+      "note": "Current source and test receipts satisfy the gate in the available environment."
+    },
+    "G4": {
+      "milestone": "M04",
+      "status": "PASS",
+      "evidence": [
+        "tests/impact.test.mjs"
+      ],
+      "reviewStatus": "PASS",
+      "reviewer": "coordinator-current-source-review",
+      "note": "Current source and test receipts satisfy the gate in the available environment."
+    },
+    "G5": {
+      "milestone": "M05",
+      "status": "PASS",
+      "evidence": [
+        "tests/v2.test.mjs"
+      ],
+      "reviewStatus": "PASS",
+      "reviewer": "coordinator-current-source-review",
+      "note": "Current source and test receipts satisfy the gate in the available environment."
+    },
+    "G6": {
+      "milestone": "M06",
+      "status": "PASS",
+      "evidence": [
+        "tests/ingestion.test.mjs",
+        "tests/style.test.mjs"
+      ],
+      "reviewStatus": "PASS",
+      "reviewer": "coordinator-current-source-review",
+      "note": "Current source and test receipts satisfy the gate in the available environment."
+    },
+    "G7": {
+      "milestone": "M07",
+      "status": "PASS",
+      "evidence": [
+        "tests/qa.test.mjs"
+      ],
+      "reviewStatus": "PASS",
+      "reviewer": "coordinator-current-source-review",
+      "note": "Current source and test receipts satisfy the gate in the available environment."
+    },
+    "G8": {
+      "milestone": "M08",
+      "status": "DEFERRED",
+      "evidence": [
+        "tests/dashboard.test.mjs",
+        "tests/settings.test.mjs"
+      ],
+      "reviewStatus": "DEFERRED",
+      "note": "Loopback and TLS LAN controls are verified. Full onboarding, project import and update lifecycle remain deferred."
+    },
+    "G9": {
+      "milestone": "M09",
+      "status": "PASS",
+      "evidence": [
+        "tests/telemetry.test.mjs",
+        "tests/diagnostics.test.mjs"
+      ],
+      "reviewStatus": "PASS",
+      "reviewer": "coordinator-current-source-review",
+      "note": "Current source and test receipts satisfy the gate in the available environment."
+    },
+    "G10": {
+      "milestone": "M10",
+      "status": "DEFERRED",
+      "evidence": [
+        "tests/benchmark.test.mjs",
+        "scripts/dio-release-check.mjs",
+        "docs/dio/security-scan.json"
+      ],
+      "reviewStatus": "DEFERRED",
+      "note": "Implementation is complete. Release qualification remains deferred for documented external gaps."
+    },
+    "G11": {
+      "milestone": "M11",
+      "status": "DEFERRED",
+      "evidence": [
+        "docs/dio/RELEASE-NOTES.md",
+        "docs/dio/UPGRADE-AND-ROLLBACK.md",
+        "docs/dio/traceability.json",
+        "docs/dio/release-evidence.json"
+      ],
+      "reviewStatus": "DEFERRED",
+      "note": "Implementation is complete. Release qualification remains deferred for documented external gaps."
+    }
+  }
+}

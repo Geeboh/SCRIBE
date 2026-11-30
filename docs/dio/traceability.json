@@ -1,0 +1,419 @@
+{
+  "schemaVersion": 1,
+  "goal": "Documenter Intelligence Overhaul",
+  "requirements": {
+    "R-001": {
+      "implementationRefs": [
+        "lib/intelligence/provider.mjs",
+        "lib/engine.mjs"
+      ],
+      "testReceiptRefs": [
+        "tests/runtime.test.mjs"
+      ],
+      "reviewStatus": "PASS",
+      "reviewNote": "Coordinator source review matched implementation references to the current passing test receipt."
+    },
+    "R-002": {
+      "implementationRefs": [
+        "docs/dio/COMPATIBILITY.md",
+        "skills/omp-documenter/SKILL.md"
+      ],
+      "testReceiptRefs": [
+        "tests/extension.test.mjs"
+      ],
+      "reviewStatus": "PASS",
+      "reviewNote": "Coordinator source review matched implementation references to the current passing test receipt."
+    },
+    "R-003": {
+      "implementationRefs": [
+        "lib/intelligence/provider.mjs"
+      ],
+      "testReceiptRefs": [
+        "tests/intelligence.test.mjs"
+      ],
+      "reviewStatus": "PASS",
+      "reviewNote": "Coordinator source review matched implementation references to the current passing test receipt."
+    },
+    "R-004": {
+      "implementationRefs": [
+        "lib/intelligence/provider.mjs"
+      ],
+      "testReceiptRefs": [
+        "tests/intelligence.test.mjs"
+      ],
+      "reviewStatus": "PASS",
+      "reviewNote": "Coordinator source review matched implementation references to the current passing test receipt."
+    },
+    "R-005": {
+      "implementationRefs": [
+        "lib/intelligence/provider.mjs"
+      ],
+      "testReceiptRefs": [
+        "tests/intelligence.test.mjs"
+      ],
+      "reviewStatus": "DEFERRED",
+      "reviewNote": "No verified owner-mediated Tersio transport is configured. Native fallback is implemented and tested."
+    },
+    "R-006": {
+      "implementationRefs": [
+        "lib/intelligence/provider.mjs"
+      ],
+      "testReceiptRefs": [
+        "tests/intelligence.test.mjs"
+      ],
+      "reviewStatus": "PASS",
+      "reviewNote": "Coordinator source review matched implementation references to the current passing test receipt."
+    },
+    "R-007": {
+      "implementationRefs": [
+        "lib/intelligence/provider.mjs"
+      ],
+      "testReceiptRefs": [
+        "tests/intelligence.test.mjs"
+      ],
+      "reviewStatus": "PASS",
+      "reviewNote": "Coordinator source review matched implementation references to the current passing test receipt."
+    },
+    "R-008": {
+      "implementationRefs": [
+        "lib/intelligence/provider.mjs"
+      ],
+      "testReceiptRefs": [
+        "tests/intelligence.test.mjs"
+      ],
+      "reviewStatus": "PASS",
+      "reviewNote": "Coordinator source review matched implementation references to the current passing test receipt."
+    },
+    "R-009": {
+      "implementationRefs": [
+        "lib/intelligence/provider.mjs",
+        "lib/intelligence/impact.mjs"
+      ],
+      "testReceiptRefs": [
+        "tests/impact.test.mjs"
+      ],
+      "reviewStatus": "PASS",
+      "reviewNote": "Coordinator source review matched implementation references to the current passing test receipt."
+    },
+    "R-010": {
+      "implementationRefs": [
+        "lib/intelligence/ledger.mjs"
+      ],
+      "testReceiptRefs": [
+        "tests/ledger.test.mjs"
+      ],
+      "reviewStatus": "PASS",
+      "reviewNote": "Coordinator source review matched implementation references to the current passing test receipt."
+    },
+    "R-011": {
+      "implementationRefs": [
+        "lib/intelligence/ledger.mjs"
+      ],
+      "testReceiptRefs": [
+        "tests/ledger.test.mjs"
+      ],
+      "reviewStatus": "PASS",
+      "reviewNote": "Coordinator source review matched implementation references to the current passing test receipt."
+    },
+    "R-012": {
+      "implementationRefs": [
+        "lib/intelligence/ledger.mjs"
+      ],
+      "testReceiptRefs": [
+        "tests/ledger.test.mjs"
+      ],
+      "reviewStatus": "PASS",
+      "reviewNote": "Coordinator source review matched implementation references to the current passing test receipt."
+    },
+    "R-013": {
+      "implementationRefs": [
+        "lib/intelligence/impact.mjs"
+      ],
+      "testReceiptRefs": [
+        "tests/impact.test.mjs"
+      ],
+      "reviewStatus": "PASS",
+      "reviewNote": "Coordinator source review matched implementation references to the current passing test receipt."
+    },
+    "R-014": {
+      "implementationRefs": [
+        "lib/engine.mjs",
+        "lib/intelligence/impact.mjs"
+      ],
+      "testReceiptRefs": [
+        "tests/v2.test.mjs",
+        "tests/impact.test.mjs"
+      ],
+      "reviewStatus": "PASS",
+      "reviewNote": "Coordinator source review matched implementation references to the current passing test receipt."
+    },
+    "R-015": {
+      "implementationRefs": [
+        "lib/intelligence/qa.mjs"
+      ],
+      "testReceiptRefs": [
+        "tests/qa.test.mjs"
+      ],
+      "reviewStatus": "PASS",
+      "reviewNote": "Coordinator source review matched implementation references to the current passing test receipt."
+    },
+    "R-016": {
+      "implementationRefs": [
+        "lib/intelligence/ledger.mjs"
+      ],
+      "testReceiptRefs": [
+        "tests/ledger.test.mjs"
+      ],
+      "reviewStatus": "PASS",
+      "reviewNote": "Coordinator source review matched implementation references to the current passing test receipt."
+    },
+    "R-017": {
+      "implementationRefs": [
+        "lib/engine.mjs",
+        "lib/intelligence/ledger.mjs"
+      ],
+      "testReceiptRefs": [
+        "tests/v2.test.mjs",
+        "tests/ledger.test.mjs"
+      ],
+      "reviewStatus": "PASS",
+      "reviewNote": "Coordinator source review matched implementation references to the current passing test receipt."
+    },
+    "R-018": {
+      "implementationRefs": [
+        "lib/engine.mjs",
+        "skills/omp-documenter/SKILL.md"
+      ],
+      "testReceiptRefs": [
+        "tests/v2.test.mjs"
+      ],
+      "reviewStatus": "PASS",
+      "reviewNote": "Coordinator source review matched implementation references to the current passing test receipt."
+    },
+    "R-019": {
+      "implementationRefs": [
+        "lib/intelligence/impact.mjs",
+        "lib/engine.mjs"
+      ],
+      "testReceiptRefs": [
+        "tests/impact.test.mjs",
+        "tests/v2.test.mjs"
+      ],
+      "reviewStatus": "PASS",
+      "reviewNote": "Coordinator source review matched implementation references to the current passing test receipt."
+    },
+    "R-020": {
+      "implementationRefs": [
+        "lib/engine.mjs"
+      ],
+      "testReceiptRefs": [
+        "tests/v2.test.mjs"
+      ],
+      "reviewStatus": "PASS",
+      "reviewNote": "Coordinator source review matched implementation references to the current passing test receipt."
+    },
+    "R-021": {
+      "implementationRefs": [
+        "lib/engine.mjs"
+      ],
+      "testReceiptRefs": [
+        "tests/v2.test.mjs"
+      ],
+      "reviewStatus": "PASS",
+      "reviewNote": "Coordinator source review matched implementation references to the current passing test receipt."
+    },
+    "R-022": {
+      "implementationRefs": [
+        "lib/engine.mjs",
+        "scripts/documenter.mjs"
+      ],
+      "testReceiptRefs": [
+        "tests/v2.test.mjs",
+        "tests/cli.test.mjs"
+      ],
+      "reviewStatus": "PASS",
+      "reviewNote": "Coordinator source review matched implementation references to the current passing test receipt."
+    },
+    "R-023": {
+      "implementationRefs": [
+        "lib/style.mjs",
+        "lib/engine.mjs"
+      ],
+      "testReceiptRefs": [
+        "tests/style.test.mjs",
+        "tests/v2.test.mjs"
+      ],
+      "reviewStatus": "PASS",
+      "reviewNote": "Coordinator source review matched implementation references to the current passing test receipt."
+    },
+    "R-024": {
+      "implementationRefs": [
+        "lib/style.mjs",
+        "lib/xberg-adapter.mjs"
+      ],
+      "testReceiptRefs": [
+        "tests/style.test.mjs",
+        "tests/xberg-adapter.test.mjs"
+      ],
+      "reviewStatus": "PASS",
+      "reviewNote": "Coordinator source review matched implementation references to the current passing test receipt."
+    },
+    "R-025": {
+      "implementationRefs": [
+        "skills/omp-documenter/SKILL.md",
+        "docs/dio/README.md"
+      ],
+      "testReceiptRefs": [
+        "tests/cli.test.mjs"
+      ],
+      "reviewStatus": "PASS",
+      "reviewNote": "Coordinator source review matched implementation references to the current passing test receipt."
+    },
+    "R-026": {
+      "implementationRefs": [
+        "lib/intelligence/qa.mjs",
+        "lib/verification.mjs"
+      ],
+      "testReceiptRefs": [
+        "tests/qa.test.mjs",
+        "tests/verification.test.mjs"
+      ],
+      "reviewStatus": "PASS",
+      "reviewNote": "Coordinator source review matched implementation references to the current passing test receipt."
+    },
+    "R-027": {
+      "implementationRefs": [
+        "lib/intelligence/ledger.mjs",
+        "lib/intelligence/qa.mjs"
+      ],
+      "testReceiptRefs": [
+        "tests/ledger.test.mjs",
+        "tests/qa.test.mjs"
+      ],
+      "reviewStatus": "PASS",
+      "reviewNote": "Coordinator source review matched implementation references to the current passing test receipt."
+    },
+    "R-028": {
+      "implementationRefs": [
+        "lib/intelligence/runtime.mjs",
+        "lib/intelligence/telemetry.mjs"
+      ],
+      "testReceiptRefs": [
+        "tests/runtime.test.mjs",
+        "tests/telemetry.test.mjs"
+      ],
+      "reviewStatus": "PASS",
+      "reviewNote": "Coordinator source review matched implementation references to the current passing test receipt."
+    },
+    "R-029": {
+      "implementationRefs": [
+        "lib/intelligence/dashboard.mjs"
+      ],
+      "testReceiptRefs": [
+        "tests/dashboard.test.mjs"
+      ],
+      "reviewStatus": "DEFERRED",
+      "reviewNote": "Dashboard control plane covers observed intelligence, evidence, runs, quality and settings. Project import, onboarding and full admin update callbacks remain deferred."
+    },
+    "R-030": {
+      "implementationRefs": [
+        "lib/intelligence/settings.mjs"
+      ],
+      "testReceiptRefs": [
+        "tests/settings.test.mjs"
+      ],
+      "reviewStatus": "PASS",
+      "reviewNote": "Coordinator source review matched implementation references to the current passing test receipt."
+    },
+    "R-031": {
+      "implementationRefs": [
+        "lib/intelligence/dashboard.mjs"
+      ],
+      "testReceiptRefs": [
+        "tests/dashboard.test.mjs"
+      ],
+      "reviewStatus": "PASS",
+      "reviewNote": "Coordinator source review matched implementation references to the current passing test receipt."
+    },
+    "R-032": {
+      "implementationRefs": [
+        "lib/intelligence/telemetry.mjs"
+      ],
+      "testReceiptRefs": [
+        "tests/telemetry.test.mjs"
+      ],
+      "reviewStatus": "PASS",
+      "reviewNote": "Coordinator source review matched implementation references to the current passing test receipt."
+    },
+    "R-033": {
+      "implementationRefs": [
+        "lib/intelligence/diagnostics.mjs"
+      ],
+      "testReceiptRefs": [
+        "tests/diagnostics.test.mjs"
+      ],
+      "reviewStatus": "PASS",
+      "reviewNote": "Coordinator source review matched implementation references to the current passing test receipt."
+    },
+    "R-034": {
+      "implementationRefs": [
+        "lib/intelligence/benchmark.mjs"
+      ],
+      "testReceiptRefs": [
+        "tests/benchmark.test.mjs"
+      ],
+      "reviewStatus": "DEFERRED",
+      "reviewNote": "Benchmark runner records repeatable local observations, but no independent held-out truth set or correctness comparison is available on this host."
+    },
+    "R-035": {
+      "implementationRefs": [
+        "docs/dio/UPGRADE-AND-ROLLBACK.md",
+        "lib/intelligence/ledger.mjs"
+      ],
+      "testReceiptRefs": [
+        "tests/ledger.test.mjs",
+        "tests/v2.test.mjs"
+      ],
+      "reviewStatus": "PASS",
+      "reviewNote": "Coordinator source review matched implementation references to the current passing test receipt."
+    },
+    "R-036": {
+      "implementationRefs": [
+        "lib/intelligence/provider.mjs",
+        "lib/intelligence/dashboard.mjs",
+        "lib/intelligence/diagnostics.mjs"
+      ],
+      "testReceiptRefs": [
+        "tests/intelligence.test.mjs",
+        "tests/dashboard.test.mjs",
+        "tests/diagnostics.test.mjs"
+      ],
+      "reviewStatus": "PASS",
+      "reviewNote": "Coordinator source review matched implementation references to the current passing test receipt."
+    },
+    "R-037": {
+      "implementationRefs": [
+        "src/index.js",
+        "scripts/documenter.mjs",
+        "skills/omp-documenter/SKILL.md"
+      ],
+      "testReceiptRefs": [
+        "tests/extension.test.mjs",
+        "tests/cli.test.mjs"
+      ],
+      "reviewStatus": "PASS",
+      "reviewNote": "Coordinator source review matched implementation references to the current passing test receipt."
+    },
+    "R-038": {
+      "implementationRefs": [
+        "lib/intelligence/dashboard.mjs",
+        "docs/dio/UPGRADE-AND-ROLLBACK.md"
+      ],
+      "testReceiptRefs": [
+        "tests/dashboard.test.mjs"
+      ],
+      "reviewStatus": "DEFERRED",
+      "reviewNote": "Dashboard update, repair, install and uninstall callbacks remain unavailable. Mutations fail closed instead of performing unverified actions."
+    }
+  }
+}

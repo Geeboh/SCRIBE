@@ -7,7 +7,7 @@ const actions = new Set([
   "scan", "status", "record", "publish", "check",
   "preview", "plan", "initial", "maintain", "overhaul",
   "archive", "stage", "validate", "promote", "resume",
-  "archives", "restore", "page", "style", "doctor", "details", "scan-v2", "ocr"
+  "archives", "restore", "page", "style", "doctor", "details", "scan-v2", "ocr", "intelligence"
 ]);
 
 const valueFields = {
@@ -30,6 +30,7 @@ Usage:
   node scripts/documenter.mjs check --root PATH [--strict]
   node scripts/documenter.mjs record|publish --root PATH --input FILE
   node scripts/documenter.mjs initial|maintain|overhaul --root PATH [options]
+  node scripts/documenter.mjs intelligence --root PATH --operation probe|query|plan
   node scripts/documenter.mjs preview|plan --root PATH [options]
   node scripts/documenter.mjs archive|validate|promote|resume --root PATH --run-id RUN_ID
   node scripts/documenter.mjs stage --root PATH --run-id RUN_ID --input FILE
@@ -43,7 +44,7 @@ Options:
   --set ID, --dest PATH, --frontpage none|root|all
   --style existing|fresh, --style-from PATH, --dry-run, --strict
   --input FILE, --run-id ID, --archive-id ID, --path PATH, --new-path PATH
-  --expected-sha256 HASH, --source PATH, --mode MODE, --result-id ID
+  --expected-sha256 HASH, --source PATH, --mode MODE, --result-id ID, --operation OP
   --file PATH, --fixture PATH, --expected-phrase TEXT, --model-root PATH
   --model-id ID, --source-path PATH, --language CODE, --backend ID
 
@@ -51,6 +52,7 @@ The deterministic engine does not generate prose. External output remains guarde
 Optional graph, merge, indexed lexical search, renderer and example adapters are available through their documented scripts; semantic search remains disabled without measured capability.
 Exit 0 means success, 2 means conflict or unsatisfied check, and 1 means invalid input or execution error.
 `;
+
 
 async function main() {
   const args = process.argv.slice(2);

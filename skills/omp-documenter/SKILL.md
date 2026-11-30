@@ -22,6 +22,10 @@ Run from the intended repository root:
 
 The skill can also be invoked directly with `/skill:omp-documenter initial` or `maintain` when OMP skill commands are enabled. It does not require a particular orchestration mode or model.
 
+## Intelligence and diagnostics
+
+Use `documenter intelligence --operation probe` for canonical repository identity, source snapshot and provider capabilities. Use `--operation query` with a bounded JSON query for source symbols or module relationships, `--operation plan` for incremental impact, `--operation ledger` for source-linked claims and unknowns, `--operation coverage` for declared denominators, and `--operation diagnostics` for offline ZIP analysis. Tersio CodeGraph is optional and status-only unless a verified owner transport is available; native source inspection remains the fallback. Graph relationships are discovery evidence, not runtime proof.
+
 Use the `documenter_state` tool for deterministic state operations. Its `action` is `scan`, `status`, `record`, `publish`, or `check`; serialize operation data as the `inputJson` string when needed. The optional `root` selects a child of the session directory; `strict` requests strict checking. The standalone equivalent is:
 
 ```bash

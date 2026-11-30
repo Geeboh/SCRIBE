@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "tool": "Semgrep",
+  "version": "1.185.0",
+  "scope": ["lib/intelligence", "scripts/documenter-dashboard.mjs"],
+  "command": "mcp__semgrep_scan with all DIO JavaScript modules",
+  "status": "PASS",
+  "findings": [],
+  "errors": [],
+  "notes": [
+    "An earlier low-confidence warning on dynamic Markdown fence regex was removed by replacing dynamic RegExp construction with bounded character checks.",
+    "An earlier low-confidence warning on settings dynamic paths was removed by rejecting reserved segments and using descriptor-based access.",
+    "This scan does not qualify optional remote link checks, dependency advisories, or unavailable host matrices."
+  ]
+}
