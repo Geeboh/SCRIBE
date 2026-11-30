@@ -7,9 +7,9 @@
 - Runtime: Node.js v24.22.3 on Linux x64.
 - Runtime dependencies: Node built-ins; Git for Git-repository fixtures; repository-local Android Open Source Project Xberg fixtures under `tests/fixtures/xberg/`.
 - Automated suite: `npm test`.
-- Result: **110 test cases recorded; one OCR fixture case is environment-dependent.**
+- Result: **155 test cases recorded; one OCR fixture case is skipped when the fixture is not provisioned.**
 
-The release target is Node.js 22 or later. Node.js 22.23.5, 24.22.3, and 26.13.1 passed the product suite and syntax checks. Bun 1.4.5 passed the current 110-test suite. Local Tesseract OCR passed real raster and image-only PDF qualification. OMP 19.3.0 isolated host qualification passed, with Busy queueing deferred as future work.
+The release target is Node.js 22 or later. The merged release branch passed Node.js 22, 24 and 26 GitHub checks. The clean release worktree passed 154 tests with one environment-dependent OCR skip on Node.js 24.22.3. Bun and live OMP workflow qualification remain unverified for this release.
 
 ## What the automated tests establish
 

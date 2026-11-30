@@ -23,7 +23,7 @@ const valueFields = {
   "--package-sha256": "packageSha256"
 };
 
-const help = `OMP Documenter 2.0.3
+const help = `OMP Documenter 2.1.0
 
 Usage:
   node scripts/documenter.mjs scan|status --root PATH

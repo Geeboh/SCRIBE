@@ -5,6 +5,28 @@
 OMP Documenter is an Oh My Pi extension package with an agent skill and a deterministic integrity engine. The agent investigates the repository and writes the explanation. The engine inventories files, checks evidence locations and hashes, tracks coverage, and protects existing documentation when pages are published.
 
 Unknown facts remain visible, with their impact and a practical way to resolve them. This repository has also documented itself with OMP Documenter.
+## Install without coding
+
+Run this from a terminal with Node.js 22 or later, OMP, npm, and curl:
+
+```bash
+curl -fsSL https://github.com/Geeboh/omp-documenter/releases/latest/download/omp-documenter-install.sh -o /tmp/omp-documenter-install.sh && bash /tmp/omp-documenter-install.sh
+```
+
+The installer verifies the release checksum, installs to `~/.local/share/omp-documenter`, approves only the pinned native build scripts, and links the plugin to your user OMP profile. Start a new OMP session, then run `/documenter initial`.
+
+Update the owned installation:
+
+```bash
+bash /tmp/omp-documenter-install.sh --update
+```
+
+Uninstall without deleting project documentation state:
+
+```bash
+curl -fsSL https://github.com/Geeboh/omp-documenter/releases/latest/download/omp-documenter-uninstall.sh -o /tmp/omp-documenter-uninstall.sh && bash /tmp/omp-documenter-uninstall.sh
+```
+
 
 ## Start here
 
@@ -60,7 +82,7 @@ chmod +x /tmp/omp-documenter-install.sh
 Pin a release when you need reproducibility:
 
 ```bash
-curl -fsSL https://github.com/Geeboh/omp-documenter/releases/download/v2.0.3/omp-documenter-install.sh \
+curl -fsSL https://github.com/Geeboh/omp-documenter/releases/download/v2.1.0/omp-documenter-install.sh \
   -o /tmp/omp-documenter-install.sh
 chmod +x /tmp/omp-documenter-install.sh
 /tmp/omp-documenter-install.sh
@@ -142,7 +164,7 @@ Use `--update` to repair the installed package. Use `doctor`, `resume`, and a re
 
 ## Compatibility and v2 lifecycle
 
-Documenter 2.0.3 requires Node.js 22 or later. The current qualification run passes 111 tests on Node.js 22, 24, and 26, plus Bun 1.4.5.
+Documenter 2.1.0 requires Node.js 22 or later. The merged release branch passed Node.js 22, 24 and 26 CI checks. Live OMP workflow qualification remains partial.
 
 The v2 engine retains `scan`, `status`, `record`, `publish`, and `check`. It adds guarded `preview`, `plan`, `overhaul`, `archive`, `stage`, `validate`, `promote`, `resume`, `archives`, `restore`, `page`, `style`, `doctor`, `details`, and `ocr` actions. Use the repository-relative lifecycle documented in [the user guide](docs/USER-GUIDE.md) and [the documentation-set reference](docs/DOCUMENTATION-SET.md).
 
