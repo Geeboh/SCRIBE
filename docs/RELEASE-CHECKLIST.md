@@ -4,7 +4,7 @@ Use this checklist to separate pack evidence, product checks, host qualification
 
 ## Identity and scope
 
-- [ ] Record product version `2.0.0` and the exact source revision.
+- [ ] Record product version `2.0.3` and the exact source revision.
 - [ ] Record handoff pack version `1.0.0` separately from product version.
 - [ ] Record working-tree state and every artifact hash.
 - [ ] State implemented core, optional adapters, and unsupported scope.

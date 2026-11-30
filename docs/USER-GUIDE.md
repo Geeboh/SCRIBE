@@ -1,6 +1,6 @@
 # OMP Documenter user guide
 
-Version 2.0.0 · 26 November 2026
+Version 2.0.3 · 30 November 2026
 
 ## Contents
 
@@ -47,27 +47,33 @@ omp --version
 git --version
 ```
 
-### Install or upgrade from the release wrappers
+### Install, update, or uninstall release wrappers
 
-Download `omp-documenter-install.sh` and `omp-documenter-uninstall.sh` from the `v2.0.2` release. The install wrapper verifies the installer checksum, installs or upgrades an owned directory, performs a no-script dependency install, approves only the pinned Tree-sitter packages, rebuilds native bindings, and links OMP.
+Download `omp-documenter-install.sh` and `omp-documenter-uninstall.sh` from the `v2.0.3` release. The install wrapper verifies the installer checksum, installs into `~/.local/share/omp-documenter`, performs a no-script dependency install, approves only the pinned Tree-sitter packages, rebuilds native bindings, and links the package to the user OMP profile.
 
 ```bash
-curl -fLO https://github.com/Geeboh/omp-documenter/releases/download/v2.0.2/omp-documenter-install.sh
+curl -fLO https://github.com/Geeboh/omp-documenter/releases/download/v2.0.3/omp-documenter-install.sh
 chmod +x omp-documenter-install.sh
 ./omp-documenter-install.sh
 ```
 
-Run the same command to upgrade the default installation. Use `--fresh` only for deliberate replacement. Use `--dir /absolute/path` for another location.
+Update the existing installation:
+
+```bash
+./omp-documenter-install.sh --update
+```
+
+Use `--fresh` only for deliberate replacement. Use `--dir /absolute/path` for a separate installation. The wrapper migrates an owned versioned installation to the stable directory.
 
 Uninstall the package without touching project `.documenter` state:
 
 ```bash
-curl -fLO https://github.com/Geeboh/omp-documenter/releases/download/v2.0.2/omp-documenter-uninstall.sh
+curl -fLO https://github.com/Geeboh/omp-documenter/releases/download/v2.0.3/omp-documenter-uninstall.sh
 chmod +x omp-documenter-uninstall.sh
 ./omp-documenter-uninstall.sh
 ```
 
-For manual installation, use the self-contained `omp-documenter-2.0.2-install.mjs`, then run `npm install --omit=dev --ignore-scripts`, approve the four pinned Tree-sitter packages with `npm install-scripts approve`, run `npm rebuild`, and link with `omp plugin link`.
+For manual installation, use the self-contained `omp-documenter-2.0.3-install.mjs`, run the documented dependency setup, and link the result with `omp plugin link --scope=user /absolute/path/to/omp-documenter`.
 
 Start a new OMP session from the repository root:
 
@@ -84,7 +90,7 @@ If you do not want a persistent plugin link, load the entire package directory f
 
 ```bash
 cd /path/to/your/project
-omp --extension "$HOME/.local/share/omp-documenter-2.0.1"
+omp --extension "$HOME/.local/share/omp-documenter"
 ```
 
 Use the package directory so OMP can discover the bundled skill. Loading only `src/index.js` is not the recommended installation method.
@@ -113,6 +119,18 @@ Documenter should continue through the following work without pausing merely bec
 8. Rescan after publication to obtain current page hashes, confirm the source snapshot is unchanged, then record reviews and evidence against that analysis snapshot.
 9. Check links, freshness, coverage, clarity and unresolved issues.
 10. Report the outcome and the exact remaining gaps.
+
+### Run the guided wizard
+
+Use the wizard when you want one prompt to collect run settings before the agent starts the full workflow:
+
+```text
+/documenter wizard
+```
+
+The form asks for the workflow (`initial`, `maintain`, or `overhaul`), documentation destination, style and front-page choices, strict checking, and whether to update project and release material. The agent continues through inventory, review, publication, evidence recording, and checks without pausing at stage boundaries. It updates project or release material only when selected and still preserves protected human-written pages.
+
+For autonomous defaults, run `/documenter wizard yolo`. It keeps the required settings form, records unspecified choices with actor `agent-yolo`, and does not wait for approval pauses. This mode does not expand the requested scope or treat autonomous decisions as user approval.
 
 ### Default chapter structure
 

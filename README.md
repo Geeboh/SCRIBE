@@ -4,7 +4,7 @@
 
 OMP Documenter is an Oh My Pi extension package with an agent skill and a deterministic integrity engine. The agent investigates the repository and writes the explanation. The engine inventories files, checks evidence locations and hashes, tracks coverage, and protects existing documentation when pages are published.
 
-Documentation must be clear, consistent and user friendly. Every factual explanation must have sufficient evidence. Unknown facts remain visible, with their impact and a practical way to resolve them.
+Unknown facts remain visible, with their impact and a practical way to resolve them. This repository has also documented itself with OMP Documenter.
 
 ## Start here
 
@@ -28,6 +28,14 @@ Documentation must be clear, consistent and user friendly. Every factual explana
    /documenter initial
    ```
 
+For a guided run, use the wizard. It collects workflow, destination, style, front-page, checking, and optional project/release update choices before continuing:
+
+```text
+
+/documenter wizard
+```
+For autonomous defaults, use `/documenter wizard yolo`. It still collects required operational settings in one form, records autonomous decisions as `agent-yolo`, and does not wait for approval pauses.
+
 5. After code changes, run the maintenance workflow:
 
    ```text
@@ -36,22 +44,28 @@ Documentation must be clear, consistent and user friendly. Every factual explana
 
 The directory passed to `plugin link` must remain available. For a single session, load the package directory with `omp --extension /absolute/path/to/omp-documenter` instead.
 
-## Release install and uninstall
+## Release install, update, and uninstall
 
-Download the release wrappers. The install wrapper verifies the installer checksum, installs or upgrades an owned directory, approves only the four pinned Tree-sitter native scripts, rebuilds them, and links the package.
+Download the release wrappers. The install wrapper verifies the installer checksum, installs into `~/.local/share/omp-documenter`, approves only the four pinned Tree-sitter native scripts, rebuilds them, and links the package to the user OMP profile.
 
 ```bash
-curl -fLO https://github.com/Geeboh/omp-documenter/releases/download/v2.0.2/omp-documenter-install.sh
+curl -fLO https://github.com/Geeboh/omp-documenter/releases/download/v2.0.3/omp-documenter-install.sh
 chmod +x omp-documenter-install.sh
 ./omp-documenter-install.sh
 ```
 
-Upgrade the existing default installation with the same command. Use `--fresh` only when replacing it deliberately. Use `--dir /absolute/path` for another installation location.
+Update the existing installation explicitly:
+
+```bash
+./omp-documenter-install.sh --update
+```
+
+Use `--fresh` only to replace an owned installation deliberately. Use `--dir /absolute/path` for a separate installation. The wrapper migrates an owned versioned installation to the stable directory.
 
 Uninstall without touching project `.documenter` state:
 
 ```bash
-curl -fLO https://github.com/Geeboh/omp-documenter/releases/download/v2.0.2/omp-documenter-uninstall.sh
+curl -fLO https://github.com/Geeboh/omp-documenter/releases/download/v2.0.3/omp-documenter-uninstall.sh
 chmod +x omp-documenter-uninstall.sh
 ./omp-documenter-uninstall.sh
 ```
@@ -72,6 +86,7 @@ chmod +x omp-documenter-uninstall.sh
 | Command in OMP | Result |
 | --- | --- |
 | `/documenter initial` | Inventory the repository, investigate components, fill missing documentation and report remaining gaps. |
+| `/documenter wizard` | Collect run choices in one form, then complete the selected documentation workflow and optional project/release updates. |
 | `/documenter maintain` | Compare the current repository with previous evidence, update safe-to-replace pages, preserve edited content and flag uncertainty. |
 | `/documenter status` | Recheck live files and show current coverage and attention items without changing state. |
 | `/documenter check` | Check mechanical integrity, stale records, page changes and supported local links. |
@@ -90,7 +105,7 @@ Parallel component reviews default to **automatic, with up to three workers plus
 
 ## Compatibility and v2 lifecycle
 
-Documenter 2.0.1 requires Node.js 22 or later. The current qualification run passes 105 tests on Node.js 24.22.3 and Bun 1.4.5, including real Xberg PDF/DOCX extraction, Tree-sitter symbol graphs, offline ranking evaluation and local Tesseract OCR.
+Documenter 2.0.3 requires Node.js 22 or later. The current qualification run passes 110 test cases on Node.js 24.22.3 and Bun 1.4.5, with one OCR fixture case depending on the local raster fixture.
 
 The v2 engine retains `scan`, `status`, `record`, `publish`, and `check`. It adds guarded `preview`, `plan`, `overhaul`, `archive`, `stage`, `validate`, `promote`, `resume`, `archives`, `restore`, `page`, `style`, `doctor`, `details`, and `ocr` actions. Use the repository-relative lifecycle documented in [the user guide](docs/USER-GUIDE.md) and [the documentation-set reference](docs/DOCUMENTATION-SET.md).
 

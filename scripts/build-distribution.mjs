@@ -79,7 +79,8 @@ try {
       fs.writeFileSync(absolute, Buffer.from(file.base64, "base64"), { flag: "wx", mode: file.mode });
       if (hash(fs.readFileSync(absolute)) !== file.sha256) throw new Error("Installed content check failed: " + file.path);
     }
-    process.stdout.write("Installed OMP Documenter " + distribution.version + " (" + distribution.files.length + " files) in:\\n" + destination + "\\n\\nNext: run omp plugin link with this directory as its argument, then start OMP in your project and run /documenter initial.\\n");
+    fs.writeFileSync(path.join(destination, ".omp-documenter-install.json"), JSON.stringify({ schemaVersion: 1, package: distribution.name, version: distribution.version, managedBy: "omp-documenter-installer" }) + "\\n", { flag: "wx", mode: 0o600 });
+    process.stdout.write("Installed OMP Documenter " + distribution.version + " (" + (distribution.files.length + 1) + " files) in:\\n" + destination + "\\n\\nNext: run omp plugin link with this directory as its argument, then start OMP in your project and run /documenter initial.\\n");
   }
 } catch (error) {
   process.stderr.write("Documenter installer: " + error.message + "\\n");
@@ -93,6 +94,10 @@ try {
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   try {
     if (process.argv.length !== 3) throw new Error("Usage: node scripts/build-distribution.mjs /absolute/new-installer.mjs");
-    process.stdout.write(`${JSON.stringify(buildInstaller(path.resolve(process.argv[2])), null, 2)}\n`);
+    const result = buildInstaller(path.resolve(process.argv[2]));
+    const checksum = `${result.sha256}  ${path.basename(result.output)}\n`;
+    const checksumPath = `${result.output}.sha256`;
+    fs.writeFileSync(checksumPath, checksum, { flag: "wx", mode: 0o644 });
+    process.stdout.write(`${JSON.stringify({ ...result, checksum: checksumPath }, null, 2)}\n`);
   } catch (error) { process.stderr.write(`${error.message}\n`); process.exitCode = 1; }
 }

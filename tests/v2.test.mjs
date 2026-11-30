@@ -38,6 +38,7 @@ test('v2 plan through promotion preserves exact staged bytes and generation iden
   const runId = planned.runId;
   const archived = runOperation('archive', { root, input: { runId } });
   assert.equal(archived.verified, true);
+  assert.ok(archived.stateEntries > 0);
   const content = '# API\n\nUse `answer`.\n';
   const staged = runOperation('stage', { root, input: { runId, pages: [{ path: 'docs/api/api.md', content }] } });
   assert.equal(staged.stagedFiles[0].sha256, sha256(content));
@@ -68,10 +69,54 @@ test('v2 page lifecycle accepts edits then releases, renames and retires with hi
   assert.equal(state.history.length, 2);
 });
 
+test('v2 ownership migration retires legacy hashes and checks accepted v2 pages', t => {
+  const root = fixture(t);
+  put(root, '.documenter/config.json', JSON.stringify({
+    version: 1,
+    docsRoot: 'docs/documenter',
+    exclude: [],
+    maxFileBytes: 2 * 1024 * 1024,
+    gitPolicy: { branchMode: 'manual', branchPrefix: 'docs/' },
+    parallel: { mode: 'auto', maxWorkers: 3 },
+  }));
+  const page = path.join(root, 'docs/documenter/guide.md');
+  const current = fs.readFileSync(page, 'utf8');
+  put(root, '.documenter/ownership.json', JSON.stringify({
+    version: 1,
+    pages: [{ path: 'docs/documenter/guide.md', sha256: sha256('legacy'), updatedAt: new Date().toISOString() }],
+  }));
+  runOperation('plan', { root, input: { dest: 'docs/documenter', style: 'fresh' } });
+  const migratedConfig = JSON.parse(fs.readFileSync(path.join(root, '.documenter/config.json'), 'utf8'));
+  assert.equal(migratedConfig.schemaVersion, 2);
+  assert.equal(migratedConfig.limits.maxInputBytes, 2 * 1024 * 1024);
+  assert.equal(migratedConfig.parallel.maxTasks, 3);
+  assert.equal(migratedConfig.gitPolicy.uncommittedSource, 'include-with-hashes');
+  assert.equal(migratedConfig.adapterPolicy.defaultRenderer, 'github-markdown');
+  assert.equal(migratedConfig.version, undefined);
+  assert.ok(fs.existsSync(path.join(root, '.documenter/sets/default/config.json')));
+  const accepted = runOperation('page', {
+    root,
+    input: { operation: 'accept', path: 'docs/documenter/guide.md', expectedSha256: sha256(current), reason: 'Migrate reviewed page ownership.' },
+  });
+  assert.equal(accepted.ok, true);
+  assert.equal(fs.existsSync(path.join(root, '.documenter/ownership.json')), false);
+  const migrations = fs.readdirSync(path.join(root, '.documenter', 'migrations'));
+  assert.ok(migrations.some(id => fs.existsSync(path.join(root, '.documenter', 'migrations', id, 'original', 'ownership.json'))));
+  const checked = runOperation('check', { root, input: {} });
+  assert.deepEqual(checked.attention.stalePages, []);
+});
+
 test('explicit missing style source fails without selecting Fresh', t => {
   const root = fixture(t);
   assert.throws(() => runOperation('style', { root, input: { operation: 'import', source: 'missing-style.md' } }), /style source|STYLE_SOURCE_UNAVAILABLE/i);
   assert.equal(fs.existsSync(path.join(root, '.documenter/styles')), false);
+});
+
+test('style show is read-only and does not initialize v2 state', t => {
+  const root = fixture(t);
+  const shown = runOperation('style', { root, input: { operation: 'show' } });
+  assert.equal(shown.ok, true);
+  assert.equal(fs.existsSync(path.join(root, '.documenter')), false);
 });
 
 test('explicit destination values preserve quoted-path semantics at the engine boundary', t => {
@@ -88,6 +133,19 @@ test('front-page manifest permits selected root entry pages during staging', t =
   runOperation('archive', { root, input: { runId: planned.runId } });
   const staged = runOperation('stage', { root, input: { runId: planned.runId, pages: [{ path: 'README.md', content: '# Updated root\\n' }] } });
   assert.equal(staged.ok, true);
+});
+
+test('front-page all discovers component entry pages without scanning tooling', t => {
+  const root = fixture(t);
+  put(root, 'README.md', '# Root\n');
+  put(root, 'src/README.md', '# Source\n');
+  put(root, 'vendor/README.md', '# Vendor\n');
+  put(root, '.documenter/config.json', JSON.stringify({ version: 1, docsRoot: 'docs/documenter', exclude: ['vendor'], maxFileBytes: 2 * 1024 * 1024, gitPolicy: { branchMode: 'manual', branchPrefix: 'docs/' }, parallel: { mode: 'auto', maxWorkers: 3 } }));
+  put(root, '.overhaul/documenter-v2/README.md', '# Pack\n');
+  const result = runOperation('preview', { root, input: { dest: 'docs/api', frontpage: 'all', style: 'fresh' } });
+  assert.ok(result.plan.scope.frontpages.includes('README.md'));
+  assert.ok(result.plan.scope.frontpages.includes('src/README.md'));
+  assert.equal(result.plan.scope.frontpages.some(page => page.startsWith('.overhaul/')), false);
 });
 
 test('resume reconciles a promotion checkpoint from observed live hashes', t => {
@@ -110,10 +168,21 @@ test('restore requires live hashes and rejects non-document archive paths', t =>
   const planned = runOperation('plan', { root, input: { dest: 'docs/documenter', style: 'fresh' } });
   const archived = runOperation('archive', { root, input: { runId: planned.runId } });
   const pagePath = path.join(root, 'docs/documenter/guide.md');
+  const originalContent = fs.readFileSync(pagePath, 'utf8');
   fs.writeFileSync(pagePath, '# Human edit\\n');
   assert.throws(() => runOperation('restore', { root, input: { archiveId: archived.archiveId } }), /expectedDocumentHashes/);
-  const restored = runOperation('restore', { root, input: { archiveId: archived.archiveId, expectedDocumentHashes: { 'docs/documenter/guide.md': sha256('# Human edit\\n') } } });
+  const archiveManifest = JSON.parse(fs.readFileSync(path.join(root, `.documenter/archives/${archived.archiveId}/manifest.json`), 'utf8'));
+  const expectedStateHashes = Object.fromEntries(archiveManifest.stateEntries.map(entry => [entry.path, sha256(fs.readFileSync(path.join(root, '.documenter', entry.path)))]));
+  const staleStateHashes = { ...expectedStateHashes, [archiveManifest.stateEntries[0].path]: '0'.repeat(64) };
+  assert.throws(() => runOperation('restore', { root, input: { archiveId: archived.archiveId, restoreState: true, expectedStateHashes, expectedDocumentHashes: { 'docs/documenter/guide.md': sha256('# Human edit\\n') } } }), /Restore conflict/);
+  assert.equal(fs.readFileSync(pagePath, 'utf8'), '# Human edit\\n');
+  fs.writeFileSync(pagePath, originalContent);
+  assert.throws(() => runOperation('restore', { root, input: { archiveId: archived.archiveId, restoreState: true, expectedStateHashes: staleStateHashes, expectedDocumentHashes: { 'docs/documenter/guide.md': sha256(originalContent) } } }), /State changed during restore/);
+  const restored = runOperation('restore', { root, input: { archiveId: archived.archiveId, restoreState: true, expectedStateHashes, expectedDocumentHashes: { 'docs/documenter/guide.md': sha256(originalContent) } } });
   assert.equal(restored.ok, true);
+  assert.equal(restored.status, 'restored');
+  assert.ok(restored.runId);
+  assert.ok(restored.restoredState.length > 0);
   const manifestPath = path.join(root, `.documenter/archives/${archived.archiveId}/manifest.json`);
   const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
   manifest.entries[0].path = 'src/app.js';
