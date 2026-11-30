@@ -14,7 +14,7 @@
   },
   "installer": {
     "artifact":"distribution/omp-documenter-2.1.0-install.mjs",
-    "sha256":"e24392a4c6bd2e22df4f6cf081f33b5bf78bef7a295b31c66812d70d8cd06429",
+    "sha256":"11c12ec92a1cf348f6ffe0ab16f423d73a1f4f87c1f227249c24ed3e7877ea0f",
     "lifecycle":"install/update/uninstall passed against a local HTTP artifact server with a fake OMP host",
     "ownership":"marker and checksum verified; unmanaged destinations rejected"
   },

@@ -1,13 +1,13 @@
 {
   "schemaVersion": 2,
   "productVersion": "2.1.0",
-  "sourceCommit": "6f18140bb1d1ed88dcd9753087eae387abb6e269",
+  "sourceCommit": "7c36737c6fd4d7dcf154ac55f32c6c7ac5d680ec",
   "workingTree": {
     "dirty": true,
-    "status": "M .github/workflows/ci.yml\n M CHANGELOG.md\n M README.md\n M distribution/omp-documenter-install.sh\n M distribution/omp-documenter-uninstall.sh\n M docs/DOCUMENTATION-GUIDE.md\n M docs/ENGINE.md\n M docs/RELEASE-CHECKLIST.md\n M docs/USER-GUIDE.md\n M docs/VALIDATION.md\n M docs/dio/release-evidence.json\n M package-lock.json\n M package.json\n M scripts/documenter.mjs\n M scripts/generate-guide.mjs\n M scripts/release-evidence.mjs\n?? distribution/omp-documenter-2.1.0-install.mjs\n?? distribution/omp-documenter-2.1.0-install.mjs.sha256\n?? docs/release-2.1.0-evidence.json\n?? release-evidence.json\n?? tests/install-wrapper.test.mjs",
-    "digest": "0e6dceca1ec40ca65f3856290399a7a25033989254223af9e69b9c882caa0646"
+    "status": "M distribution/omp-documenter-2.1.0-install.mjs\n M distribution/omp-documenter-2.1.0-install.mjs.sha256\n M docs/DOCUMENTATION-GUIDE.md\n M docs/DOCUMENTATION-SET.md\n M docs/RELEASE-CHECKLIST.md\n M docs/USER-GUIDE.md\n M docs/VALIDATION.md\n M docs/release-2.1.0-evidence.json\n M release-evidence.json",
+    "digest": "a3a5cd0a179f2690d73ed598f18c96ec9c2c185a28226736943296d15cfc6254"
   },
-  "generatedAt": "2026-11-30T06:56:23.000Z",
+  "generatedAt": "2026-11-30T07:45:10.000Z",
   "implementationStatus": "checkpointed",
   "qualificationStatus": "not-qualified",
   "runtimeResults": [
@@ -65,7 +65,7 @@
   "decisions": [
     "Handoff pack version 1.0.0; product target version is 2.1.0.",
     "Package metadata reports version 2.1.0.",
-    "Source revision is 6f18140bb1d1ed88dcd9753087eae387abb6e269.",
+    "Source revision is 7c36737c6fd4d7dcf154ac55f32c6c7ac5d680ec.",
     "Generator runtime is v24.22.3 on linux/x64; this is an observation, not product qualification.",
     "Pack integrity qualification is separate from product implementation and host qualification.",
     "Product qualification is not claimed by this metadata generator.",

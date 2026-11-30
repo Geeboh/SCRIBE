@@ -60,10 +60,10 @@ chmod +x /tmp/omp-documenter-install.sh
 
 Pin `v2.1.0` when you need a reproducible release:
 
+```bash
 curl -fsSL https://github.com/Geeboh/omp-documenter/releases/download/v2.1.0/omp-documenter-install.sh \
   -o /tmp/omp-documenter-install.sh
 chmod +x /tmp/omp-documenter-install.sh
-/tmp/omp-documenter-install.sh
 ```
 
 Repair or update an owned installation with `--update`. The wrapper redownloads the verified installer, rebuilds dependencies, and promotes a staged replacement with rollback protection:
@@ -93,7 +93,8 @@ For a manual install without the wrapper, download the latest self-contained ins
 
 ```bash
 curl -fsSL https://github.com/Geeboh/omp-documenter/releases/latest/download/omp-documenter-2.1.0-install.mjs \
-node "$tmp/omp-documenter-install.mjs" "$HOME/.local/share/omp-documenter-2.1.0"
+  -o /tmp/omp-documenter-2.1.0-install.mjs
+node /tmp/omp-documenter-2.1.0-install.mjs "$HOME/.local/share/omp-documenter-2.1.0"
 cd "$HOME/.local/share/omp-documenter-2.1.0"
 npm install --omit=dev --ignore-scripts
 omp plugin link --scope=user "$PWD"

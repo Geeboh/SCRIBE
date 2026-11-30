@@ -9,7 +9,7 @@
 - Automated suite: `npm test`.
 - Result: **155 test cases recorded; one OCR fixture case is skipped when the fixture is not provisioned.**
 
-The release target is Node.js 22 or later. The merged release branch passed Node.js 22, 24 and 26 GitHub checks. The clean release worktree passed 154 tests with one environment-dependent OCR skip on Node.js 24.22.3. Bun and live OMP workflow qualification remain unverified for this release.
+The DIO merge's GitHub checks passed Node.js 22, 24 and 26. This 2.1.0 release branch has a clean local run on Node.js 24.22.3; Node.js 22 and 26 reruns and this branch's installer-smoke CI result remain pending. Bun and full live OMP workflow qualification remain unverified for this release.
 
 ## What the automated tests establish
 

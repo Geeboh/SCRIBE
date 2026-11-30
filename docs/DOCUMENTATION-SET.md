@@ -53,7 +53,7 @@ The command contract is separate from this repository's v1 runtime. Do not repor
 
 ## Generate the combined guide
 
-Canonical source order is `README.md`, `docs/USER-GUIDE.md`, `docs/ARCHITECTURE.md`, `docs/ENGINE.md`, `docs/VALIDATION.md`, and `docs/ROADMAP.md`. Generate one derived file with:
+Canonical source order is `README.md`, `docs/USER-GUIDE.md`, `docs/ARCHITECTURE.md`, `docs/ENGINE.md`, `docs/VALIDATION.md`, `docs/ROADMAP.md`, `docs/dio/README.md`, `docs/dio/COMPATIBILITY.md`, `docs/dio/UPGRADE-AND-ROLLBACK.md`, and `docs/dio/RELEASE-NOTES.md`. Generate one derived file with:
 
 ```bash
 node scripts/generate-guide.mjs --root . --output docs/DOCUMENTATION-GUIDE.md
