@@ -4,14 +4,14 @@ Use this checklist to separate pack evidence, product checks, host qualification
 
 ## Identity and scope
 
-- [x] Record product version `2.1.0` and exact source revision.
+- [x] Record product version `2.1.1` and exact source revision.
 - [x] Record handoff pack version `1.0.0` separately from product version.
 - [x] Record working-tree state and artifact hashes.
 - [x] State implemented core, optional adapters, and unsupported scope.
 - [x] Licence selected as MIT in `LICENSE`; third-party provenance remains explicit.
-## 2.1.0 implementation evidence
+## 2.1.1 implementation evidence
 
-- [x] `docs/release-2.1.0-evidence.json` records current checks, installer lifecycle smoke, artifact hash and documentation sources.
+- [x] `release-2.1.1-evidence.json` records current checks, installer lifecycle smoke, artifact hash and documentation sources.
 - [x] `npm run check`, `npm test`, wrapper syntax/help, generated-guide validation and release-evidence generation passed in the clean release worktree.
 - [x] Install, `--update`, and uninstall passed against a local artifact server with a fake OMP host. Project state was not touched.
 - [ ] Node.js 22 and 26 clean-worktree reruns, Bun, Vale, lychee, remote links and full live OMP host qualification remain deferred.

@@ -10,7 +10,7 @@
     "wrapperHelp": "passed",
     "generatedGuide": {"passed":true,"sources":10},
     "releaseEvidenceGenerator": {"passed":true,"qualificationStatus":"not-qualified"},
-    "ciInstallerSmoke": "added to .github/workflows/ci.yml; pending branch CI"
+    "ciInstallerSmoke": "passed in PR #16; Node.js 22, 24 and 26 matrix and integrity checks passed"
   },
   "installer": {
     "artifact":"distribution/omp-documenter-2.1.0-install.mjs",
@@ -24,6 +24,6 @@
     "changelog":"CHANGELOG.md",
     "documenterSkill":"skills/omp-documenter/SKILL.md"
   },
-  "qualificationGaps":["Node.js 22 and 26 clean-worktree reruns are deferred","Live OMP host workflow remains partial","Bun, Vale, lychee and remote-link checks are not run"],
+  "qualificationGaps":["Node.js 22 and 26 local clean-worktree reruns are deferred","Live OMP host workflow remains partial","Bun, Vale, lychee and remote-link checks are not run"],
   "releaseDisposition":"IMPLEMENTATION_VERIFIED_QUALIFICATION_GAPS_DOCUMENTED"
 }

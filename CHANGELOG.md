@@ -4,6 +4,11 @@
 
 No changes yet.
 
+## 2.1.1 — 30 November 2026
+
+- Corrected qualification receipts after the 2.1.0 GitHub matrix and installer smoke completed.
+- Updated current documentation and patch artifacts to report local versus CI qualification accurately.
+
 ## 2.1.0 — 30 November 2026
 
 - Added DIO native intelligence, evidence ledger, impact planning, QA, diagnostics, telemetry, dashboard and safe settings controls.
