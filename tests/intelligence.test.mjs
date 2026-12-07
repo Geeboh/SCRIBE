@@ -27,6 +27,13 @@ test('repository identity and snapshot include canonical root and relevant untra
   assert.equal(snapshot.selectedPaths.length, snapshot.paths.length);
   assert.equal(snapshot.sourceSnapshotId.length, 64);
 });
+test('intelligence snapshots exclude source symlinks', t => {
+  const root = fixture();
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  fs.symlinkSync('app.js', path.join(root, 'src', 'link.js'));
+  const snapshot = buildRunSnapshot(root);
+  assert.equal(snapshot.paths.some(entry => entry.relativePath === 'src/link.js'), false);
+});
 
 test('native provider returns source-traceable verified symbol evidence', async () => {
   const root = fixture();

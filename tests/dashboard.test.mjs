@@ -17,6 +17,12 @@ test('dashboard rejects unauthorized mutations and origin violations', async () 
   const csrf = await app.handle({ method: 'POST', url: '/api/settings', headers: { authorization: 'Bearer secret', origin: 'https://evil.example' }, body: '{}' });
   assert.equal(csrf.status, 403);
 });
+test('LAN root does not embed backend data before authentication', async () => {
+  const app = createDashboardApp({ lan: true, token: '1234567890123456', tls: { key: 'key', cert: 'cert' }, data: { settings: { secret: 'hidden' } } });
+  const response = await app.handle({ method: 'GET', url: '/', headers: {} });
+  assert.equal(response.status, 200);
+  assert.equal(response.body.includes('hidden'), false);
+});
 
 test('dashboard path authorization rejects traversal and symlink escape', () => {
   const app = createDashboardApp({ token: 'secret', allowedRoots: ['/tmp/project'] });

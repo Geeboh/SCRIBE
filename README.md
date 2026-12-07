@@ -73,19 +73,13 @@ The directory passed to `plugin link` must remain available. For a single sessio
 Download the release wrapper directly from GitHub. It verifies the installer checksum, installs into `~/.local/share/omp-documenter`, approves only the four pinned Tree-sitter native scripts, rebuilds them, and links the package to the user OMP profile.
 
 ```bash
-curl -fsSL https://github.com/Geeboh/omp-documenter/releases/latest/download/omp-documenter-install.sh \
-  -o /tmp/omp-documenter-install.sh
-chmod +x /tmp/omp-documenter-install.sh
-/tmp/omp-documenter-install.sh
+curl -fsSL https://github.com/Geeboh/omp-documenter/releases/latest/download/omp-documenter-install.sh | bash
 ```
 
 Pin a release when you need reproducibility:
 
 ```bash
-curl -fsSL https://github.com/Geeboh/omp-documenter/releases/download/v2.1.1/omp-documenter-install.sh \
-  -o /tmp/omp-documenter-install.sh
-chmod +x /tmp/omp-documenter-install.sh
-/tmp/omp-documenter-install.sh
+curl -fsSL https://github.com/Geeboh/omp-documenter/releases/download/v2.1.2/omp-documenter-install.sh | bash
 ```
 
 ### Repair or update the installation
@@ -94,6 +88,12 @@ Run `--update` to redownload the verified installer, rebuild dependencies, and r
 
 ```bash
 /tmp/omp-documenter-install.sh --update
+```
+
+Direct update from GitHub:
+
+```bash
+curl -fsSL https://github.com/Geeboh/omp-documenter/releases/latest/download/omp-documenter-install.sh | bash -s -- --update
 ```
 
 Use `--fresh` only when `--update` cannot repair an owned installation:
@@ -164,7 +164,7 @@ Use `--update` to repair the installed package. Use `doctor`, `resume`, and a re
 
 ## Compatibility and v2 lifecycle
 
-Documenter 2.1.1 requires Node.js 22 or later. The merged release branch passed Node.js 22, 24 and 26 CI checks. Live OMP workflow qualification remains partial.
+Documenter 2.1.2 requires Node.js 22 or later. The local release verification passes 161 tests on Node.js 24.23.0. Node.js 22 and 26 remain CI matrix checks. Live OMP workflow qualification remains partial.
 
 The v2 engine retains `scan`, `status`, `record`, `publish`, and `check`. It adds guarded `preview`, `plan`, `overhaul`, `archive`, `stage`, `validate`, `promote`, `resume`, `archives`, `restore`, `page`, `style`, `doctor`, `details`, and `ocr` actions. Use the repository-relative lifecycle documented in [the user guide](docs/USER-GUIDE.md) and [the documentation-set reference](docs/DOCUMENTATION-SET.md).
 

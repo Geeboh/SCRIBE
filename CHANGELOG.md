@@ -3,6 +3,13 @@
 ## Unreleased
 
 No changes yet.
+## 2.1.2 — 7 December 2026
+
+- Fixed v2 promotion so unmanaged existing pages cannot be overwritten.
+- Bounded and retained diagnostic details across CLI processes.
+- Removed LAN dashboard data exposure and redacted example receipt environment values.
+- Fixed version reporting, OCR manifest failures, symlink inventory drift, and repeated link-anchor parsing.
+
 
 ## 2.1.1 — 30 November 2026
 
