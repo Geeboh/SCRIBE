@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
+import { spawnSync } from 'node:child_process';
 import {
   buildRepositoryIdentity,
   buildRunSnapshot,
@@ -34,6 +35,19 @@ test('intelligence snapshots exclude source symlinks', t => {
   const snapshot = buildRunSnapshot(root);
   assert.equal(snapshot.paths.some(entry => entry.relativePath === 'src/link.js'), false);
   assert.equal(snapshot.untrackedIncluded.includes('src/link.js'), false);
+});
+test('intelligence dirty metadata keeps tracked deletions', t => {
+  const root = fixture();
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  spawnSync('git', ['-C', root, 'init', '-q']);
+  spawnSync('git', ['-C', root, 'config', 'user.email', 'test@example.invalid']);
+  spawnSync('git', ['-C', root, 'config', 'user.name', 'test']);
+  spawnSync('git', ['-C', root, 'add', '.']);
+  spawnSync('git', ['-C', root, 'commit', '-qm', 'fixture']);
+  fs.rmSync(path.join(root, 'src', 'app.js'));
+  const identity = buildRepositoryIdentity(root);
+  assert.equal(identity.dirtyTracked, true);
+  assert.deepEqual(identity.relevantUntracked, []);
 });
 
 test('native provider returns source-traceable verified symbol evidence', async () => {

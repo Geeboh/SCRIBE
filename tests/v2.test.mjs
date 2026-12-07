@@ -275,6 +275,17 @@ test('broken-link diagnostics honor the byte budget for long findings', t => {
   assert.ok(details.bytes <= 64 * 1024);
   assert.ok(details.nextOffset > 0);
 });
+test('diagnostic retention reports unavailable tails honestly', t => {
+  const root = fixture(t);
+  const links = Array.from({ length: 12000 }, (_, index) => `[Missing ${index}](missing-${index}.md)`).join('\n');
+  put(root, 'docs/documenter/links.md', `# Links\n\n${links}\n`);
+  const result = runOperation('check', { root });
+  const details = runOperation('details', { root, input: { resultId: result.links.detailResultId, limit: 100 } });
+  assert.equal(details.total, 12000);
+  assert.equal(details.complete, false);
+  assert.ok(details.unavailableTail > 0);
+  assert.equal(details.hasMore, true);
+});
 
 test('fault injection leaves resumable lifecycle state', t => {
   const root = fixture(t);

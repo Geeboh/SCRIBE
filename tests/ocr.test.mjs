@@ -43,7 +43,11 @@ test('corrupt OCR manifest fails closed', t => {
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   fs.mkdirSync(path.join(root, '.documenter', 'ocr'), { recursive: true });
   fs.writeFileSync(path.join(root, '.documenter', 'ocr', 'models.json'), '{broken');
-  assert.throws(() => ocrStatus(root), /Cannot read OCR model manifest/);
+  const target = path.join(root, '.documenter', 'ocr', 'models', 'eng.traineddata');
+  fs.mkdirSync(path.dirname(target), { recursive: true });
+  fs.writeFileSync(target, 'model');
+  assert.throws(() => removeOcrModel(root, 'eng'), /Cannot read OCR model manifest/);
+  assert.equal(fs.existsSync(target), true);
 });
 test('missing verified model returns explicit OCR_REQUIRED', () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'documenter-ocr-missing-'));
