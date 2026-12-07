@@ -9,7 +9,7 @@
 - Automated suite: `npm test`.
 - Result: **164 tests passed locally on Node.js 24.23.0; one OCR fixture test was skipped because its fixture was not provisioned.**
 
-The release target is Node.js 22 or later. This release was verified locally on Node.js 24.23.0; CI declares Node.js 22, 24, and 26 matrix rows. The OCR fixture was not provisioned for this run, so local OCR qualification remains unverified. Live OMP workflow qualification remains partial.
+The current supported runtime baseline is Node.js 26.13.1 or later. This validation record was captured on Node.js 24.23.0; CI targets Node.js 26.13.1. The OCR fixture was not provisioned for this run, so local OCR qualification remains unverified. Live OMP workflow qualification remains partial.
 
 ## What the automated tests establish
 

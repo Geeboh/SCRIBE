@@ -6,8 +6,7 @@ import { execFileSync } from "node:child_process";
 import { pathToFileURL } from "node:url";
 
 const FALLBACK_PACK_VERSION = "1.0.0";
-const FALLBACK_NODE_MAJORS = [22, 24, 26];
-
+const FALLBACK_NODE_MAJORS = [26];
 function usage() {
   return [
     "Usage: node scripts/release-evidence.mjs [options]",

@@ -10,6 +10,6 @@
 | Vale | not verified | Style validation | NOT_RUN when unavailable |
 | lychee | not verified | Remote link validation | NOT_RUN offline |
 
-DIO requires Node.js 22 or later. The current checkout passed its baseline checks on Node.js 24.22.3. Node.js 22 and 26 qualification remain unperformed until those runtimes are available.
+DIO requires Node.js 26.13.1 or later. This compatibility record was captured on Node.js 24.22.3; the active CI target is Node.js 26.13.1. The current checkout's Node 26 qualification remains pending until that runtime is available locally or in CI.
 
 The installed Tersio package owns CodeGraph installation, indexing, watchers and synchronization. DIO does not invoke those lifecycle paths. A future owner-mediated status transport can be injected into the provider; missing transport selects native source analysis.

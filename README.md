@@ -8,7 +8,7 @@ SCRIBE is the documentation intelligence extension for Oh My Pi (OMP). Its skill
 
 ## Install
 
-Install the latest release from [Geeboh/SCRIBE](https://github.com/Geeboh/SCRIBE) with Node.js 22 or later, OMP, npm, and curl:
+Install the latest release from [Geeboh/SCRIBE](https://github.com/Geeboh/SCRIBE) with Node.js 26.13.1 or later, OMP, npm, and curl:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/Geeboh/SCRIBE/main/distribution/omp-documenter-install.sh | bash

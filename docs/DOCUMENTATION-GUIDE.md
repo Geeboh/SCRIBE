@@ -27,7 +27,7 @@ SCRIBE is the documentation intelligence extension for Oh My Pi (OMP). Its skill
 
 ## Install
 
-Install the latest release from [Geeboh/SCRIBE](https://github.com/Geeboh/SCRIBE) with Node.js 22 or later, OMP, npm, and curl:
+Install the latest release from [Geeboh/SCRIBE](https://github.com/Geeboh/SCRIBE) with Node.js 26.13.1 or later, OMP, npm, and curl:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/Geeboh/SCRIBE/main/distribution/omp-documenter-install.sh | bash
@@ -145,7 +145,7 @@ SCRIBE’s core engine has one pinned runtime dependency, `@xberg-io/xberg` 1.5.
 ### Prerequisites
 
 - An existing OMP installation supporting the extension interfaces listed in [validation](VALIDATION.md).
-- Node.js 22 or later for the supplied installer, standalone CLI and package tests.
+- Node.js 26.13.1 or later for the supplied installer, standalone CLI and package tests.
 - Read access to the repository, and write access to the chosen documentation and state directories.
 - Git available on `PATH` when the target is a Git repository. Non-Git folders are supported with a filesystem inventory.
 
@@ -1039,7 +1039,7 @@ The sync accepts explicit JSONL usage records, normalizes provider fields into i
 - Automated suite: `npm test`.
 - Result: **164 tests passed locally on Node.js 24.23.0; one OCR fixture test was skipped because its fixture was not provisioned.**
 
-The release target is Node.js 22 or later. This release was verified locally on Node.js 24.23.0; CI declares Node.js 22, 24, and 26 matrix rows. The OCR fixture was not provisioned for this run, so local OCR qualification remains unverified. Live OMP workflow qualification remains partial.
+The current supported runtime baseline is Node.js 26.13.1 or later. This validation record was captured on Node.js 24.23.0; CI targets Node.js 26.13.1. The OCR fixture was not provisioned for this run, so local OCR qualification remains unverified. Live OMP workflow qualification remains partial.
 
 ## What the automated tests establish
 
@@ -1273,7 +1273,7 @@ The current Tersio transport exposes status, not a stable programmatic query con
 | Vale | not verified | Style validation | NOT_RUN when unavailable |
 | lychee | not verified | Remote link validation | NOT_RUN offline |
 
-DIO requires Node.js 22 or later. The current checkout passed its baseline checks on Node.js 24.22.3. Node.js 22 and 26 qualification remain unperformed until those runtimes are available.
+DIO requires Node.js 26.13.1 or later. This compatibility record was captured on Node.js 24.22.3; the active CI target is Node.js 26.13.1. The current checkout's Node 26 qualification remains pending until that runtime is available locally or in CI.
 
 The installed Tersio package owns CodeGraph installation, indexing, watchers and synchronization. DIO does not invoke those lifecycle paths. A future owner-mediated status transport can be injected into the provider; missing transport selects native source analysis.
 

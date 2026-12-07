@@ -35,7 +35,7 @@ SCRIBE’s core engine has one pinned runtime dependency, `@xberg-io/xberg` 1.5.
 ### Prerequisites
 
 - An existing OMP installation supporting the extension interfaces listed in [validation](VALIDATION.md).
-- Node.js 22 or later for the supplied installer, standalone CLI and package tests.
+- Node.js 26.13.1 or later for the supplied installer, standalone CLI and package tests.
 - Read access to the repository, and write access to the chosen documentation and state directories.
 - Git available on `PATH` when the target is a Git repository. Non-Git folders are supported with a filesystem inventory.
 

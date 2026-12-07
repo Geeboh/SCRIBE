@@ -57,10 +57,10 @@ if [[ "$UPDATE" == 1 && "$FRESH" == 1 ]]; then
 fi
 
 command -v curl >/dev/null || { echo 'curl is required' >&2; exit 1; }
-command -v node >/dev/null || { echo 'Node.js 22 or later is required' >&2; exit 1; }
+command -v node >/dev/null || { echo 'Node.js 26.13.1 or later is required' >&2; exit 1; }
 command -v npm >/dev/null || { echo 'npm is required' >&2; exit 1; }
 command -v omp >/dev/null || { echo 'OMP is required' >&2; exit 1; }
-node -e 'if (Number(process.versions.node.split(".")[0]) < 22) process.exit(1)' || { echo 'Node.js 22 or later is required' >&2; exit 1; }
+node -e 'const [major, minor, patch] = process.versions.node.split(".").map(Number); if (major < 26 || (major === 26 && (minor < 13 || (minor === 13 && patch < 1)))) process.exit(1)' || { echo 'Node.js 26.13.1 or later is required' >&2; exit 1; }
 
 managed_marker() {
   [[ -f "$1/.omp-documenter-install.json" ]] || return 1
