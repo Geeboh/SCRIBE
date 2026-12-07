@@ -1,6 +1,6 @@
 # SCRIBE user guide
 
-Version 2.1.4 · 7 December 2026
+Version 2.1.5 · 8 December 2026
 
 ## Contents
 
@@ -55,10 +55,10 @@ Download the latest wrapper directly from GitHub. The install wrapper verifies t
 curl -fsSL https://raw.githubusercontent.com/Geeboh/SCRIBE/main/distribution/omp-documenter-install.sh | bash
 ```
 
-Pin `v2.1.4` when you need a reproducible release:
+Pin `v2.1.5` when you need a reproducible release:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Geeboh/SCRIBE/v2.1.4/distribution/omp-documenter-install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Geeboh/SCRIBE/v2.1.5/distribution/omp-documenter-install.sh | bash
 ```
 
 Repair or update an owned installation with `--update`. The wrapper redownloads the verified installer, rebuilds dependencies, and promotes a staged replacement with rollback protection:
@@ -92,10 +92,10 @@ chmod +x /tmp/omp-documenter-uninstall.sh
 For a manual install without the wrapper, download the latest self-contained installer. Use a new directory, then install dependencies and link that directory:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Geeboh/SCRIBE/v2.1.4/distribution/omp-documenter-2.1.4-install.mjs \
- -o /tmp/omp-documenter-2.1.4-install.mjs
-node /tmp/omp-documenter-2.1.4-install.mjs "$HOME/.local/share/omp-documenter-2.1.4"
-cd "$HOME/.local/share/omp-documenter-2.1.4"
+curl -fsSL https://raw.githubusercontent.com/Geeboh/SCRIBE/v2.1.5/distribution/omp-documenter-2.1.5-install.mjs \
+ -o /tmp/omp-documenter-2.1.5-install.mjs
+node /tmp/omp-documenter-2.1.5-install.mjs "$HOME/.local/share/omp-documenter-2.1.5"
+cd "$HOME/.local/share/omp-documenter-2.1.5"
 npm install --omit=dev --ignore-scripts
 omp plugin link --scope=user "$PWD"
 ```

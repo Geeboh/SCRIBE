@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 2.1.5 — 8 December 2026
+
+- Published the source-grounded SCRIBE maintenance coverage report and current documentation-state inventory.
+
 ## 2.1.4 — 7 December 2026
 
 - Rebranded public documentation as SCRIBE while retaining `/documenter`, `omp-documenter`, and legacy installation names for compatibility.
