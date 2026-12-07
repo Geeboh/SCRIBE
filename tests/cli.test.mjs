@@ -20,7 +20,7 @@ test("CLI keeps read-only status separate from strict incomplete exit status", (
     assert.equal(run(["check", "--root", root, "--strict"]).status, 2);
     const scan = run(["scan", "--root", root]);
     assert.equal(scan.status, 0, scan.stderr);
-    assert.equal(fs.existsSync(path.join(root, ".documenter", "inventory.json")), true);
+    assert.equal(fs.existsSync(path.join(root, ".scribe", "inventory.json")), true);
   } finally { fs.rmSync(root, { recursive: true, force: true }); }
 });
 test('CLI retains link details across processes', () => {

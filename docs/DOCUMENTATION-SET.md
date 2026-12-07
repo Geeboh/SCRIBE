@@ -1,6 +1,6 @@
 # Documentation-set state and destinations
 
-Documenter 2 stores one stable identity for each documentation set. The identity survives a destination move and records the active generation, selected style, source policy, and front-page policy.
+SCRIBE stores one stable identity for each documentation set. The identity survives a destination move and records the active generation, selected style, source policy, and front-page policy. New mutating operations use `.scribe`; a migrated `.documenter` directory is retained read-only.
 
 ## State layout
 
@@ -8,15 +8,17 @@ State is repository-local:
 
 | Path | Purpose |
 | --- | --- |
-| `.documenter/config.json` | Global defaults, limits, adapter policy, parallel policy, and Git policy. |
-| `.documenter/sets.json` | Set registry and active-generation pointers. |
-| `.documenter/sets/SET_ID/config.json` | Destination, front-page paths, source policy, and style selection. |
-| `.documenter/sets/SET_ID/generations/GENERATION_ID/` | Immutable generation manifests, evidence, ownership, topics, and validation receipts. |
-| `.documenter/styles/STYLE_HASH.json` | Immutable style profile and provenance. |
-| `.documenter/runs/RUN_ID/` | Run manifest, plans, events, staged files, and validation receipts. |
-| `.documenter/archives/ARCHIVE_ID/` | Verified historical content and state. |
-| `.documenter/migrations/MIGRATION_ID/` | Prepared migration and rollback manifest. |
-| `.documenter/write.lock` | Cooperating writer identity and active operation. |
+| `.scribe/config.json` | Global defaults, limits, adapter policy, parallel policy, and Git policy. |
+| `.scribe/sets.json` | Set registry and active-generation pointers. |
+| `.scribe/sets/SET_ID/config.json` | Destination, front-page paths, source policy, and style selection. |
+| `.scribe/sets/SET_ID/generations/GENERATION_ID/` | Immutable generation manifests, evidence, ownership, topics, and validation receipts. |
+| `.scribe/styles/STYLE_HASH.json` | Immutable style profile and provenance. |
+| `.scribe/runs/RUN_ID/` | Run manifest, plans, events, staged files, and validation receipts. |
+| `.scribe/archives/ARCHIVE_ID/` | Verified historical content and state. |
+| `.scribe/migrations/MIGRATION_ID/` | Prepared migration and rollback manifest. |
+| `.scribe/write.lock` | Cooperating writer identity and active operation. |
+
+The legacy `.documenter` directory remains readable as migration input and retained history. It is not a second writable state store. Both directories without a verified receipt are a conflict.
 
 Archives, runs, work areas, diagnostics, and active state are not source evidence. The installed `.overhaul/documenter-v2` pack and its helper skills are tooling. Do not exclude all `.omp` content when only part of it is tooling.
 

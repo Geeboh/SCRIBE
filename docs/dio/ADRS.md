@@ -22,7 +22,7 @@ Provider identity includes canonical root, Git common directory, worktree direct
 
 Status: Accepted.
 
-Documenter keeps a versioned JSON ledger under `.documenter/dio-ledger.json`. Legacy `.documenter/ledger.json` remains untouched and loads as an unverified migration view. Writes use expected-version checks, a writer lock directory, a temporary file, `fsync`, and atomic rename. No new database dependency is required.
+SCRIBE keeps a versioned JSON ledger under `.scribe/dio-ledger.json`. Legacy `.documenter/ledger.json` remains untouched and loads as an unverified migration view. Writes use expected-version checks, a writer lock directory, a temporary file, `fsync`, and atomic rename. No new database dependency is required.
 
 ## ADR-005. Impact fallback
 

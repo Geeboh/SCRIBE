@@ -17,195 +17,104 @@
 
 ## Canonical source: README.md
 
-# OMP Documenter
+# SCRIBE
 
-**Create and maintain repository documentation that describes the code you actually have.**
+**Source-grounded Code Reference & Intelligent Bookkeeping Engine**
 
-OMP Documenter is an Oh My Pi extension package with an agent skill and a deterministic integrity engine. The agent investigates the repository and writes the explanation. The engine inventories files, checks evidence locations and hashes, tracks coverage, and protects existing documentation when pages are published.
+*Your code tells the story. SCRIBE makes it readable.*
 
-Unknown facts remain visible, with their impact and a practical way to resolve them. This repository has also documented itself with OMP Documenter.
-## Install without coding
+SCRIBE is the documentation intelligence extension for Oh My Pi (OMP). Its skill investigates a repository and writes human-readable documentation. Its deterministic engine inventories files, validates evidence locations and hashes, tracks coverage, and protects existing documentation during publication.
 
-Run this from a terminal with Node.js 22 or later, OMP, npm, and curl:
+## Install
 
-```bash
-curl -fsSL https://raw.githubusercontent.com/Geeboh/omp-documenter/main/distribution/omp-documenter-install.sh | bash
-```
-
-The installer verifies the release checksum, installs to `~/.local/share/omp-documenter`, approves only the pinned native build scripts, and links the plugin to your user OMP profile. Start a new OMP session, then run `/documenter initial`.
-
-Update the owned installation:
+Install the latest release from [Geeboh/SCRIBE](https://github.com/Geeboh/SCRIBE) with Node.js 22 or later, OMP, npm, and curl:
 
 ```bash
-bash /tmp/omp-documenter-install.sh --update
+curl -fsSL https://raw.githubusercontent.com/Geeboh/SCRIBE/main/distribution/omp-documenter-install.sh | bash
 ```
 
-Uninstall without deleting project documentation state:
+The installer verifies the release checksum, installs the owned package, and links it to the user OMP profile. Start a new OMP session, then run `/scribe initial`.
 
-```bash
-curl -fsSL https://raw.githubusercontent.com/Geeboh/omp-documenter/main/distribution/omp-documenter-uninstall.sh | bash
-```
-
-
-## Start here
-
-1. Install or unpack this package into a permanent directory outside the repository you want to document. Run `npm install --omit=dev` in that directory to install the pinned native Xberg backend. If the backend is unavailable, Markdown and plain-text workflows still work.
-2. Link it to OMP:
-
-   ```bash
-   omp plugin link /absolute/path/to/omp-documenter
-   ```
-
-3. Start a new OMP session in the root of the repository you want to document:
-
-   ```bash
-   cd /path/to/your/project
-   omp
-   ```
-
-4. Run the initial documentation workflow:
-
-   ```text
-   /documenter initial
-   ```
-
-For a guided run, use the wizard. It collects workflow, destination, style, front-page, checking, and optional project/release update choices before continuing:
-
-```text
-
-/documenter wizard
-```
-For autonomous defaults, use `/documenter wizard yolo`. It still collects required operational settings in one form, records autonomous decisions as `agent-yolo`, and does not wait for approval pauses.
-
-5. After code changes, run the maintenance workflow:
-
-   ```text
-   /documenter maintain
-   ```
-
-The directory passed to `plugin link` must remain available. For a single session, load the package directory with `omp --extension /absolute/path/to/omp-documenter` instead.
-
-## Install, repair, update, and uninstall
-
-### Install the latest GitHub release
-
-Download the release wrapper directly from GitHub. It verifies the installer checksum, installs into `~/.local/share/omp-documenter`, approves only the four pinned Tree-sitter native scripts, rebuilds them, and links the package to the user OMP profile.
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/Geeboh/omp-documenter/main/distribution/omp-documenter-install.sh | bash
-```
-
-Pin a release when you need reproducibility:
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/Geeboh/omp-documenter/v2.1.2/distribution/omp-documenter-install.sh | bash
-```
-
-### Repair or update the installation
-
-Run `--update` to redownload the verified installer, rebuild dependencies, and replace the owned stable installation with rollback protection:
+Update an owned installation with:
 
 ```bash
 /tmp/omp-documenter-install.sh --update
 ```
 
-Direct update from GitHub:
+Uninstall the owned extension without deleting project state or published documentation:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Geeboh/omp-documenter/main/distribution/omp-documenter-install.sh | bash -s -- --update
+curl -fsSL https://raw.githubusercontent.com/Geeboh/SCRIBE/main/distribution/omp-documenter-uninstall.sh | bash
 ```
 
-Use `--fresh` only when `--update` cannot repair an owned installation:
+The release keeps `omp-documenter` package and wrapper names for compatibility. See [name and command migration](SCRIBE-MIGRATION.md) before changing existing installations.
+
+During an update, SCRIBE keeps one active implementation, retains a verified rollback backup, and removes only verified owned duplicate installations. Use `scribe doctor --legacy` to inspect candidates and `scribe doctor --cleanup --dry-run` before cleanup.
+
+## Start here
+
+From an OMP session at the repository root:
+
+```text
+/scribe initial
+```
+
+Use `/scribe maintain` after code changes. The guided workflow is `/scribe wizard`; `/scribe wizard yolo` uses autonomous defaults while retaining its required settings form.
+
+For a one-session load, use `omp --extension /absolute/path/to/installed/package`. For standalone integrity and recovery operations, use the installed `scribe` command:
 
 ```bash
-/tmp/omp-documenter-install.sh --fresh
+scribe status --root /path/to/project
+scribe check --root /path/to/project --strict
+scribe doctor --root /path/to/project
 ```
-
-Use `--dir /absolute/path` for a separate owned installation. The wrapper migrates an owned versioned installation to the stable directory.
-
-### Uninstall
-
-Download and run the matching latest wrapper. It unlinks the user OMP plugin and removes only an owned stable or legacy installation. Project `.documenter` state remains:
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/Geeboh/omp-documenter/main/distribution/omp-documenter-uninstall.sh \
-  -o /tmp/omp-documenter-uninstall.sh
-chmod +x /tmp/omp-documenter-uninstall.sh
-/tmp/omp-documenter-uninstall.sh
-```
-
-## What is included
-
-| Part | Purpose |
-| --- | --- |
-| OMP command `/documenter` | Start initial documentation or maintenance; show status; run mechanical checks. |
-| OMP tool `documenter_state` | Give the agent a consistent interface for inventory, records, coverage and safe publication. |
-| Skill `omp-documenter` | Define evidence standards, investigation, parallel review, documentation structure and editorial quality. |
-| Standalone CLI | Run the same integrity engine without a model or OMP session. |
-| Repository state | Keep hashes, coverage, findings, unknowns, page ownership and update journals in `.documenter/`. |
-| Tests | Exercise preservation, evidence validation, freshness, repository boundaries and command integration. |
 
 ## Everyday commands
 
-| Command in OMP | Result |
+| OMP command | Purpose |
 | --- | --- |
-| `/documenter initial` | Inventory the repository, investigate components, fill missing documentation and report remaining gaps. |
-| `/documenter wizard` | Collect run choices in one form, then complete the selected documentation workflow and optional project/release updates. |
-| `/documenter maintain` | Compare the current repository with previous evidence, update safe-to-replace pages, preserve edited content and flag uncertainty. |
-| `/documenter status` | Recheck live files and show current coverage and attention items without changing state. |
-| `/documenter check` | Check mechanical integrity, stale records, page changes and supported local links. |
-| `/documenter check --strict` | Also require the defined scope to have current review and documentation coverage with no unresolved gaps. |
+| `/scribe initial` | Inventory scope, investigate, document, and report gaps. |
+| `/scribe maintain` | Reassess changed source and update documentation safely. |
+| `/scribe status` | Inspect current coverage and attention items without changing state. |
+| `/scribe check` | Check integrity, freshness, page changes, and supported local links. |
+| `/scribe check --strict` | Also enforce defined review and documentation coverage. |
+| `/scribe doctor` | Inspect state, locks, and incomplete operations. |
+| `/scribe resume --run-id RUN_ID` | Resume the named interrupted run. |
+| `/scribe archives` | List retained archives. |
+| `/scribe restore --archive-id ARCHIVE_ID` | Restore from a reviewed archive. |
 
-Parallel component reviews default to **automatic, with up to three workers plus the coordinator**, where OMP exposes worker tools. The coordinator owns the final documentation and state. If workers are unavailable, the same workflow runs sequentially.
+`scribe` is the standalone command. `/documenter` and `omp-documenter` remain compatibility aliases and identifiers. The legacy `documenter_state` tool remains available to existing OMP integrations.
 
-## Standalone CLI and recovery
+## State and published documentation
 
-Use the installed package for read-only reports and interrupted-run recovery:
+New mutating operations use `.scribe/`. Read-only operations do not create state. Valid `.documenter/` state migrates safely, with a durable receipt, and remains retained read-only. If both directories exist without a receipt proving their relationship, SCRIBE stops with a conflict. Do not merge or delete either directory manually. See [state migration and recovery](STATE-MIGRATION.md).
 
-```bash
-DOCUMENTER="$HOME/.local/share/omp-documenter"
-node "$DOCUMENTER/scripts/documenter.mjs" status --root /path/to/your/project
-node "$DOCUMENTER/scripts/documenter.mjs" check --root /path/to/your/project --strict
-node "$DOCUMENTER/scripts/documenter.mjs" doctor --root /path/to/your/project
-node "$DOCUMENTER/scripts/documenter.mjs" resume --root /path/to/your/project --run-id RUN_ID
-```
+Published pages remain under `docs/documenter/` by default, or under the configured destination. State migration does not move published pages.
 
-Use `--update` to repair the installed package. Use `doctor`, `resume`, and a reviewed `restore` plan to repair interrupted repository operations.
+## Documentation
 
-## Read next
+- [User guide](USER-GUIDE.md)
+- [SCRIBE identity migration](SCRIBE-MIGRATION.md)
+- [State migration and recovery](STATE-MIGRATION.md)
+- [Architecture](ARCHITECTURE.md)
+- [Engine reference](ENGINE.md)
+- [Validation and limits](VALIDATION.md)
+- [Roadmap](ROADMAP.md)
+- [OMP skill](../skills/omp-documenter/SKILL.md)
 
-- [User guide](USER-GUIDE.md): installation, initial runs, maintenance, configuration and recovery.
-- [Architecture and recommendations](ARCHITECTURE.md): responsibilities, evidence model, parallel work and tradeoffs.
-- [Engine reference](ENGINE.md): exact CLI and JSON contracts.
-- [Validation and limits](VALIDATION.md): what has been checked and what needs a real OMP host.
-- [Roadmap](ROADMAP.md): useful next improvements, in priority order.
-- [Agent skill](../skills/omp-documenter/SKILL.md): the instructions OMP follows.
+## Limits
 
-## Compatibility and v2 lifecycle
-
-Documenter 2.1.2 requires Node.js 22 or later. The local release verification passes 164 tests on Node.js 24.23.0, with one OCR fixture test skipped because the fixture was not provisioned. Node.js 22 and 26 remain CI matrix checks. Live OMP workflow qualification remains partial.
-
-The v2 engine retains `scan`, `status`, `record`, `publish`, and `check`. It adds guarded `preview`, `plan`, `overhaul`, `archive`, `stage`, `validate`, `promote`, `resume`, `archives`, `restore`, `page`, `style`, `doctor`, `details`, and `ocr` actions. Use the repository-relative lifecycle documented in [the user guide](USER-GUIDE.md) and [the documentation-set reference](DOCUMENTATION-SET.md).
-
-External output, semantic search, automatic section merging and proprietary providers remain unsupported core capabilities. PDF and DOCX style sources are qualified through pinned `@xberg-io/xberg` 1.5.4. Generic authenticated acquisition is origin-scoped and rejects login pages, redirects and rejected credentials. `tessdata_best`, visual layout fidelity and named-provider login remain unqualified.
-Local OCR uses the installed Xberg Tesseract backend. `ocr status`, `ocr doctor`, `ocr models list`, `ocr models verify` and `ocr test` expose readiness and receipts. Model downloads are not automatic.
-If another OMP plugin fails during automatic discovery, use `node scripts/omp-documenter-host.mjs` to load Documenter with automatic extensions disabled. This does not uninstall or modify other plugins.
-
-The roadmap adapters are available as deterministic local tooling. Use `node scripts/optional-capabilities.mjs graph|merge|index|search-indexed`, `node scripts/renderer-check.mjs`, `node scripts/verify-examples.mjs`, and `node scripts/omp-host-matrix.mjs` with explicit JSON inputs or paths. Indexed lexical search reports corpus invalidation; semantic search remains disabled without a measured backend. Renderer detection does not claim a renderer build until the project's command is explicitly run.
-
-## What a passing check means
-
-A passing mechanical check means the implemented integrity conditions passed. It does **not** establish that an agent interpreted every function correctly, that every language symbol was discovered, that an example was executed, or that the project is secure. Those distinctions must remain visible in the generated documentation.
+A passing mechanical check verifies only its implemented integrity conditions. It does not prove semantic correctness, exhaustive symbol discovery, example execution, or security. Local checks do not qualify every OMP host or dashboard. Treat interactive host and dashboard support as unverified unless a receipt covers the exact environment.
 
 ## Canonical source: docs/USER-GUIDE.md
 
-# OMP Documenter user guide
+# SCRIBE user guide
 
 Version 2.1.2 · 7 December 2026
 
 ## Contents
 
-1. [What Documenter does](#1-what-documenter-does)
+1. [What SCRIBE does](#1-what-scribe-does)
 2. [Install the plugin](#2-install-the-plugin)
 3. [Create your first documentation library](#3-create-your-first-documentation-library)
 4. [Maintain documentation after code changes](#4-maintain-documentation-after-code-changes)
@@ -221,15 +130,15 @@ Version 2.1.2 · 7 December 2026
 14. [Local OCR](#14-local-ocr)
 15. [Manage pages and recover](#15-manage-pages-and-recover)
 
-## 1. What Documenter does
+## 1. What SCRIBE does
 
-Documenter examines a repository and helps an OMP agent create an organized documentation library. It supports an initial pass and repeatable maintenance passes. Both use the current source, configuration, tests and other reliable evidence.
+SCRIBE (Source-grounded Code Reference & Intelligent Bookkeeping Engine) examines a repository and helps an OMP agent create an organized documentation library. Its tagline is “Your code tells the story. SCRIBE makes it readable.” It supports initial and repeatable maintenance passes grounded in current source, configuration, tests, and other reliable evidence.
 
 The plugin has three parts. The **skill** explains how to investigate and write. The **OMP adapter** exposes convenient commands and an agent tool. The **integrity engine** inventories files, validates evidence locations and content hashes, tracks coverage and safely writes generated Markdown pages.
 
 Clear writing is a required outcome. Procedures should tell the reader where to run commands, what is needed first, what each action does, what success looks like and how to recover when it fails. An API reference should explain the contract and examples, not merely repeat a function name.
 
-Documenter’s core engine has one pinned runtime dependency, `@xberg-io/xberg` 1.5.4, for broad document extraction. Markdown and plain-text workflows remain usable when its native backend is unavailable. Documenter does not install project dependencies or start applications on its own.
+SCRIBE’s core engine has one pinned runtime dependency, `@xberg-io/xberg` 1.5.4, for broad document extraction. Markdown and plain-text workflows remain usable when its native backend is unavailable. SCRIBE does not install project dependencies or start applications on its own.
 
 ## 2. Install the plugin
 
@@ -253,13 +162,13 @@ git --version
 Download the latest wrapper directly from GitHub. The install wrapper verifies the installer checksum, installs into `~/.local/share/omp-documenter`, performs a no-script dependency install, approves only the pinned Tree-sitter packages, rebuilds native bindings, and links the package to the user OMP profile:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Geeboh/omp-documenter/main/distribution/omp-documenter-install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Geeboh/SCRIBE/main/distribution/omp-documenter-install.sh | bash
 ```
 
 Pin `v2.1.2` when you need a reproducible release:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Geeboh/omp-documenter/v2.1.2/distribution/omp-documenter-install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Geeboh/SCRIBE/v2.1.2/distribution/omp-documenter-install.sh | bash
 ```
 
 Repair or update an owned installation with `--update`. The wrapper redownloads the verified installer, rebuilds dependencies, and promotes a staged replacement with rollback protection:
@@ -271,7 +180,7 @@ Repair or update an owned installation with `--update`. The wrapper redownloads 
 Direct update from GitHub:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Geeboh/omp-documenter/main/distribution/omp-documenter-install.sh | bash -s -- --update
+curl -fsSL https://raw.githubusercontent.com/Geeboh/SCRIBE/main/distribution/omp-documenter-install.sh | bash -s -- --update
 ```
 Use `--fresh` only when `--update` cannot repair an owned installation:
 
@@ -281,10 +190,10 @@ Use `--fresh` only when `--update` cannot repair an owned installation:
 
 Use `--dir /absolute/path` for a separate owned installation. The wrapper migrates an owned versioned installation to the stable directory.
 
-Uninstall the package without touching project `.documenter` state:
+Uninstall the package without touching project `.scribe/` state or retained `.documenter/` history:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Geeboh/omp-documenter/main/distribution/omp-documenter-uninstall.sh \
+curl -fsSL https://raw.githubusercontent.com/Geeboh/SCRIBE/main/distribution/omp-documenter-uninstall.sh \
   -o /tmp/omp-documenter-uninstall.sh
 chmod +x /tmp/omp-documenter-uninstall.sh
 /tmp/omp-documenter-uninstall.sh
@@ -293,7 +202,7 @@ chmod +x /tmp/omp-documenter-uninstall.sh
 For a manual install without the wrapper, download the latest self-contained installer. Use a new directory, then install dependencies and link that directory:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Geeboh/omp-documenter/v2.1.2/distribution/omp-documenter-2.1.2-install.mjs \
+curl -fsSL https://raw.githubusercontent.com/Geeboh/SCRIBE/v2.1.2/distribution/omp-documenter-2.1.2-install.mjs \
  -o /tmp/omp-documenter-2.1.2-install.mjs
 node /tmp/omp-documenter-2.1.2-install.mjs "$HOME/.local/share/omp-documenter-2.1.2"
 cd "$HOME/.local/share/omp-documenter-2.1.2"
@@ -310,7 +219,7 @@ cd /path/to/your/project
 omp
 ```
 
-Expected result: `/documenter` is available, along with the `omp-documenter` skill and `documenter_state` tool. A new session ensures capability discovery sees the linked package. Keep the installed directory in place because the OMP link points to it.
+Expected result: `/scribe` is available, along with the compatible `omp-documenter` skill and `documenter_state` tool. `/documenter` remains a compatibility alias. A new session ensures capability discovery sees the linked package. Keep the installed directory in place because the OMP link points to it.
 
 ### Use it for one session
 
@@ -325,14 +234,14 @@ Use the package directory so OMP can discover the bundled skill. Loading only `s
 
 ### Is a configuration file required in every repository?
 
-No manual configuration is needed for the default workflow. The first mutating operation creates `.documenter/config.json` with defaults. That file holds this repository's overrides and policies. The OMP package is installed once; evidence and coverage stay with the repository they describe.
+No manual configuration is needed for the default workflow. New mutating operations create `.scribe/` state. Read-only operations do not create state. Valid `.documenter/` state migrates safely and remains retained read-only. See [state migration](STATE-MIGRATION.md) before resolving a conflict or handling both directories.
 
 ## 3. Create your first documentation library
 
 From a normal OMP session at the repository root, run:
 
 ```text
-/documenter initial
+/scribe initial
 ```
 
 Documenter should continue through the following work without pausing merely because it has reached a stage boundary:
@@ -353,12 +262,12 @@ Documenter should continue through the following work without pausing merely bec
 Use the wizard when you want one prompt to collect run settings before the agent starts the full workflow:
 
 ```text
-/documenter wizard
+/scribe wizard
 ```
 
 The form asks for the workflow (`initial`, `maintain`, or `overhaul`), documentation destination, style and front-page choices, strict checking, and whether to update project and release material. The agent continues through inventory, review, publication, evidence recording, and checks without pausing at stage boundaries. It updates project or release material only when selected and still preserves protected human-written pages.
 
-For autonomous defaults, run `/documenter wizard yolo`. It keeps the required settings form, records unspecified choices with actor `agent-yolo`, and does not wait for approval pauses. This mode does not expand the requested scope or treat autonomous decisions as user approval.
+For autonomous defaults, run `/scribe wizard yolo`. It keeps the required settings form, records unspecified choices with actor `agent-yolo`, and does not wait for approval pauses. This mode does not expand the requested scope or treat autonomous decisions as user approval.
 
 ### Default chapter structure
 
@@ -392,7 +301,7 @@ Useful manual explanations remain authoritative historical/contextual material. 
 Run:
 
 ```text
-/documenter maintain
+/scribe maintain
 ```
 
 Maintenance compares current content with the previous inventory, including uncommitted changes. It checks added, changed and deleted paths, affected interfaces, configuration, examples and existing pages. Source changes can invalidate claims elsewhere in the system, so the coordinator must consider dependencies and callers rather than editing only the page named after a changed file.
@@ -438,8 +347,8 @@ Use an ordinary OMP session initially. `/vibe`, `--prewalk`, a goal and automati
 Use:
 
 ```text
-/documenter status
-/documenter check
+/scribe status
+/scribe check
 ```
 
 Status reads the current working tree. It does not rely on a possibly old scan file to decide that source evidence is fresh.
@@ -458,11 +367,11 @@ The following statements mean different things:
 
 File coverage is a bookkeeping measure. It cannot prove that every method, exceptional path or state transition was explained. The skill separately requires a symbol checklist and an editorial review.
 
-`/documenter check --strict` adds completion conditions. A normal check can pass while documentation is incomplete, because it answers the narrower question of whether the recorded mechanical integrity conditions hold. Always read `complete` and the attention lists. A strict failure is a report to work through, not a reason to hide or exclude inconvenient files.
+`/scribe check --strict` adds completion conditions. A normal check can pass while documentation is incomplete, because it answers the narrower question of whether the recorded mechanical integrity conditions hold. Always read `complete` and the attention lists. A strict failure is a report to work through, not a reason to hide or exclude inconvenient files.
 
 ## 7. Configure a repository
 
-After the first scan, edit `.documenter/config.json` if needed:
+After the first scan, edit `.scribe/config.json` if needed:
 
 ```json
 {
@@ -501,9 +410,9 @@ The safe publisher writes Markdown only beneath `docsRoot`. It supports new page
 
 For every replacement, it compares two things: the expected hash supplied by the caller, and its recorded ownership hash. Matching only the current page is insufficient if a human edited that page since generation.
 
-When a conflict occurs, it preserves the existing page and writes a proposed replacement under `.documenter/proposals/`. The agent can explain the proposal, create a new companion page and continue other work. A file saved as a proposal is not a successfully updated page and must not count as one.
+When a conflict occurs, it preserves the existing page and writes a proposed replacement under `.scribe/proposals/`. The agent can explain the proposal, create a new companion page and continue other work. A file saved as a proposal is not a successfully updated page and must not count as one.
 
-To incorporate a proposal into a human page, review the proposed change and apply the desired edits deliberately. That does not automatically transfer future ownership to Documenter. The initial package provides no force-overwrite or automatic-adoption command.
+To incorporate a proposal into a human page, review the proposed change and apply the desired edits deliberately. That does not automatically transfer future ownership to SCRIBE. The initial package provides no force-overwrite or automatic-adoption command.
 
 If you want a distinct new generated chapter, publish it at a new, meaningful path and link it appropriately. Do not make renamed copies merely to bypass an ownership conflict.
 
@@ -512,14 +421,13 @@ If you want a distinct new generated chapter, publish it at a new, meaningful pa
 The CLI runs inventory and integrity operations. It does not generate prose or contact a model.
 
 ```bash
-DOCUMENTER="$HOME/.local/share/omp-documenter"
-node "$DOCUMENTER/scripts/documenter.mjs" --help
-node "$DOCUMENTER/scripts/documenter.mjs" scan --root /path/to/your/project
-node "$DOCUMENTER/scripts/documenter.mjs" status --root /path/to/your/project
-node "$DOCUMENTER/scripts/documenter.mjs" check --root /path/to/your/project --strict
-node "$DOCUMENTER/scripts/documenter.mjs" doctor --root /path/to/your/project
-node "$DOCUMENTER/scripts/documenter.mjs" resume --root /path/to/your/project --run-id RUN_ID
-node "$DOCUMENTER/scripts/documenter.mjs" archives --root /path/to/your/project
+scribe --help
+scribe scan --root /path/to/your/project
+scribe status --root /path/to/your/project
+scribe check --root /path/to/your/project --strict
+scribe doctor --root /path/to/your/project
+scribe resume --root /path/to/your/project --run-id RUN_ID
+scribe archives --root /path/to/your/project
 ```
 
 Use `status` and `check` for read-only reports. Use `doctor` to inspect locks and retained state. Use `resume` after an interrupted run. Use `restore` only with the archive ID and expected hashes from a reviewed recovery plan.
@@ -662,7 +570,7 @@ If another installed OMP plugin fails during automatic discovery, do not uninsta
 node /path/to/omp-documenter/scripts/omp-documenter-host.mjs
 ```
 
-The launcher passes `--no-extensions` and explicitly loads Documenter. Additional extensions can be supplied deliberately after the launcher arguments. The wrapper does not change OMP configuration or installed plugins.
+The launcher passes `--no-extensions` and explicitly loads SCRIBE. Additional extensions can be supplied deliberately after the launcher arguments. The wrapper does not change OMP configuration or installed plugins.
 
 ## Canonical source: docs/ARCHITECTURE.md
 
@@ -750,7 +658,7 @@ The default policy is automatic delegation with a maximum of three simultaneous 
 
 The coordinator first identifies entry points, shared configuration and module boundaries. It then partitions work by independent components or responsibilities. Avoid giving every worker the whole repository. Each brief includes the source snapshot, relevant paths, neighboring interfaces, intended reader, evidence format and owned draft output.
 
-Workers can inspect source and return drafts, claims, symbol records and questions. They do not publish final pages, renew the main coverage ledger or spawn additional workers. Drafts use distinct paths under `.documenter/work/` if file output is needed. Keep records small; reference large source files instead of copying them into every prompt.
+Workers can inspect source and return drafts, claims, symbol records and questions. They do not publish final pages, renew the main coverage ledger or spawn additional workers. Drafts use distinct paths under `.scribe/work/` if file output is needed. Keep records small; reference large source files instead of copying them into every prompt.
 
 The coordinator waits for actual completion, checks returned hashes, reads the cited source, reconciles contradictory conclusions, traces interfaces between components and performs one consistent editorial pass. It writes state and final pages serially. A repository change during analysis makes affected results stale; the conservative initial engine invalidates all prior source-snapshot reviews rather than guessing that an unmodeled dependency is irrelevant.
 
@@ -763,7 +671,7 @@ The source of truth is the current working tree, including relevant uncommitted 
 Version 1 uses whole-page ownership:
 
 1. New generated Markdown pages can be created inside the configured documentation root.
-2. A generated page can be replaced only when both the caller's expected hash and Documenter's ownership hash match its current content.
+2. A generated page can be replaced only when both the caller's expected hash and SCRIBE's ownership hash match its current content.
 3. A pre-existing page is human-owned. A generated page becomes protected when its bytes differ from the ownership record.
 4. Protected text remains unchanged. Proposed content is saved separately, and the conflict is reported.
 5. A journal records updates and stores the previous page before replacement.
@@ -777,7 +685,7 @@ The coordinator can still complete useful work without stopping for every confli
 - The agent, language tools and tests provide semantic analysis. The engine does not parse every programming language or infer a complete call graph.
 - Available nested repositories and checked-out submodules are inventoried; unavailable submodules are gaps, and no fetch or checkout occurs automatically.
 - Filename-based secret exclusions are precautionary. They are not a comprehensive secret scanner. Never quote real credentials discovered elsewhere.
-- The engine is not an operating-system sandbox. Another process with write access can alter files or state. A lock coordinates cooperating Documenter writers; it does not lock editors or malicious processes.
+- The engine is not an operating-system sandbox. Another process with write access can alter files or state. A lock coordinates cooperating SCRIBE writers; it does not lock editors or malicious processes.
 - Atomic page replacement and a journal help recovery, but page bytes and JSON state are not one database transaction.
 - Local Markdown link validation covers a stated subset. Remote links, site-specific routes and complex syntax require separate review or an installed documentation renderer.
 - No repository scripts, package installation, services or tests are executed by the engine. Any runtime verification uses the host's existing authorization and isolation policies.
@@ -841,10 +749,10 @@ The tool is classified as a write capability because some of its actions write s
 ### CLI
 
 ```bash
-node /absolute/plugin/scripts/documenter.mjs ACTION --root /absolute/repository
-node /absolute/plugin/scripts/documenter.mjs record --root /absolute/repository --input /absolute/records.json
-node /absolute/plugin/scripts/documenter.mjs publish --root /absolute/repository --input /absolute/page.json
-node /absolute/plugin/scripts/documenter.mjs check --root /absolute/repository --strict
+scribe ACTION --root /absolute/repository
+scribe record --root /absolute/repository --input /absolute/records.json
+scribe publish --root /absolute/repository --input /absolute/page.json
+scribe check --root /absolute/repository --strict
 ```
 
 `record` and `publish` require `--input`. The standalone CLI accepts a regular JSON input file of at most 16 MiB. The OMP tool limits serialized `inputJson` to 4 MiB. Exit status is 0 for successful operations, 1 for errors, and 2 for a failed check or a protected-content publishing conflict.
@@ -855,16 +763,17 @@ All paths below are relative to the selected repository root:
 
 | Path | Role |
 | --- | --- |
-| `.documenter/config.json` | Validated configuration, created on the first mutating operation. |
-| `.documenter/inventory.json` | Latest persisted scan with source files, output pages, hashes, boundaries and scope. |
-| `.documenter/ledger.json` | Active reviews, claims, unknowns and archived retired records. |
-| `.documenter/ownership.json` | Last published hash for generated pages. |
-| `.documenter/write.lock` | Exclusive lock for a cooperating writer; contains its process and start time. |
-| `.documenter/journal/` | Prepared/committed publication records and previous page bytes when replacing content. |
-| `.documenter/proposals/` | Proposed content and metadata after a safe publisher refuses a conflicting update. |
-| `.documenter/work/` | Optional uniquely named worker drafts and task input files; managed by the coordinating agent. |
+| `.scribe/config.json` | Validated configuration, created on the first mutating operation. |
+| `.scribe/inventory.json` | Latest persisted scan with source files, output pages, hashes, boundaries and scope. |
+| `.scribe/ledger.json` | Active reviews, claims, unknowns and archived retired records. |
+| `.scribe/ownership.json` | Last published hash for generated pages. |
+| `.scribe/write.lock` | Exclusive lock for a cooperating writer; contains its process and start time. |
+| `.scribe/journal/` | Prepared/committed publication records and previous page bytes when replacing content. |
+| `.scribe/proposals/` | Proposed content and metadata after a safe publisher refuses a conflicting update. |
+| `.scribe/work/` | Optional uniquely named worker drafts and task input files; managed by the coordinating agent. |
 
 The first five operations do not all write the same files. `scan` writes the inventory. `record` writes the ledger. `publish` writes a page and publication state. `status` and `check` read live inputs without creating state. An invalid mutating operation may create configuration and release its lock, but it must not falsely mark a review or page update successful.
+Read-only operations do not create state. Valid legacy `.documenter/` state migrates with a durable receipt and remains retained read-only. If both directories exist without a proven relationship, stateful operations stop with a conflict. See [state migration](STATE-MIGRATION.md).
 
 Do not manually edit ownership or evidence records to clear a failure. Configuration is user-editable within its documented schema. Other files are mechanically owned state; repair them only through an explicit investigated recovery.
 
@@ -1031,7 +940,7 @@ Neither `ok: true` nor `complete: true` establishes exhaustive semantic correctn
 
 ## Concurrency and recovery
 
-Only one cooperating engine writer can hold `.documenter/write.lock`. Parallel review workers do not write shared state or final pages. The coordinator batches records and publishes serially.
+Only one cooperating engine writer can hold `.scribe/write.lock`. Parallel review workers do not write shared state or final pages. The coordinator batches records and publishes serially. A migrated `.documenter/write.lock` is retained as legacy evidence and is never a second active lock.
 
 Writes use a temporary file, synchronization and atomic replacement or an exclusive new-file operation. Replacements save prior page bytes in a journal. Page content and its ownership/ledger records are separate filesystem writes, so a crash can leave a prepared journal. Inspect the journal, current hashes and protected content before a deliberate repair.
 
@@ -1039,7 +948,7 @@ The path checks protect ordinary workflows but do not form a sandbox against an 
 
 ## V2 lifecycle actions
 
-Documenter 2.1.0 keeps the five v1 actions and adds guarded lifecycle actions:
+SCRIBE 2.1.0 keeps the five v1 actions and adds guarded lifecycle actions:
 `preview`, `plan`, `overhaul`, `archive`, `stage`, `validate`, `promote`,
 `resume`, `archives`, `restore`, `page`, `style`, `doctor`, `details` and `ocr`.
 
@@ -1108,20 +1017,20 @@ Search is lexical fallback with evidence links, not embedding proof. Merge is he
 
 ## Native token usage
 
-Documenter has its own optional usage ledger. It does not require Tersio.
+SCRIBE has its own optional usage ledger. It does not require Tersio.
 
 ```bash
 node scripts/documenter-usage.mjs sync --root "$PWD" --input host-usage.jsonl
 node scripts/documenter-usage.mjs stats --root "$PWD"
 ```
 
-The sync accepts explicit JSONL usage records, normalizes provider fields into input, output, cache-read, cache-write, and cost buckets, skips unchanged files, deduplicates stable IDs, and stores local state under `.documenter/`. Missing host usage remains `unavailable`; text-length estimates are never presented as measured tokens.
+The sync accepts explicit JSONL usage records, normalizes provider fields into input, output, cache-read, cache-write, and cost buckets, skips unchanged files, deduplicates stable IDs, and stores local state under `.scribe/`. Missing host usage remains `unavailable`; text-length estimates are never presented as measured tokens.
 
 ## Canonical source: docs/VALIDATION.md
 
 # Validation and limits
 
-## Current v2 candidate
+## Current SCRIBE candidate
 
 - Package version: 2.1.2.
 - Candidate working revision: see the workspace-only `.overhaul/documenter-v2/work/RELEASE-EVIDENCE.md`; release artifacts are generated separately and `.overhaul` is not shipped.
@@ -1246,7 +1155,7 @@ To create a new self-contained installer from the installed source:
 node scripts/build-distribution.mjs /absolute/path/to/new-installer.mjs
 ```
 
-The output path must not already exist. The build includes code, skill references, templates, tests and user documentation; it does not include `.documenter` state, a `.git` directory, dependencies or unrelated workspace files.
+The output path must not already exist. The build includes code, skill references, templates, tests and user documentation; it does not include `.scribe` or retained `.documenter` state, a `.git` directory, dependencies or unrelated workspace files.
 
 ## Canonical source: docs/ROADMAP.md
 
@@ -1254,7 +1163,7 @@ The output path must not already exist. The build includes code, skill reference
 
 ## Implemented foundation
 
-The initial package combines a reusable OMP skill, explicit commands, automatic worker guidance, repository inventory, evidence records, coverage reporting, unknown tracking and protected whole-page publishing. Read [validation](VALIDATION.md) for actual test evidence and integration limits.
+The SCRIBE package combines a reusable OMP skill, explicit commands, automatic worker guidance, repository inventory, evidence records, coverage reporting, unknown tracking and protected whole-page publishing. Read [validation](VALIDATION.md) for actual test evidence and integration limits.
 
 ## Completed roadmap increments
 
@@ -1271,11 +1180,15 @@ The following increments are implemented in the current worktree. Each remains b
 | 7 | Optional CI integrity job | Complete | Run examples, renderer detection, host probing, tests and syntax checks in CI with evidence artifacts. | `.github/workflows/ci.yml` `integrity` job. |
 | 8 | Semantic search for very large repositories | Complete as measured lexical index | Reuse content-addressed lexical indexes and report invalidation; no unmeasured embeddings. | Multi-repository overlap versus optimized weighted-v1 comparison across `psf/requests`, `fastapi/fastapi` and `sindresorhus/p-map`. |
 
+## Identity and state migration
+
+SCRIBE is the canonical public name. Existing `/documenter`, `omp-documenter`, installation names, and `.documenter/` state remain compatibility surfaces. Fresh mutating operations use `.scribe/`; valid legacy state is migrated with a durable receipt and retained read-only. Host command discovery and dashboard behavior remain unverified outside specifically qualified environments. See [name migration](SCRIBE-MIGRATION.md) and [state migration](STATE-MIGRATION.md).
+
 ## Long-distance deferred scope
 
 Full documentation-site creation, theme selection and hosted renderer integration are deferred. Current projects primarily publish GitHub-rendered Markdown with images, local links and source references.
 
-Documenter will not force MkDocs, Docusaurus, Sphinx or another site generator into those projects. Renderer detection remains available for projects that already declare one.
+SCRIBE will not force MkDocs, Docusaurus, Sphinx or another site generator into projects that do not need one. Renderer detection remains available for projects that already declare one.
 
 Reopen this scope only when a project supplies a site requirement, renderer configuration, build command, navigation policy and an authorized visual validation target.
 
@@ -1291,16 +1204,16 @@ Reopen this scope only when a project supplies a site requirement, renderer conf
 
 ## Canonical source: docs/dio/README.md
 
-# Documenter Intelligence Overhaul
+# SCRIBE intelligence
 
-DIO adds source-grounded intelligence to Documenter without requiring Tersio.
+DIO adds source-grounded intelligence to SCRIBE without requiring Tersio.
 
 ## Use intelligence
 
 Run the provider probe first.
 
 ```bash
-node scripts/documenter.mjs intelligence --root . --operation probe
+scribe intelligence --root . --operation probe
 ```
 
 The probe reports canonical repository identity, the source snapshot, supported operations, and the selected provider. Native source analysis is the safe fallback. Tersio CodeGraph status is optional and remains discovery-only when source freshness cannot be proven.
@@ -1321,7 +1234,7 @@ Query a bounded symbol result through a JSON input file.
 ```
 
 ```bash
-node scripts/documenter.mjs intelligence --root . --operation query --input query.json
+scribe intelligence --root . --operation query --input query.json
 ```
 
 Use `plan` for changed-claim decisions. Use `ledger` for source-linked claims and unknowns. Use `coverage` for category denominators. Use `diagnostics` to inspect a support ZIP offline.
@@ -1338,7 +1251,7 @@ Pass `--lan --token <long-token> --key server-key.pem --cert server-cert.pem` on
 
 ## Safety boundary
 
-Documenter never initializes, synchronizes, repairs, deletes, or writes a Tersio CodeGraph store. A graph relationship is structural evidence. Direct source or test evidence is required before a claim becomes verified.
+SCRIBE never initializes, synchronizes, repairs, deletes, or writes a Tersio CodeGraph store. A graph relationship is structural evidence. Direct source or test evidence is required before a claim becomes verified.
 
 Overhaul and frontpage writes keep their existing preview, archive, expected-hash, atomic-promotion, conflict, and restore lifecycle. Manual pages stay protected unless an explicit mode authorizes replacement.
 
@@ -1368,13 +1281,13 @@ The installed Tersio package owns CodeGraph installation, indexing, watchers and
 
 # Upgrade and rollback
 
-1. Run `node scripts/documenter.mjs intelligence --root . --operation probe`.
-2. Back up `.documenter` and retain the backup outside the repository.
+1. Run `scribe intelligence --root . --operation probe`.
+2. Preserve `.documenter` and let SCRIBE migrate it to `.scribe` through the supported state resolver.
 3. Run the migration or release check in dry-run mode.
 4. Run the focused tests and inspect the compatibility matrix.
 5. Apply a release only after the archive and expected-hash checks pass.
 
-Documenter state is owned by the project. Ledger writes use a version check, a temporary file, `fsync`, and atomic rename. A concurrent writer fails with `DOCUMENTER_LEDGER_VERSION_CONFLICT`.
+SCRIBE state is owned by the project. Ledger writes use a version check, a temporary file, `fsync`, and atomic rename. A concurrent writer fails with `DOCUMENTER_LEDGER_VERSION_CONFLICT`.
 
 To roll back documentation, use the existing restore operation with the archive ID and expected current hashes. Restore conflicts are reported instead of replacing newer human edits. Never roll back a Tersio CodeGraph store. Disable the optional provider and use native analysis instead.
 
@@ -1386,7 +1299,7 @@ The current release does not publish, tag, push, install packages, or start a ne
 
 ## User changes
 
-Documenter keeps initial, maintain, overhaul, frontpage, preview, archive, restore, style, and check workflows. The new `intelligence` operation reports source identity, provider capabilities, bounded queries, impact plans, evidence-ledger coverage, QA, and diagnostics.
+SCRIBE keeps initial, maintain, overhaul, frontpage, preview, archive, restore, style, and check workflows. The `intelligence` operation reports source identity, provider capabilities, bounded queries, impact plans, evidence-ledger coverage, QA, and diagnostics.
 
 ## Safety
 
@@ -1400,7 +1313,7 @@ Benchmark output records repeated wall time, CPU time, RSS, provider observation
 
 ## Upgrade
 
-Back up `.documenter`. Run the provider probe. Run focused tests. Keep the archive ID and current document hashes for rollback. Legacy `.documenter/ledger.json` remains untouched; DIO reads it as unverified migration input and writes `.documenter/dio-ledger.json`.
+Back up `.documenter` before migration. Run the provider probe. Run focused tests. Keep the archive ID and current document hashes for rollback. Legacy `.documenter/ledger.json` remains untouched; DIO reads it as unverified migration input and writes `.scribe/dio-ledger.json`.
 
 ## Known limits
 

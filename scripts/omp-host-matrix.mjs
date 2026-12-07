@@ -44,18 +44,21 @@ function run(command, args) {
 
 function probe(options) {
   const version = run(options.command, ['--version']);
-  const extension = run(options.command, [
-    '--no-extensions', '--extension', options.extension, '--no-session', '--mode', 'json', '--print', '/documenter status',
+  const load = argv => run(options.command, [
+    '--no-extensions', '--extension', options.extension, '--no-session', '--mode', 'json', '--print', argv,
   ]);
+  const scribe = load('/scribe status');
+  const documenter = load('/documenter status');
   const versionAvailable = version.status === 0 && !version.error;
-  const extensionLoaded = extension.status === 0 && !extension.error && /documenter-report|documenter/i.test(extension.stdout);
+  const usable = result => result.status === 0 && !result.error && /scribe-report|documenter-report|scribe|documenter/i.test(result.stdout);
+  const extensionLoaded = usable(scribe) && usable(documenter);
   return {
     schemaVersion: 1,
-    host: process.env.DOCUMENTER_OMP_HOST_NAME || options.command,
+    host: process.env.SCRIBE_OMP_HOST_NAME || process.env.DOCUMENTER_OMP_HOST_NAME || options.command,
     command: options.command,
     extension: options.extension,
     version: { ...version, available: versionAvailable },
-    load: { ...extension, available: extensionLoaded },
+    load: { ...scribe, available: extensionLoaded, legacy: { ...documenter, available: usable(documenter) } },
     status: versionAvailable && extensionLoaded ? 'passed' : 'unavailable',
     limitations: versionAvailable && extensionLoaded
       ? []

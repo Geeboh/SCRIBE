@@ -28,8 +28,8 @@ test('model provisioning is atomic, idempotent by identity, verifiable and remov
   const expectedSha256 = digest(bytes);
   const first = installOcrModel(root, { id: 'eng', sourcePath: model, expectedSha256, packageSha256: 'b1996b3113c78663f4dd16cf18aa1f288b07e9624f8d4a0ddbd7d9b52a234ba7' });
   assert.equal(first.ok, true);
-  assert.equal(verifyOcrModels(root, { modelRoot: path.join(root, '.documenter/ocr/models') }).models.find(item => item.id === 'eng').verified, true);
-  const manifestPath = path.join(root, '.documenter/ocr/models.json');
+  assert.equal(verifyOcrModels(root, { modelRoot: path.join(root, '.scribe/ocr/models') }).models.find(item => item.id === 'eng').verified, true);
+  const manifestPath = path.join(root, '.scribe/ocr/models.json');
   const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
   manifest.models[0].expectedSha256 = '0'.repeat(64);
   fs.writeFileSync(manifestPath, JSON.stringify(manifest));
@@ -41,9 +41,9 @@ test('model provisioning is atomic, idempotent by identity, verifiable and remov
 test('corrupt OCR manifest fails closed', t => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'documenter-ocr-corrupt-'));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
-  fs.mkdirSync(path.join(root, '.documenter', 'ocr'), { recursive: true });
-  fs.writeFileSync(path.join(root, '.documenter', 'ocr', 'models.json'), '{broken');
-  const target = path.join(root, '.documenter', 'ocr', 'models', 'eng.traineddata');
+  fs.mkdirSync(path.join(root, '.scribe', 'ocr'), { recursive: true });
+  fs.writeFileSync(path.join(root, '.scribe', 'ocr', 'models.json'), '{broken');
+  const target = path.join(root, '.scribe', 'ocr', 'models', 'eng.traineddata');
   fs.mkdirSync(path.dirname(target), { recursive: true });
   fs.writeFileSync(target, 'model');
   assert.throws(() => removeOcrModel(root, 'eng'), /Cannot read OCR model manifest/);

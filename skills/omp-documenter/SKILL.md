@@ -3,7 +3,7 @@ name: omp-documenter
 description: Create or maintain a comprehensive, clear repository documentation library from verified source evidence. Use for initial codebase documentation, architecture and API references, setup and operational guides, stale-documentation reviews, coverage tracking, and safe updates that preserve human-written content.
 ---
 
-# OMP Documenter
+# SCRIBE
 
 ## Governing rule
 
@@ -15,24 +15,24 @@ Distinguish **supported**, **inference**, **unknown**, and **conflict**. Investi
 
 Run from the intended repository root:
 
-- `/documenter initial`: inventory the whole declared scope, inspect existing material, create missing documentation, and record evidence and coverage.
-- `/documenter maintain`: rescan, identify affected claims and pages, investigate changes, preserve useful content, and update safely.
-- `/documenter status`: inspect coverage and remaining work.
-- `/documenter check`: inspect integrity and freshness; add `--strict` to include defined coverage requirements.
+- `/scribe initial`: inventory the whole declared scope, inspect existing material, create missing documentation, and record evidence and coverage.
+- `/scribe maintain`: rescan, identify affected claims and pages, investigate changes, preserve useful content, and update safely.
+- `/scribe status`: inspect coverage and remaining work.
+- `/scribe check`: inspect integrity and freshness; add `--strict` to include defined coverage requirements.
 
-The skill can also be invoked directly with `/skill:omp-documenter initial` or `maintain` when OMP skill commands are enabled. It does not require a particular orchestration mode or model.
+The `/documenter` command and `omp-documenter` skill identifier remain compatibility aliases. The skill can also be invoked directly with `/skill:omp-documenter initial` or `maintain` when OMP skill commands are enabled. It does not require a particular orchestration mode or model.
 
 ## Intelligence and diagnostics
 
-Use `documenter intelligence --operation probe` for canonical repository identity, source snapshot and provider capabilities. Use `--operation query` with a bounded JSON query for source symbols or module relationships, `--operation plan` for incremental impact, `--operation ledger` for source-linked claims and unknowns, `--operation coverage` for declared denominators, and `--operation diagnostics` for offline ZIP analysis. Tersio CodeGraph is optional and status-only unless a verified owner transport is available; native source inspection remains the fallback. Graph relationships are discovery evidence, not runtime proof.
+Use `scribe intelligence --operation probe` for canonical repository identity, source snapshot and provider capabilities. Use `--operation query` with a bounded JSON query for source symbols or module relationships, `--operation plan` for incremental impact, `--operation ledger` for source-linked claims and unknowns, `--operation coverage` for declared denominators, and `--operation diagnostics` for offline ZIP analysis. Tersio CodeGraph is optional and status-only unless a verified owner transport is available; native source inspection remains the fallback. Graph relationships are discovery evidence, not runtime proof.
 
 Use the `documenter_state` tool for deterministic state operations. Its `action` is `scan`, `status`, `record`, `publish`, or `check`; serialize operation data as the `inputJson` string when needed. The optional `root` selects a child of the session directory; `strict` requests strict checking. The standalone equivalent is:
 
 ```bash
-node /absolute/path/to/omp-documenter/scripts/documenter.mjs scan --root /absolute/path/to/repository
+scribe scan --root /absolute/path/to/repository
 ```
 
-Replace both absolute paths with real paths. Read [operations.md](references/operations.md) for CLI inputs, configuration, and recovery.
+Replace the example repository path with its real absolute path. Read [operations.md](references/operations.md) for CLI inputs, configuration, and recovery.
 
 ## Load only the references needed
 
@@ -88,13 +88,13 @@ Return one of these outcomes:
 
 Report the mode, source snapshot, pages created or updated, pages preserved, coverage denominators and exclusions, verification actually performed, open unknowns, and next actions. Separate mechanical checks from semantic and editorial review. Never claim "100% documented" without an explicit, complete denominator and current evidence.
 
-## Documenter 2 lifecycle
+## SCRIBE lifecycle
 
-Documenter 2 keeps the low-level five actions and adds deterministic lifecycle actions:
+SCRIBE keeps the low-level five actions and adds deterministic lifecycle actions:
 `preview`, `plan`, `overhaul`, `archive`, `stage`, `validate`, `promote`, `resume`,
 `archives`, `restore`, `page`, `style`, `doctor`, and `details`.
 
-Use `/documenter overhaul --dest docs --frontpage all` for a complete authorised rewrite. Resolve Existing style before archive. The engine does not generate prose on its own. The coordinating workflow stages reviewed pages, then validates and promotes them through guarded transitions.
+Use `/scribe overhaul --dest docs --frontpage all` for a complete authorised rewrite. Resolve Existing style before archive. The engine does not generate prose on its own. The coordinating workflow stages reviewed pages, then validates and promotes them through guarded transitions.
 
 `--dest` is repository-relative. `--frontpage` accepts `none`, `root`, or `all`. Without a style option, use the saved Existing profile, then usable existing project documentation, then Fresh. `--style-from` is explicit and must fail visibly when inaccessible.
 

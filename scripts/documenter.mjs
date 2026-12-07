@@ -20,29 +20,34 @@ const valueFields = {
   "--file": "file", "--fixture": "fixture", "--expected-phrase": "expectedPhrase",
   "--model-root": "modelRoot", "--model-id": "id", "--source-path": "sourcePath",
   "--language": "language", "--backend": "backend", "--model-sha256": "modelSha256",
-  "--package-sha256": "packageSha256"
+  "--package-sha256": "packageSha256", "--restore-backup": "restoreBackup"
 };
+const booleanFields = { "--migration-status": "migrationStatus", "--migrate": "migrate", "--verify-state": "verifyState", "--repair-state": "repairState", "--backups": "backups", "--verify-backups": "verifyBackups", "--legacy": "legacy", "--cleanup": "cleanup" };
+const help = `SCRIBE (Source-grounded Code Reference & Intelligent Bookkeeping Engine) 2.1.2
 
-const help = `OMP Documenter 2.1.2
+Your code tells the story. SCRIBE makes it readable.
+
+Compatibility: the historical omp-documenter bin and scripts/documenter.mjs wrapper use this same CLI.
 
 Usage:
-  node scripts/documenter.mjs scan|status --root PATH
-  node scripts/documenter.mjs check --root PATH [--strict]
-  node scripts/documenter.mjs record|publish --root PATH --input FILE
-  node scripts/documenter.mjs initial|maintain|overhaul --root PATH [options]
-  node scripts/documenter.mjs intelligence --root PATH --operation probe|query|plan
-  node scripts/documenter.mjs preview|plan --root PATH [options]
-  node scripts/documenter.mjs archive|validate|promote|resume --root PATH --run-id RUN_ID
-  node scripts/documenter.mjs stage --root PATH --run-id RUN_ID --input FILE
-  node scripts/documenter.mjs restore --root PATH --archive-id ARCHIVE_ID [--dry-run]
-  node scripts/documenter.mjs archives|doctor|details --root PATH [options]
-  node scripts/documenter.mjs ocr status|doctor|test|models-list|models-verify [options]
-  node scripts/documenter.mjs page --root PATH --operation OP --path PAGE [--new-path PAGE]
-  node scripts/documenter.mjs style --root PATH --operation show|import|refresh [--source PATH]
+  scribe scan|status --root PATH
+  scribe check --root PATH [--strict]
+  scribe record|publish --root PATH --input FILE
+  scribe initial|maintain|overhaul --root PATH [options]
+  scribe intelligence --root PATH --operation probe|query|plan
+  scribe preview|plan --root PATH [options]
+  scribe archive|validate|promote|resume --root PATH --run-id RUN_ID
+  scribe stage --root PATH --run-id RUN_ID --input FILE
+  scribe restore --root PATH --archive-id ARCHIVE_ID [--dry-run]
+  scribe archives|doctor|details --root PATH [options]
+  scribe ocr status|doctor|test|models-list|models-verify [options]
+  scribe page --root PATH --operation OP --path PAGE [--new-path PAGE]
+  scribe style --root PATH --operation show|import|refresh [--source PATH]
 
 Options:
   --set ID, --dest PATH, --frontpage none|root|all
   --style existing|fresh, --style-from PATH, --dry-run, --strict
+  --migration-status, --migrate, --verify-state, --repair-state, --backups, --verify-backups, --legacy, --cleanup, --restore-backup ID
   --input FILE, --run-id ID, --archive-id ID, --path PATH, --new-path PATH
   --expected-sha256 HASH, --source PATH, --mode MODE, --result-id ID, --operation OP
   --file PATH, --fixture PATH, --expected-phrase TEXT, --model-root PATH
@@ -61,7 +66,7 @@ async function main() {
     return;
   }
   const action = args.shift();
-  if (!actions.has(action)) throw new Error(`Unknown action: ${action}. Use --help.`);
+  if (!actions.has(action)) throw new Error(`Unknown action: ${action}. Use scribe --help.`);
   const input = {};
   if (action === "ocr") {
     const first = args.shift() ?? "status";
@@ -77,6 +82,13 @@ async function main() {
       if (seen.has(option)) throw new Error(`Duplicate option: ${option}`);
       seen.add(option);
       input.dryRun = true;
+      continue;
+    }
+    const booleanField = booleanFields[option];
+    if (booleanField) {
+      if (seen.has(option)) throw new Error(`Duplicate option: ${option}`);
+      seen.add(option);
+      input[booleanField] = true;
       continue;
     }
     if (option === "--strict") {
@@ -108,6 +120,6 @@ async function main() {
 }
 
 main().catch(error => {
-  process.stderr.write(`Documenter: ${error instanceof Error ? error.message : String(error)}\n`);
+  process.stderr.write(`SCRIBE: ${error instanceof Error ? error.message : String(error)}\n`);
   process.exitCode = 1;
 });

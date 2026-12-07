@@ -38,4 +38,5 @@ test('host matrix records unavailable and qualified probes without shell interpr
   assert.equal(matrix.version.available, true);
   assert.equal(matrix.load.available, true);
   assert.match(matrix.load.args.join(' '), /--no-extensions/);
+  assert.equal(matrix.load.legacy.available, true);
 });

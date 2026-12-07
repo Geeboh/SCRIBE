@@ -82,7 +82,7 @@ The default policy is automatic delegation with a maximum of three simultaneous 
 
 The coordinator first identifies entry points, shared configuration and module boundaries. It then partitions work by independent components or responsibilities. Avoid giving every worker the whole repository. Each brief includes the source snapshot, relevant paths, neighboring interfaces, intended reader, evidence format and owned draft output.
 
-Workers can inspect source and return drafts, claims, symbol records and questions. They do not publish final pages, renew the main coverage ledger or spawn additional workers. Drafts use distinct paths under `.documenter/work/` if file output is needed. Keep records small; reference large source files instead of copying them into every prompt.
+Workers can inspect source and return drafts, claims, symbol records and questions. They do not publish final pages, renew the main coverage ledger or spawn additional workers. Drafts use distinct paths under `.scribe/work/` if file output is needed. Keep records small; reference large source files instead of copying them into every prompt.
 
 The coordinator waits for actual completion, checks returned hashes, reads the cited source, reconciles contradictory conclusions, traces interfaces between components and performs one consistent editorial pass. It writes state and final pages serially. A repository change during analysis makes affected results stale; the conservative initial engine invalidates all prior source-snapshot reviews rather than guessing that an unmodeled dependency is irrelevant.
 
@@ -95,7 +95,7 @@ The source of truth is the current working tree, including relevant uncommitted 
 Version 1 uses whole-page ownership:
 
 1. New generated Markdown pages can be created inside the configured documentation root.
-2. A generated page can be replaced only when both the caller's expected hash and Documenter's ownership hash match its current content.
+2. A generated page can be replaced only when both the caller's expected hash and SCRIBE's ownership hash match its current content.
 3. A pre-existing page is human-owned. A generated page becomes protected when its bytes differ from the ownership record.
 4. Protected text remains unchanged. Proposed content is saved separately, and the conflict is reported.
 5. A journal records updates and stores the previous page before replacement.
@@ -109,7 +109,7 @@ The coordinator can still complete useful work without stopping for every confli
 - The agent, language tools and tests provide semantic analysis. The engine does not parse every programming language or infer a complete call graph.
 - Available nested repositories and checked-out submodules are inventoried; unavailable submodules are gaps, and no fetch or checkout occurs automatically.
 - Filename-based secret exclusions are precautionary. They are not a comprehensive secret scanner. Never quote real credentials discovered elsewhere.
-- The engine is not an operating-system sandbox. Another process with write access can alter files or state. A lock coordinates cooperating Documenter writers; it does not lock editors or malicious processes.
+- The engine is not an operating-system sandbox. Another process with write access can alter files or state. A lock coordinates cooperating SCRIBE writers; it does not lock editors or malicious processes.
 - Atomic page replacement and a journal help recovery, but page bytes and JSON state are not one database transaction.
 - Local Markdown link validation covers a stated subset. Remote links, site-specific routes and complex syntax require separate review or an installed documentation renderer.
 - No repository scripts, package installation, services or tests are executed by the engine. Any runtime verification uses the host's existing authorization and isolation policies.

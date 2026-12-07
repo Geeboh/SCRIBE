@@ -28,7 +28,7 @@ export function collectPackage(root = packageRoot) {
 export function buildInstaller(output, root = packageRoot) {
   const manifest = { name: "omp-documenter", version: JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8")).version, files: collectPackage(root) };
   const program = `#!/usr/bin/env node
-// OMP Documenter self-contained installer. Writes only to a new destination.
+// SCRIBE self-contained installer. Writes only to a new destination.
 // No network requests, subprocesses, package installation or OMP configuration changes.
 import fs from "node:fs";
 import path from "node:path";
@@ -58,7 +58,7 @@ function ensureSafeParents(destination) {
 try {
   const args = process.argv.slice(2);
   if (args.length === 1 && ["--help", "-h"].includes(args[0])) {
-    process.stdout.write("Usage: node omp-documenter-" + distribution.version + "-install.mjs [new-destination-directory]\\nWrites the full plugin into a new directory. No OMP settings are changed.\\n");
+    process.stdout.write("Usage: node omp-documenter-" + distribution.version + "-install.mjs [new-destination-directory]\\nInstalls SCRIBE without network requests, subprocesses, package installation or OMP configuration changes. The omp-documenter installer path remains supported.\\n");
   } else {
     if (args.length > 1) throw new Error("Expected at most one destination directory. Use --help.");
     const destination = path.resolve(args[0] || path.join(os.homedir(), ".local", "share", "omp-documenter-" + distribution.version));
@@ -80,10 +80,10 @@ try {
       if (hash(fs.readFileSync(absolute)) !== file.sha256) throw new Error("Installed content check failed: " + file.path);
     }
     fs.writeFileSync(path.join(destination, ".omp-documenter-install.json"), JSON.stringify({ schemaVersion: 1, package: distribution.name, version: distribution.version, managedBy: "omp-documenter-installer" }) + "\\n", { flag: "wx", mode: 0o600 });
-    process.stdout.write("Installed OMP Documenter " + distribution.version + " (" + (distribution.files.length + 1) + " files) in:\\n" + destination + "\\n\\nNext: run omp plugin link with this directory as its argument, then start OMP in your project and run /documenter initial.\\n");
+    process.stdout.write("Installed SCRIBE " + distribution.version + " (" + (distribution.files.length + 1) + " files) in:\\n" + destination + "\\n\\nNext: run omp plugin link with this directory as its argument, then start OMP in your project and run /scribe initial. The legacy /documenter command remains supported.\\n");
   }
 } catch (error) {
-  process.stderr.write("Documenter installer: " + error.message + "\\n");
+  process.stderr.write("SCRIBE installer: " + error.message + "\\n");
   process.exitCode = 1;
 }
 `;

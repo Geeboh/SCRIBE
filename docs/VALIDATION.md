@@ -1,6 +1,6 @@
 # Validation and limits
 
-## Current v2 candidate
+## Current SCRIBE candidate
 
 - Package version: 2.1.2.
 - Candidate working revision: see the workspace-only `.overhaul/documenter-v2/work/RELEASE-EVIDENCE.md`; release artifacts are generated separately and `.overhaul` is not shipped.
@@ -125,4 +125,4 @@ To create a new self-contained installer from the installed source:
 node scripts/build-distribution.mjs /absolute/path/to/new-installer.mjs
 ```
 
-The output path must not already exist. The build includes code, skill references, templates, tests and user documentation; it does not include `.documenter` state, a `.git` directory, dependencies or unrelated workspace files.
+The output path must not already exist. The build includes code, skill references, templates, tests and user documentation; it does not include `.scribe` or retained `.documenter` state, a `.git` directory, dependencies or unrelated workspace files.

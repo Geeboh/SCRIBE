@@ -10,7 +10,7 @@
 
 ## 1. Interfaces
 
-Prefer the OMP `documenter_state` tool when the plugin is loaded. Its actions are:
+Prefer the OMP `documenter_state` tool when the SCRIBE plugin is loaded. The legacy tool name remains for compatibility. Its actions are:
 
 | Action | Purpose |
 | --- | --- |
@@ -22,24 +22,23 @@ Prefer the OMP `documenter_state` tool when the plugin is loaded. Its actions ar
 
 Pass operation-specific JSON serialized as the `inputJson` string. The optional `root` is a session-relative child directory; omit it to use the session's current directory. Use the optional `strict` boolean for strict checking. Treat the result as authoritative for whether the operation succeeded. Read any returned warnings, gaps, conflicts, and proposal paths.
 
-`scan`, `record`, and `publish` write state. `status` and `check` inspect live content without persisting a refreshed inventory. Run `scan` after publishing when you need the new documentation-page hashes in `.documenter/inventory.json`.
+`scan`, `record`, and `publish` write state. `status` and `check` inspect live content without persisting a refreshed inventory. Run `scan` after publishing when you need the new documentation-page hashes in `.scribe/inventory.json`.
 
 The equivalent CLI has this shape:
 
-```bash
-node /absolute/path/to/omp-documenter/scripts/documenter.mjs ACTION --root /absolute/path/to/repository
+scribe ACTION --root /absolute/path/to/repository
 ```
 
 For `record` and `publish`, supply a UTF-8 JSON input file:
 
 ```bash
-node /absolute/path/to/omp-documenter/scripts/documenter.mjs record --root /absolute/path/to/repository --input /absolute/path/to/review-record.json
+scribe record --root /absolute/path/to/repository --input /absolute/path/to/review-record.json
 ```
 
 For a strict check:
 
 ```bash
-node /absolute/path/to/omp-documenter/scripts/documenter.mjs check --root /absolute/path/to/repository --strict
+scribe check --root /absolute/path/to/repository --strict
 ```
 
 Replace the example absolute paths with real paths. Run from any directory when `--root` is supplied. Use the exact selected repository root, not an arbitrary subdirectory or an unrelated ancestor.
@@ -48,9 +47,9 @@ CLI exit status `0` means the requested operation succeeded, `2` means a check o
 
 ## 2. State and configuration
 
-Documenter stores repository-local state under `.documenter/`. The helper owns the inventory, ledger, ownership records, journal, and conflict proposals. `inventory.files` records source scope; `inventory.documents` records Markdown pages under the output root for separate factual and editorial review. Read these as needed to understand results; do not edit them to conceal stale evidence or force ownership.
+SCRIBE stores repository-local state under `.scribe/`. The helper owns the inventory, ledger, ownership records, journal, and conflict proposals. `inventory.files` records source scope; `inventory.documents` records Markdown pages under the output root for separate factual and editorial review. Read these as needed to understand results; do not edit them to conceal stale evidence or force ownership.
 
-The configuration file is `.documenter/config.json`. Supported configuration concepts are:
+The configuration file is `.scribe/config.json`. Valid legacy `.documenter/` state migrates through a recorded transition and remains retained read-only. If both directories exist without a receipt proving their relationship, mutating operations stop with a conflict. Do not merge or delete either directory manually; see [state migration](../../../docs/STATE-MIGRATION.md). Supported configuration concepts are:
 
 | Setting | Purpose |
 | --- | --- |
@@ -96,7 +95,7 @@ Do not impose manual user testing as a completion gate. Complete all authorized 
 
 The helper does not create branches, stash work, reset files, commit, or push. If project policy requires a documentation branch, perform the authorized branch operation separately after inspecting the working tree. Never overwrite or discard the user's unrelated changes.
 
-Keep `.documenter/` state according to the repository's policy. The inventory can contain filenames, and the ledger can contain operational descriptions; review their suitability before sharing. Do not place secrets in records or proposals.
+Keep `.scribe/` state according to the repository's policy. The inventory can contain filenames, and the ledger can contain operational descriptions; review their suitability before sharing. Do not place secrets in records or proposals.
 
 ## 5. Failures and recovery
 

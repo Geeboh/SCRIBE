@@ -1,4 +1,5 @@
 node_modules/
+.scribe/
 .documenter/
 coverage/
 *.log

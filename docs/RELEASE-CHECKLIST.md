@@ -1,4 +1,4 @@
-# Documenter 2 release checklist
+# SCRIBE release checklist
 
 Use this checklist to separate pack evidence, product checks, host qualification, and publication. A completed handoff pack is not a qualified product release.
 
@@ -72,7 +72,7 @@ A live host run must name the OMP version and source revision. Record adapter ve
 
 ## Verify lifecycle and readers
 
-- [ ] Migrate v1 state with original hashes, archive verification, manual-edit preservation, and rollback manifest.
+- [ ] Migrate legacy `.documenter` state to `.scribe` with original hashes, archive verification, manual-edit preservation, and rollback manifest.
 - [ ] Verify archive, staging, validation, promotion, interruption, resume, and restore.
 - [ ] Verify destination relocation preserves `setId` and path mappings.
 - [ ] Verify `frontpagePolicy` `none`, `root`, and `all` with exact path manifests.

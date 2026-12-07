@@ -11,7 +11,7 @@ export function resolveRoot(cwd, requested = ".") {
   const root = realpathSync(resolve(base, requested));
   const rel = relative(base, root);
   if (rel === ".." || rel.startsWith(`..${sep}`) || isAbsolute(rel)) {
-    throw new Error("Repository root must be the session directory or a directory beneath it. Start OMP in the intended repository root.");
+    throw new Error("SCRIBE repository root must be the session directory or a directory beneath it. Start OMP in the intended repository root.");
   }
   return root;
 }
@@ -26,10 +26,10 @@ export function workflowPrompt(mode, cwd) {
       ? "Use one HTML form to collect workflow mode (initial, maintain or overhaul), documentation destination, style and front-page choices, strict checking, and whether to update project and release material. After the form, complete the entire selected run without pausing. Update project and release material only when selected; preserve other human-written content."
       : "Use the bundled skill workflow for this run.";
   return [
-    `Run OMP Documenter in ${mode} mode for repository ${JSON.stringify(realpathSync(cwd))}.`,
+    `Run SCRIBE (Source-grounded Code Reference & Intelligent Bookkeeping Engine) in ${mode} mode for repository ${JSON.stringify(realpathSync(cwd))}.`,
     `The bundled skill is ${JSON.stringify(skillPath)}. Resolve its reference links relative to that file.`,
     instruction,
-    "Use documenter_state for inventory, evidence, coverage and safe publication. Continue authorized documentation work and record unresolved facts.",
+    "Use the legacy-named documenter_state tool for inventory, evidence, coverage and safe publication. Continue authorized documentation work and record unresolved facts.",
     "Produce clear documentation grounded in source evidence. The bundled skill workflow follows:",
     skill
   ].join("\n\n");
@@ -86,7 +86,8 @@ function commandWords(value) {
 
 function parseCommandOptions(words, mode) {
   const input = {}; let strict = false; const singleton = new Set();
-  const fields = { "--set": "setId", "--dest": "dest", "--frontpage": "frontpage", "--style": "style", "--style-from": "styleFrom", "--run-id": "runId", "--archive-id": "archiveId", "--path": "path", "--new-path": "newPath", "--expected-sha256": "expectedSha256", "--source": "source", "--mode": "mode", "--result-id": "resultId", "--operation": "operation", "--file": "file", "--fixture": "fixture", "--expected-phrase": "expectedPhrase", "--model-root": "modelRoot", "--model-id": "id", "--source-path": "sourcePath", "--language": "language", "--backend": "backend", "--model-sha256": "modelSha256", "--package-sha256": "packageSha256" };
+  const fields = { "--set": "setId", "--dest": "dest", "--frontpage": "frontpage", "--style": "style", "--style-from": "styleFrom", "--run-id": "runId", "--archive-id": "archiveId", "--path": "path", "--new-path": "newPath", "--expected-sha256": "expectedSha256", "--source": "source", "--mode": "mode", "--result-id": "resultId", "--operation": "operation", "--file": "file", "--fixture": "fixture", "--expected-phrase": "expectedPhrase", "--model-root": "modelRoot", "--model-id": "id", "--source-path": "sourcePath", "--language": "language", "--backend": "backend", "--model-sha256": "modelSha256", "--package-sha256": "packageSha256", "--restore-backup": "restoreBackup" };
+  const booleanFields = { "--migration-status": "migrationStatus", "--migrate": "migrate", "--verify-state": "verifyState", "--repair-state": "repairState", "--backups": "backups", "--verify-backups": "verifyBackups", "--legacy": "legacy", "--cleanup": "cleanup" };
   while (words.length) {
     const option = words.shift();
     if (singleton.has(option)) throw new Error(`Duplicate option: ${option}`);
@@ -97,6 +98,11 @@ function parseCommandOptions(words, mode) {
       continue;
     }
     if (option === "--dry-run") { input.dryRun = true; continue; }
+    const booleanField = booleanFields[option];
+    if (booleanField) {
+      input[booleanField] = true;
+      continue;
+    }
     const field = fields[option];
     if (!field) throw new Error(`Unknown option ${option}.`);
     const value = words.shift();
@@ -109,13 +115,13 @@ function parseCommandOptions(words, mode) {
 }
 
 export default function documenter(pi) {
-  if (!pi.zod || typeof pi.registerTool !== "function" || typeof pi.registerCommand !== "function") throw new Error("OMP Documenter requires the OMP extension API with pi.zod, registerTool and registerCommand. Use a compatible OMP release or the standalone Node CLI.");
+  if (!pi.zod || typeof pi.registerTool !== "function" || typeof pi.registerCommand !== "function") throw new Error("SCRIBE requires the OMP extension API with pi.zod, registerTool and registerCommand. Usage: load a compatible OMP extension or use the standalone Node CLI. The legacy OMP Documenter extension remains compatible.");
   const z = pi.zod;
   const readActions = ["status", "check", "preview", "archives", "doctor", "details", "style", "ocr", "intelligence"];
   const writeActions = [...actions.filter(action => !readActions.includes(action) && !["initial", "maintain"].includes(action)), "intelligence", "style", "ocr"];
   const parameters = allowed => z.object({ action: z.enum(allowed), root: z.string().optional(), inputJson: z.string().optional(), strict: z.boolean().optional() });
   const registerStateTool = (name, label, approval, allowed) => pi.registerTool({
-    name, label, description: `${label} Documenter operations with ${approval}-classified host approval.`, approval,
+    name, label, description: `${label} operations with ${approval}-classified host approval.`, approval,
     parameters: parameters(allowed),
     async execute(_id, params, signal, _onUpdate, ctx) {
       try {
@@ -130,32 +136,32 @@ export default function documenter(pi) {
         return { content: [{ type: "text", text: rendered(result) }], details: result, ...(result.ok === false ? { isError: true } : {}) };
       } catch (error) {
         const message = error instanceof Error ? error.message : String(error);
-        return { content: [{ type: "text", text: `Documenter: ${message}` }], details: { ok: false, error: message }, isError: true };
+        return { content: [{ type: "text", text: `SCRIBE: ${message}` }], details: { ok: false, error: message }, isError: true };
       }
     }
   });
-  registerStateTool("documenter_state", "Documenter", "write", writeActions);
-  registerStateTool("documenter_inspect", "Documenter inspection", "read", readActions);
-  pi.registerCommand("documenter", {
-    description: "Create, maintain, inspect or overhaul documentation, or run the guided wizard. Supports quoted paths and guarded lifecycle actions.",
+  registerStateTool("documenter_state", "SCRIBE", "write", writeActions);
+  registerStateTool("documenter_inspect", "SCRIBE inspection", "read", readActions);
+  const command = {
+    description: "SCRIBE (Source-grounded Code Reference & Intelligent Bookkeeping Engine). Your code tells the story. SCRIBE makes it readable. Create, maintain, inspect or overhaul documentation, or run the guided wizard. `/documenter` remains compatible.",
     handler: async (args, ctx) => {
       let words;
-      try { words = commandWords(args.trim()); } catch (error) { ctx.ui.notify(`Documenter: ${error.message}`, "error"); return; }
+      try { words = commandWords(args.trim()); } catch (error) { ctx.ui.notify(`SCRIBE: ${error.message}`, "error"); return; }
       const mode = words.shift() || "help";
       const valid = new Set(["wizard", "initial", "maintain", "overhaul", "status", "check", "preview", "plan", "archive", "stage", "validate", "promote", "resume", "archives", "restore", "page", "style", "doctor", "details", "ocr", "intelligence"]);
-      if (!valid.has(mode)) { ctx.ui.notify("Usage: /documenter wizard [yolo] | initial | maintain | intelligence --operation probe|query|plan | status | check [--strict] | overhaul [options]", "info"); return; }
+      if (!valid.has(mode)) { ctx.ui.notify("Usage: /scribe wizard [yolo] | initial | maintain | intelligence --operation probe|query|plan | status | check [--strict] | overhaul [options]. `/documenter` remains compatible.", "info"); return; }
       try {
         if (mode === "wizard" || mode === "initial" || mode === "maintain" || mode === "overhaul") {
           let promptMode = mode;
           let commandOptions = "";
           if (mode === "wizard" && words.length) {
             const variant = words.shift();
-            if (variant !== "yolo" && variant !== "--yolo") throw new Error("Usage: /documenter wizard [yolo]");
+            if (variant !== "yolo" && variant !== "--yolo") throw new Error("Usage: /documenter wizard [yolo]. Canonical usage: /scribe wizard [yolo].");
             promptMode = "wizard-yolo";
           } else if (mode === "overhaul" && words.length) {
             commandOptions = `Complete the authorized overhaul with these command options: ${JSON.stringify(words)}.`;
           }
-          if (mode !== "overhaul" && words.length) throw new Error(`Usage: /documenter ${mode}${mode === "wizard" ? " [yolo]" : ""} does not accept command options.`);
+          if (mode !== "overhaul" && words.length) throw new Error(`Usage: /scribe ${mode}${mode === "wizard" ? " [yolo]" : ""} does not accept command options. The `/documenter` alias remains compatible.`);
           const prompt = [workflowPrompt(promptMode, ctx.cwd), commandOptions].filter(Boolean).join("\n\n");
           pi.sendUserMessage(prompt, { attribution: "agent", ...(ctx.isIdle() ? {} : { deliverAs: "followUp" }) });
           return;
@@ -168,7 +174,8 @@ export default function documenter(pi) {
         const { input, strict } = parseCommandOptions(words, mode);
         const result = await runOperation(mode, { root: resolveRoot(ctx.cwd), input, strict });
         pi.sendMessage({ customType: "documenter-report", content: mode === "ocr" || mode === "intelligence" ? rendered(result) : formatReport(result), display: true }, { triggerTurn: false });
-      } catch (error) { ctx.ui.notify(`Documenter: ${error instanceof Error ? error.message : String(error)}`, "error"); }
+      } catch (error) { ctx.ui.notify(`SCRIBE: ${error instanceof Error ? error.message : String(error)}`, "error"); }
     }
-  });
+  };
+  for (const name of ["scribe", "documenter"]) pi.registerCommand(name, command);
 }

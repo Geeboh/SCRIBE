@@ -28,7 +28,7 @@ test('v2 dry-run resolves Existing style and destination without state writes', 
   assert.equal(result.dryRun, true);
   assert.equal(result.set.destination, 'Project Documentation');
   assert.equal(result.style.origin, 'existing-derived');
-  assert.equal(fs.existsSync(path.join(root, '.documenter')), false);
+  assert.equal(fs.existsSync(path.join(root, '.scribe')), false);
 });
 test('doctor reports the package version', t => {
   const root = fixture(t);
@@ -51,7 +51,7 @@ test('v2 plan through promotion preserves exact staged bytes and generation iden
   const promoted = runOperation('promote', { root, input: { runId } });
   assert.equal(promoted.status, 'active');
   assert.equal(fs.readFileSync(path.join(root, 'docs/api/api.md'), 'utf8'), content);
-  assert.equal(JSON.parse(fs.readFileSync(path.join(root, `.documenter/runs/${runId}/manifest.json`), 'utf8')).status, 'active');
+  assert.equal(JSON.parse(fs.readFileSync(path.join(root, `.scribe/runs/${runId}/manifest.json`), 'utf8')).status, 'active');
 });
 
 test('v2 page lifecycle accepts edits then releases, renames and retires with history', t => {
@@ -69,7 +69,7 @@ test('v2 page lifecycle accepts edits then releases, renames and retires with hi
   const retired = runOperation('page', { root, input: { operation: 'retire', path: 'docs/documenter/operator-guide.md', expectedSha256: sha256(accepted), reason: 'Replaced by the API guide.' } });
   assert.equal(retired.ok, true);
   assert.equal(fs.existsSync(path.join(root, 'docs/documenter/operator-guide.md')), true);
-  const state = JSON.parse(fs.readFileSync(path.join(root, '.documenter/sets/default/pages.json'), 'utf8'));
+  const state = JSON.parse(fs.readFileSync(path.join(root, '.scribe/sets/default/pages.json'), 'utf8'));
   assert.equal(state.history.length, 2);
 });
 test('fresh promotion preserves pre-existing pages in its destination', t => {
@@ -101,22 +101,22 @@ test('v2 ownership migration retires legacy hashes and checks accepted v2 pages'
     pages: [{ path: 'docs/documenter/guide.md', sha256: sha256('legacy'), updatedAt: new Date().toISOString() }],
   }));
   runOperation('plan', { root, input: { dest: 'docs/documenter', style: 'fresh' } });
-  const migratedConfig = JSON.parse(fs.readFileSync(path.join(root, '.documenter/config.json'), 'utf8'));
+  const migratedConfig = JSON.parse(fs.readFileSync(path.join(root, '.scribe/config.json'), 'utf8'));
   assert.equal(migratedConfig.schemaVersion, 2);
   assert.equal(migratedConfig.limits.maxInputBytes, 2 * 1024 * 1024);
   assert.equal(migratedConfig.parallel.maxTasks, 3);
   assert.equal(migratedConfig.gitPolicy.uncommittedSource, 'include-with-hashes');
   assert.equal(migratedConfig.adapterPolicy.defaultRenderer, 'github-markdown');
   assert.equal(migratedConfig.version, undefined);
-  assert.ok(fs.existsSync(path.join(root, '.documenter/sets/default/config.json')));
+  assert.ok(fs.existsSync(path.join(root, '.scribe/sets/default/config.json')));
   const accepted = runOperation('page', {
     root,
     input: { operation: 'accept', path: 'docs/documenter/guide.md', expectedSha256: sha256(current), reason: 'Migrate reviewed page ownership.' },
   });
   assert.equal(accepted.ok, true);
-  assert.equal(fs.existsSync(path.join(root, '.documenter/ownership.json')), false);
-  const migrations = fs.readdirSync(path.join(root, '.documenter', 'migrations'));
-  assert.ok(migrations.some(id => fs.existsSync(path.join(root, '.documenter', 'migrations', id, 'original', 'ownership.json'))));
+  assert.equal(fs.existsSync(path.join(root, '.scribe/ownership.json')), false);
+  const migrations = fs.readdirSync(path.join(root, '.scribe', 'migrations'));
+  assert.ok(migrations.some(id => fs.existsSync(path.join(root, '.scribe', 'migrations', id, 'original', 'ownership.json'))));
   const checked = runOperation('check', { root, input: {} });
   assert.deepEqual(checked.attention.stalePages, []);
 });
@@ -124,14 +124,14 @@ test('v2 ownership migration retires legacy hashes and checks accepted v2 pages'
 test('explicit missing style source fails without selecting Fresh', t => {
   const root = fixture(t);
   assert.throws(() => runOperation('style', { root, input: { operation: 'import', source: 'missing-style.md' } }), /style source|STYLE_SOURCE_UNAVAILABLE/i);
-  assert.equal(fs.existsSync(path.join(root, '.documenter/styles')), false);
+  assert.equal(fs.existsSync(path.join(root, '.scribe/styles')), false);
 });
 
 test('style show is read-only and does not initialize v2 state', t => {
   const root = fixture(t);
   const shown = runOperation('style', { root, input: { operation: 'show' } });
   assert.equal(shown.ok, true);
-  assert.equal(fs.existsSync(path.join(root, '.documenter')), false);
+  assert.equal(fs.existsSync(path.join(root, '.scribe')), false);
 });
 
 test('explicit destination values preserve quoted-path semantics at the engine boundary', t => {
@@ -155,7 +155,7 @@ test('front-page all discovers component entry pages without scanning tooling', 
   put(root, 'README.md', '# Root\n');
   put(root, 'src/README.md', '# Source\n');
   put(root, 'vendor/README.md', '# Vendor\n');
-  put(root, '.documenter/config.json', JSON.stringify({ version: 1, docsRoot: 'docs/documenter', exclude: ['vendor'], maxFileBytes: 2 * 1024 * 1024, gitPolicy: { branchMode: 'manual', branchPrefix: 'docs/' }, parallel: { mode: 'auto', maxWorkers: 3 } }));
+  put(root, '.scribe/config.json', JSON.stringify({ version: 1, docsRoot: 'docs/documenter', exclude: ['vendor'], maxFileBytes: 2 * 1024 * 1024, gitPolicy: { branchMode: 'manual', branchPrefix: 'docs/' }, parallel: { mode: 'auto', maxWorkers: 3 } }));
   put(root, '.overhaul/documenter-v2/README.md', '# Pack\n');
   const result = runOperation('preview', { root, input: { dest: 'docs/api', frontpage: 'all', style: 'fresh' } });
   assert.ok(result.plan.scope.frontpages.includes('README.md'));
@@ -169,7 +169,7 @@ test('resume reconciles a promotion checkpoint from observed live hashes', t => 
   runOperation('archive', { root, input: { runId: planned.runId } });
   runOperation('stage', { root, input: { runId: planned.runId, pages: [{ path: 'docs/api/api.md', content: '# API\\n' }] } });
   runOperation('validate', { root, input: { runId: planned.runId } });
-  const manifestPath = path.join(root, `.documenter/runs/${planned.runId}/manifest.json`);
+  const manifestPath = path.join(root, `.scribe/runs/${planned.runId}/manifest.json`);
   const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
   manifest.status = 'promoting';
   manifest.candidateGenerationId = 'resume-generation';
@@ -186,8 +186,8 @@ test('restore requires live hashes and rejects non-document archive paths', t =>
   const originalContent = fs.readFileSync(pagePath, 'utf8');
   fs.writeFileSync(pagePath, '# Human edit\\n');
   assert.throws(() => runOperation('restore', { root, input: { archiveId: archived.archiveId } }), /expectedDocumentHashes/);
-  const archiveManifest = JSON.parse(fs.readFileSync(path.join(root, `.documenter/archives/${archived.archiveId}/manifest.json`), 'utf8'));
-  const expectedStateHashes = Object.fromEntries(archiveManifest.stateEntries.map(entry => [entry.path, sha256(fs.readFileSync(path.join(root, '.documenter', entry.path)))]));
+  const archiveManifest = JSON.parse(fs.readFileSync(path.join(root, `.scribe/archives/${archived.archiveId}/manifest.json`), 'utf8'));
+  const expectedStateHashes = Object.fromEntries(archiveManifest.stateEntries.map(entry => [entry.path, sha256(fs.readFileSync(path.join(root, '.scribe', entry.path)))]));
   const staleStateHashes = { ...expectedStateHashes, [archiveManifest.stateEntries[0].path]: '0'.repeat(64) };
   assert.throws(() => runOperation('restore', { root, input: { archiveId: archived.archiveId, restoreState: true, expectedStateHashes, expectedDocumentHashes: { 'docs/documenter/guide.md': sha256('# Human edit\\n') } } }), /Restore conflict/);
   assert.equal(fs.readFileSync(pagePath, 'utf8'), '# Human edit\\n');
@@ -198,7 +198,7 @@ test('restore requires live hashes and rejects non-document archive paths', t =>
   assert.equal(restored.status, 'restored');
   assert.ok(restored.runId);
   assert.ok(restored.restoredState.length > 0);
-  const manifestPath = path.join(root, `.documenter/archives/${archived.archiveId}/manifest.json`);
+  const manifestPath = path.join(root, `.scribe/archives/${archived.archiveId}/manifest.json`);
   const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
   manifest.entries[0].path = 'src/app.js';
   fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2));
@@ -231,7 +231,7 @@ test('claim dependencies invalidate affected claims without changing unrelated e
     documents: []
   };
   runOperation('record', { root, input: { expectedSnapshot: scan.snapshot, claims: [claim] } });
-  const indexes = JSON.parse(fs.readFileSync(path.join(root, '.documenter/indexes.json'), 'utf8'));
+  const indexes = JSON.parse(fs.readFileSync(path.join(root, '.scribe/indexes.json'), 'utf8'));
   assert.deepEqual(indexes.sourceToClaims['docs/documenter/guide.md'], ['answer']);
   fs.writeFileSync(path.join(root, 'docs/documenter/guide.md'), `${page}\\nUpdated.`);
   const status = runOperation('status', { root });
@@ -292,7 +292,7 @@ test('fault injection leaves resumable lifecycle state', t => {
   const root = fixture(t);
   const planned = runOperation('plan', { root, input: { dest: 'docs/api', style: 'fresh', testFaultAt: 'archive:copy' } });
   assert.throws(() => runOperation('archive', { root, input: { runId: planned.runId } }), /Injected Documenter fault/);
-  const manifestPath = path.join(root, `.documenter/runs/${planned.runId}/manifest.json`);
+  const manifestPath = path.join(root, `.scribe/runs/${planned.runId}/manifest.json`);
   const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
   assert.equal(manifest.status, 'planned');
   manifest.testFaultAt = null;

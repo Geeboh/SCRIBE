@@ -54,7 +54,7 @@ test('scan creates bounded state but does not claim review or documentation', t 
   assert.equal(result.configuration.parallel.mode, 'auto');
   assert.equal(result.configuration.parallel.maxWorkers, 3);
   assert.equal(op(root, 'check', undefined, true).ok, false);
-  assert.equal(fs.existsSync(path.join(root, '.documenter/write.lock')), false);
+  assert.equal(fs.existsSync(path.join(root, '.scribe/write.lock')), false);
 });
 
 test('current evidence and reviewed pages can pass mechanical strict checks', t => {
@@ -72,16 +72,16 @@ test('status and check are live and read-only, even before an initial scan', t =
   const root = fixture(t);
   assert.equal(op(root, 'status').scope.eligibleFiles, 1);
   assert.equal(op(root, 'check').ok, true);
-  assert.equal(fs.existsSync(path.join(root, '.documenter')), false);
+  assert.equal(fs.existsSync(path.join(root, '.scribe')), false);
   ready(root);
   put(root, 'src/math.js', source.replace('* 2', '* 3'));
-  const beforeState = fs.readFileSync(path.join(root, '.documenter/inventory.json'));
+  const beforeState = fs.readFileSync(path.join(root, '.scribe/inventory.json'));
   const result = op(root, 'status');
   assert.equal(result.coverage.claims.stale, 1);
   assert.equal(result.coverage.reviewed.count, 0);
   assert.equal(result.changes.changed.count, 1);
   assert.equal(op(root, 'check').ok, false);
-  assert.deepEqual(fs.readFileSync(path.join(root, '.documenter/inventory.json')), beforeState);
+  assert.deepEqual(fs.readFileSync(path.join(root, '.scribe/inventory.json')), beforeState);
 });
 
 test('new and deleted files invalidate cross-file records conservatively', t => {
@@ -103,7 +103,7 @@ test('stale worker analysis cannot acquire a fresh snapshot implicitly', t => {
   assert.throws(() => runOperation('record', { root, input: { reviews: [review] } }), /record.expectedSnapshot/);
   put(root, 'dependency.json', '{"mode":"changed"}\n');
   assert.throws(() => op(root, 'record', { expectedSnapshot: scan.snapshot, reviews: [review] }), /snapshot changed since analysis/);
-  assert.equal(fs.existsSync(path.join(root, '.documenter/ledger.json')), false);
+  assert.equal(fs.existsSync(path.join(root, '.scribe/ledger.json')), false);
 });
 
 test('deleted-source findings can be retired with their original history preserved', t => {
@@ -115,7 +115,7 @@ test('deleted-source findings can be retired with their original history preserv
   });
   assert.equal(result.recorded.retiredReviews, 1);
   assert.equal(result.recorded.retiredClaims, 1);
-  const ledger = json(root, '.documenter/ledger.json');
+  const ledger = json(root, '.scribe/ledger.json');
   assert.equal(ledger.retired.length, 2);
   assert.equal(ledger.retired.find(entry => entry.kind === 'claim').record.text, 'double multiplies its input by two.');
   assert.equal(ledger.claims.length, 0);
@@ -129,7 +129,7 @@ test('Git inventory notices tracked deletion and filenames with spaces and newli
   git(root, 'init', '-q'); git(root, 'add', '.');
   const result = op(root, 'scan');
   assert.equal(result.scope.eligibleFiles, 1);
-  assert.equal(json(root, '.documenter/inventory.json').files[0].path, 'src/a file\nnext.js');
+  assert.equal(json(root, '.scribe/inventory.json').files[0].path, 'src/a file\nnext.js');
   fs.unlinkSync(path.join(root, 'src/a file\nnext.js'));
   assert.deepEqual(op(root, 'status').changes.deleted.paths, ['src/a file\nnext.js']);
 });
@@ -192,7 +192,7 @@ test('pre-existing unowned pages remain visible to review coverage and link chec
   const status = op(root, 'scan');
   assert.equal(status.scope.documentationPages, 1);
   assert.deepEqual(status.attention.unreviewedDocumentation, ['docs/documenter/manual.md']);
-  assert.equal(json(root, '.documenter/inventory.json').documents.length, 1);
+  assert.equal(json(root, '.scribe/inventory.json').documents.length, 1);
   const check = op(root, 'check');
   assert.equal(check.ok, false);
   assert.equal(check.links.failures[0].page, 'docs/documenter/manual.md');
@@ -217,7 +217,7 @@ test('source hashes, evidence ranges and uncertainty fields are validated', t =>
   assert.throws(() => op(root, 'record', { claims: [{ ...claim, status: 'unknown', evidence: [] }] }), /claim.reason/);
   assert.throws(() => op(root, 'record', { claims: [{ ...claim, evidence: [{ ...evidence(), startLine: 0, endLine: 0 }] }] }), /range exceeds/);
   assert.throws(() => op(root, 'record', { extra: [] }), /Unknown record input/);
-  assert.equal(fs.existsSync(path.join(root, '.documenter/ledger.json')), false);
+  assert.equal(fs.existsSync(path.join(root, '.scribe/ledger.json')), false);
 });
 
 test('empty-file evidence is exactly 0,0 and supports honest reviewed coverage', t => {
@@ -258,13 +258,13 @@ test('symlink state, config, source parents and hardlinked output are refused', 
   const root = fixture(t);
   const outside = fs.mkdtempSync(path.join(os.tmpdir(), 'documenter-outside-'));
   t.after(() => fs.rmSync(outside, { recursive: true, force: true }));
-  fs.symlinkSync(outside, path.join(root, '.documenter'));
+  fs.symlinkSync(outside, path.join(root, '.scribe'));
   assert.throws(() => op(root, 'scan'), /symbolic-link/);
-  fs.unlinkSync(path.join(root, '.documenter')); fs.mkdirSync(path.join(root, '.documenter'));
+  fs.unlinkSync(path.join(root, '.scribe')); fs.mkdirSync(path.join(root, '.scribe'));
   put(outside, 'config.json', '{}');
-  fs.symlinkSync(path.join(outside, 'config.json'), path.join(root, '.documenter/config.json'));
+  fs.symlinkSync(path.join(outside, 'config.json'), path.join(root, '.scribe/config.json'));
   assert.throws(() => op(root, 'scan'), /symbolic-link/);
-  fs.unlinkSync(path.join(root, '.documenter/config.json'));
+  fs.unlinkSync(path.join(root, '.scribe/config.json'));
   put(root, 'docs/documenter/manual.md', page);
   fs.linkSync(path.join(root, 'docs/documenter/manual.md'), path.join(outside, 'linked.md'));
   assert.throws(() => op(root, 'publish', { path: 'docs/documenter/manual.md', content: '# New\n', expectedSha256: hash(page) }), /hardlinked/);
@@ -273,16 +273,16 @@ test('symlink state, config, source parents and hardlinked output are refused', 
 
 test('traversal, absolute paths, non-Markdown output and state output are refused', t => {
   const root = fixture(t);
-  for (const name of ['../escape.md', '/tmp/escape.md', 'docs/documenter/../../escape.md', 'docs/documenter/file.js', '.documenter/evil.md', 'docs\\documenter\\evil.md']) {
+  for (const name of ['../escape.md', '/tmp/escape.md', 'docs/documenter/../../escape.md', 'docs/documenter/file.js', '.scribe/evil.md', 'docs\\documenter\\evil.md']) {
     assert.throws(() => op(root, 'publish', { path: name, content: '# No\n', expectedSha256: null }));
   }
 });
 
 test('configured exclusions are exact prefixes and sensitive files are metadata-only gaps', t => {
   const root = fixture(t, { 'vendor/lib.js': 'third party', 'vendor2/lib.js': 'first party', '.env': 'TOKEN=secret-value', '.env.example': 'TOKEN=example', 'asset.bin': Buffer.from([0, 1, 2]), 'large.txt': 'x'.repeat(100) });
-  put(root, '.documenter/config.json', JSON.stringify({ version: 1, exclude: ['vendor'], maxFileBytes: 50 }));
+  put(root, '.scribe/config.json', JSON.stringify({ version: 1, exclude: ['vendor'], maxFileBytes: 50 }));
   const result = op(root, 'scan');
-  const inventory = json(root, '.documenter/inventory.json');
+  const inventory = json(root, '.scribe/inventory.json');
   assert.equal(inventory.files.find(file => file.path === 'vendor2/lib.js').eligible, true);
   assert.equal(inventory.files.some(file => file.path === 'vendor/lib.js'), false);
   assert.equal(inventory.files.find(file => file.path === '.env').reason, 'sensitive-file');
@@ -300,7 +300,7 @@ test('ignored paths are disclosed and tracked files bypass ignore hiding', t => 
   git(root, 'add', '-f', 'ignored/a.js');
   put(root, 'ignored/b.js', 'not tracked');
   op(root, 'scan');
-  const inventory = json(root, '.documenter/inventory.json');
+  const inventory = json(root, '.scribe/inventory.json');
   assert.equal(inventory.files.find(file => file.path === 'ignored/a.js').eligible, true);
   assert.equal(inventory.files.some(file => file.path === 'ignored/b.js'), false);
   assert.equal(inventory.exclusions.some(entry => entry.reason === 'git-ignored'), true);
@@ -313,7 +313,7 @@ test('checked-out nested repositories are inventoried and unavailable submodules
   git(root, 'add', 'top.js');
   git(root, 'update-index', '--add', '--cacheinfo', '160000,' + '1'.repeat(40) + ',missing-module');
   const result = op(root, 'scan');
-  const inventory = json(root, '.documenter/inventory.json');
+  const inventory = json(root, '.scribe/inventory.json');
   assert.equal(inventory.files.some(file => file.path === 'nested/child.js' && file.eligible), true);
   assert.equal(inventory.boundaries.some(boundary => boundary.path === 'nested' && boundary.inspected), true);
   assert.equal(result.attention.gaps.some(gap => gap.path === 'missing-module' && gap.reason === 'unavailable-submodule'), true);
@@ -342,9 +342,9 @@ test('inventory disables Git fsmonitor callbacks and ignores inherited Git routi
 
 test('branch policy rejects writes without changing Git or creating an inventory', t => {
   const root = fixture(t); git(root, 'init', '-q');
-  put(root, '.documenter/config.json', JSON.stringify({ version: 1, gitPolicy: { branchMode: 'require-docs-branch', branchPrefix: 'docs/' } }));
+  put(root, '.scribe/config.json', JSON.stringify({ version: 1, gitPolicy: { branchMode: 'require-docs-branch', branchPrefix: 'docs/' } }));
   assert.throws(() => op(root, 'scan'), /requires a documentation branch/);
-  assert.equal(fs.existsSync(path.join(root, '.documenter/inventory.json')), false);
+  assert.equal(fs.existsSync(path.join(root, '.scribe/inventory.json')), false);
   assert.equal(op(root, 'status').git.available, true);
   git(root, 'symbolic-ref', 'HEAD', 'refs/heads/docs/initial');
   assert.equal(op(root, 'scan').ok, true);
@@ -352,12 +352,12 @@ test('branch policy rejects writes without changing Git or creating an inventory
 
 test('existing locks are not stolen and failures release locks', t => {
   const root = fixture(t);
-  put(root, '.documenter/write.lock', '{"pid":12345}\n');
+  put(root, '.scribe/write.lock', '{"pid":12345}\n');
   assert.throws(() => op(root, 'scan'), /write lock exists/);
-  assert.equal(fs.readFileSync(path.join(root, '.documenter/write.lock'), 'utf8'), '{"pid":12345}\n');
-  fs.unlinkSync(path.join(root, '.documenter/write.lock'));
+  assert.equal(fs.readFileSync(path.join(root, '.scribe/write.lock'), 'utf8'), '{"pid":12345}\n');
+  fs.unlinkSync(path.join(root, '.scribe/write.lock'));
   assert.throws(() => op(root, 'record', { reviews: [{ nonsense: true }] }), /Unknown review field/);
-  assert.equal(fs.existsSync(path.join(root, '.documenter/write.lock')), false);
+  assert.equal(fs.existsSync(path.join(root, '.scribe/write.lock')), false);
 });
 
 test('Markdown links check local files and headings without executing examples', t => {
@@ -379,14 +379,14 @@ test('empty repository is not declared complete', t => {
 
 test('config, ledger and ownership inputs reject malformed records', t => {
   const root = fixture(t);
-  put(root, '.documenter/config.json', JSON.stringify({ version: 1, parallel: { mode: 'auto', maxWorkers: 9 } }));
+  put(root, '.scribe/config.json', JSON.stringify({ version: 1, parallel: { mode: 'auto', maxWorkers: 9 } }));
   assert.throws(() => op(root, 'status'), /parallel.maxWorkers/);
-  put(root, '.documenter/config.json', JSON.stringify({ version: 1, docsRoot: '.git/docs' }));
+  put(root, '.scribe/config.json', JSON.stringify({ version: 1, docsRoot: '.git/docs' }));
   assert.throws(() => op(root, 'scan'), /docsRoot cannot/);
-  put(root, '.documenter/config.json', JSON.stringify({ version: 1 }));
-  put(root, '.documenter/ledger.json', JSON.stringify({ version: 1, reviews: [], claims: [{ id: '../evil' }], unknowns: [] }));
+  put(root, '.scribe/config.json', JSON.stringify({ version: 1 }));
+  put(root, '.scribe/ledger.json', JSON.stringify({ version: 1, reviews: [], claims: [{ id: '../evil' }], unknowns: [] }));
   assert.throws(() => op(root, 'status'), /stable identifier/);
-  fs.unlinkSync(path.join(root, '.documenter/ledger.json'));
-  put(root, '.documenter/ownership.json', JSON.stringify({ version: 1, pages: [{ path: '../evil.md', sha256: 'a'.repeat(64) }] }));
+  fs.unlinkSync(path.join(root, '.scribe/ledger.json'));
+  put(root, '.scribe/ownership.json', JSON.stringify({ version: 1, pages: [{ path: '../evil.md', sha256: 'a'.repeat(64) }] }));
   assert.throws(() => op(root, 'status'), /traversal/);
 });

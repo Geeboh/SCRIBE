@@ -1,4 +1,4 @@
-name: Documenter checks
+name: SCRIBE checks
 
 on:
   push:
@@ -52,11 +52,12 @@ jobs:
           node scripts/build-distribution.mjs "$artifact"
           bash -n distribution/omp-documenter-install.sh
           bash -n distribution/omp-documenter-uninstall.sh
+          bash -n distribution/scribe-install.sh
+          bash -n distribution/scribe-uninstall.sh
           node "$artifact" "${RUNNER_TEMP}/omp-documenter-installed"
           test -f "${RUNNER_TEMP}/omp-documenter-installed/.omp-documenter-install.json"
       - uses: actions/upload-artifact@v4
-        with:
-          name: documenter-integrity-evidence
+          name: scribe-integrity-evidence
           path: |
             ${{ runner.temp }}/documenter-examples.json
             ${{ runner.temp }}/omp-host-matrix.json

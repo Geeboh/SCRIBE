@@ -8,6 +8,7 @@ test('dashboard app serves declared backend data and accessible navigation', asy
   assert.equal(response.status, 200);
   assert.deepEqual(response.body.overview.coverage, { numerator: 1, denominator: 2 });
   assert.match(dashboardHtml(), /<nav|aria-label=/i);
+  assert.match(dashboardHtml(), /SCRIBE Studio/);
 });
 
 test('dashboard rejects unauthorized mutations and origin violations', async () => {

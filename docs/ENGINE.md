@@ -44,10 +44,10 @@ The tool is classified as a write capability because some of its actions write s
 ### CLI
 
 ```bash
-node /absolute/plugin/scripts/documenter.mjs ACTION --root /absolute/repository
-node /absolute/plugin/scripts/documenter.mjs record --root /absolute/repository --input /absolute/records.json
-node /absolute/plugin/scripts/documenter.mjs publish --root /absolute/repository --input /absolute/page.json
-node /absolute/plugin/scripts/documenter.mjs check --root /absolute/repository --strict
+scribe ACTION --root /absolute/repository
+scribe record --root /absolute/repository --input /absolute/records.json
+scribe publish --root /absolute/repository --input /absolute/page.json
+scribe check --root /absolute/repository --strict
 ```
 
 `record` and `publish` require `--input`. The standalone CLI accepts a regular JSON input file of at most 16 MiB. The OMP tool limits serialized `inputJson` to 4 MiB. Exit status is 0 for successful operations, 1 for errors, and 2 for a failed check or a protected-content publishing conflict.
@@ -58,16 +58,17 @@ All paths below are relative to the selected repository root:
 
 | Path | Role |
 | --- | --- |
-| `.documenter/config.json` | Validated configuration, created on the first mutating operation. |
-| `.documenter/inventory.json` | Latest persisted scan with source files, output pages, hashes, boundaries and scope. |
-| `.documenter/ledger.json` | Active reviews, claims, unknowns and archived retired records. |
-| `.documenter/ownership.json` | Last published hash for generated pages. |
-| `.documenter/write.lock` | Exclusive lock for a cooperating writer; contains its process and start time. |
-| `.documenter/journal/` | Prepared/committed publication records and previous page bytes when replacing content. |
-| `.documenter/proposals/` | Proposed content and metadata after a safe publisher refuses a conflicting update. |
-| `.documenter/work/` | Optional uniquely named worker drafts and task input files; managed by the coordinating agent. |
+| `.scribe/config.json` | Validated configuration, created on the first mutating operation. |
+| `.scribe/inventory.json` | Latest persisted scan with source files, output pages, hashes, boundaries and scope. |
+| `.scribe/ledger.json` | Active reviews, claims, unknowns and archived retired records. |
+| `.scribe/ownership.json` | Last published hash for generated pages. |
+| `.scribe/write.lock` | Exclusive lock for a cooperating writer; contains its process and start time. |
+| `.scribe/journal/` | Prepared/committed publication records and previous page bytes when replacing content. |
+| `.scribe/proposals/` | Proposed content and metadata after a safe publisher refuses a conflicting update. |
+| `.scribe/work/` | Optional uniquely named worker drafts and task input files; managed by the coordinating agent. |
 
 The first five operations do not all write the same files. `scan` writes the inventory. `record` writes the ledger. `publish` writes a page and publication state. `status` and `check` read live inputs without creating state. An invalid mutating operation may create configuration and release its lock, but it must not falsely mark a review or page update successful.
+Read-only operations do not create state. Valid legacy `.documenter/` state migrates with a durable receipt and remains retained read-only. If both directories exist without a proven relationship, stateful operations stop with a conflict. See [state migration](STATE-MIGRATION.md).
 
 Do not manually edit ownership or evidence records to clear a failure. Configuration is user-editable within its documented schema. Other files are mechanically owned state; repair them only through an explicit investigated recovery.
 
@@ -234,7 +235,7 @@ Neither `ok: true` nor `complete: true` establishes exhaustive semantic correctn
 
 ## Concurrency and recovery
 
-Only one cooperating engine writer can hold `.documenter/write.lock`. Parallel review workers do not write shared state or final pages. The coordinator batches records and publishes serially.
+Only one cooperating engine writer can hold `.scribe/write.lock`. Parallel review workers do not write shared state or final pages. The coordinator batches records and publishes serially. A migrated `.documenter/write.lock` is retained as legacy evidence and is never a second active lock.
 
 Writes use a temporary file, synchronization and atomic replacement or an exclusive new-file operation. Replacements save prior page bytes in a journal. Page content and its ownership/ledger records are separate filesystem writes, so a crash can leave a prepared journal. Inspect the journal, current hashes and protected content before a deliberate repair.
 
@@ -242,7 +243,7 @@ The path checks protect ordinary workflows but do not form a sandbox against an 
 
 ## V2 lifecycle actions
 
-Documenter 2.1.0 keeps the five v1 actions and adds guarded lifecycle actions:
+SCRIBE 2.1.0 keeps the five v1 actions and adds guarded lifecycle actions:
 `preview`, `plan`, `overhaul`, `archive`, `stage`, `validate`, `promote`,
 `resume`, `archives`, `restore`, `page`, `style`, `doctor`, `details` and `ocr`.
 
@@ -311,11 +312,11 @@ Search is lexical fallback with evidence links, not embedding proof. Merge is he
 
 ## Native token usage
 
-Documenter has its own optional usage ledger. It does not require Tersio.
+SCRIBE has its own optional usage ledger. It does not require Tersio.
 
 ```bash
 node scripts/documenter-usage.mjs sync --root "$PWD" --input host-usage.jsonl
 node scripts/documenter-usage.mjs stats --root "$PWD"
 ```
 
-The sync accepts explicit JSONL usage records, normalizes provider fields into input, output, cache-read, cache-write, and cost buckets, skips unchanged files, deduplicates stable IDs, and stores local state under `.documenter/`. Missing host usage remains `unavailable`; text-length estimates are never presented as measured tokens.
+The sync accepts explicit JSONL usage records, normalizes provider fields into input, output, cache-read, cache-write, and cost buckets, skips unchanged files, deduplicates stable IDs, and stores local state under `.scribe/`. Missing host usage remains `unavailable`; text-length estimates are never presented as measured tokens.

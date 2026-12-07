@@ -2,7 +2,7 @@
 
 ## Implemented foundation
 
-The initial package combines a reusable OMP skill, explicit commands, automatic worker guidance, repository inventory, evidence records, coverage reporting, unknown tracking and protected whole-page publishing. Read [validation](VALIDATION.md) for actual test evidence and integration limits.
+The SCRIBE package combines a reusable OMP skill, explicit commands, automatic worker guidance, repository inventory, evidence records, coverage reporting, unknown tracking and protected whole-page publishing. Read [validation](VALIDATION.md) for actual test evidence and integration limits.
 
 ## Completed roadmap increments
 
@@ -19,11 +19,15 @@ The following increments are implemented in the current worktree. Each remains b
 | 7 | Optional CI integrity job | Complete | Run examples, renderer detection, host probing, tests and syntax checks in CI with evidence artifacts. | `.github/workflows/ci.yml` `integrity` job. |
 | 8 | Semantic search for very large repositories | Complete as measured lexical index | Reuse content-addressed lexical indexes and report invalidation; no unmeasured embeddings. | Multi-repository overlap versus optimized weighted-v1 comparison across `psf/requests`, `fastapi/fastapi` and `sindresorhus/p-map`. |
 
+## Identity and state migration
+
+SCRIBE is the canonical public name. Existing `/documenter`, `omp-documenter`, installation names, and `.documenter/` state remain compatibility surfaces. Fresh mutating operations use `.scribe/`; valid legacy state is migrated with a durable receipt and retained read-only. Host command discovery and dashboard behavior remain unverified outside specifically qualified environments. See [name migration](SCRIBE-MIGRATION.md) and [state migration](STATE-MIGRATION.md).
+
 ## Long-distance deferred scope
 
 Full documentation-site creation, theme selection and hosted renderer integration are deferred. Current projects primarily publish GitHub-rendered Markdown with images, local links and source references.
 
-Documenter will not force MkDocs, Docusaurus, Sphinx or another site generator into those projects. Renderer detection remains available for projects that already declare one.
+SCRIBE will not force MkDocs, Docusaurus, Sphinx or another site generator into projects that do not need one. Renderer detection remains available for projects that already declare one.
 
 Reopen this scope only when a project supplies a site requirement, renderer configuration, build command, navigation policy and an authorized visual validation target.
 

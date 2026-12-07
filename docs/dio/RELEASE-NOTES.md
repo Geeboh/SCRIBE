@@ -2,7 +2,7 @@
 
 ## User changes
 
-Documenter keeps initial, maintain, overhaul, frontpage, preview, archive, restore, style, and check workflows. The new `intelligence` operation reports source identity, provider capabilities, bounded queries, impact plans, evidence-ledger coverage, QA, and diagnostics.
+SCRIBE keeps initial, maintain, overhaul, frontpage, preview, archive, restore, style, and check workflows. The `intelligence` operation reports source identity, provider capabilities, bounded queries, impact plans, evidence-ledger coverage, QA, and diagnostics.
 
 ## Safety
 
@@ -16,7 +16,7 @@ Benchmark output records repeated wall time, CPU time, RSS, provider observation
 
 ## Upgrade
 
-Back up `.documenter`. Run the provider probe. Run focused tests. Keep the archive ID and current document hashes for rollback. Legacy `.documenter/ledger.json` remains untouched; DIO reads it as unverified migration input and writes `.documenter/dio-ledger.json`.
+Back up `.documenter` before migration. Run the provider probe. Run focused tests. Keep the archive ID and current document hashes for rollback. Legacy `.documenter/ledger.json` remains untouched; DIO reads it as unverified migration input and writes `.scribe/dio-ledger.json`.
 
 ## Known limits
 
