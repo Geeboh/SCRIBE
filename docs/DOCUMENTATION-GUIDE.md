@@ -92,13 +92,13 @@ The directory passed to `plugin link` must remain available. For a single sessio
 Download the release wrapper directly from GitHub. It verifies the installer checksum, installs into `~/.local/share/omp-documenter`, approves only the four pinned Tree-sitter native scripts, rebuilds them, and links the package to the user OMP profile.
 
 ```bash
-curl -fsSL https://github.com/Geeboh/omp-documenter/releases/latest/download/omp-documenter-install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Geeboh/omp-documenter/main/distribution/omp-documenter-install.sh | bash
 ```
 
 Pin a release when you need reproducibility:
 
 ```bash
-curl -fsSL https://github.com/Geeboh/omp-documenter/releases/download/v2.1.2/omp-documenter-install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Geeboh/omp-documenter/v2.1.2/distribution/omp-documenter-install.sh | bash
 ```
 
 ### Repair or update the installation
@@ -112,7 +112,7 @@ Run `--update` to redownload the verified installer, rebuild dependencies, and r
 Direct update from GitHub:
 
 ```bash
-curl -fsSL https://github.com/Geeboh/omp-documenter/releases/latest/download/omp-documenter-install.sh | bash -s -- --update
+curl -fsSL https://raw.githubusercontent.com/Geeboh/omp-documenter/main/distribution/omp-documenter-install.sh | bash -s -- --update
 ```
 
 Use `--fresh` only when `--update` cannot repair an owned installation:
@@ -253,13 +253,13 @@ git --version
 Download the latest wrapper directly from GitHub. The install wrapper verifies the installer checksum, installs into `~/.local/share/omp-documenter`, performs a no-script dependency install, approves only the pinned Tree-sitter packages, rebuilds native bindings, and links the package to the user OMP profile:
 
 ```bash
-curl -fsSL https://github.com/Geeboh/omp-documenter/releases/latest/download/omp-documenter-install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Geeboh/omp-documenter/main/distribution/omp-documenter-install.sh | bash
 ```
 
 Pin `v2.1.2` when you need a reproducible release:
 
 ```bash
-curl -fsSL https://github.com/Geeboh/omp-documenter/releases/download/v2.1.2/omp-documenter-install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Geeboh/omp-documenter/v2.1.2/distribution/omp-documenter-install.sh | bash
 ```
 
 Repair or update an owned installation with `--update`. The wrapper redownloads the verified installer, rebuilds dependencies, and promotes a staged replacement with rollback protection:
@@ -271,7 +271,7 @@ Repair or update an owned installation with `--update`. The wrapper redownloads 
 Direct update from GitHub:
 
 ```bash
-curl -fsSL https://github.com/Geeboh/omp-documenter/releases/latest/download/omp-documenter-install.sh | bash -s -- --update
+curl -fsSL https://raw.githubusercontent.com/Geeboh/omp-documenter/main/distribution/omp-documenter-install.sh | bash -s -- --update
 ```
 Use `--fresh` only when `--update` cannot repair an owned installation:
 
