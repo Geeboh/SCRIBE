@@ -52,13 +52,13 @@ git --version
 Download the latest wrapper directly from GitHub. The install wrapper verifies the installer checksum, installs into `~/.local/share/omp-documenter`, performs a no-script dependency install, approves only the pinned Tree-sitter packages, rebuilds native bindings, and links the package to the user OMP profile:
 
 ```bash
-curl -fsSL https://github.com/Geeboh/omp-documenter/releases/latest/download/omp-documenter-install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Geeboh/omp-documenter/main/distribution/omp-documenter-install.sh | bash
 ```
 
 Pin `v2.1.2` when you need a reproducible release:
 
 ```bash
-curl -fsSL https://github.com/Geeboh/omp-documenter/releases/download/v2.1.2/omp-documenter-install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Geeboh/omp-documenter/v2.1.2/distribution/omp-documenter-install.sh | bash
 ```
 
 Repair or update an owned installation with `--update`. The wrapper redownloads the verified installer, rebuilds dependencies, and promotes a staged replacement with rollback protection:
@@ -70,7 +70,7 @@ Repair or update an owned installation with `--update`. The wrapper redownloads 
 Direct update from GitHub:
 
 ```bash
-curl -fsSL https://github.com/Geeboh/omp-documenter/releases/latest/download/omp-documenter-install.sh | bash -s -- --update
+curl -fsSL https://raw.githubusercontent.com/Geeboh/omp-documenter/main/distribution/omp-documenter-install.sh | bash -s -- --update
 ```
 Use `--fresh` only when `--update` cannot repair an owned installation:
 
@@ -83,7 +83,7 @@ Use `--dir /absolute/path` for a separate owned installation. The wrapper migrat
 Uninstall the package without touching project `.documenter` state:
 
 ```bash
-curl -fsSL https://github.com/Geeboh/omp-documenter/releases/latest/download/omp-documenter-uninstall.sh \
+curl -fsSL https://raw.githubusercontent.com/Geeboh/omp-documenter/main/distribution/omp-documenter-uninstall.sh \
   -o /tmp/omp-documenter-uninstall.sh
 chmod +x /tmp/omp-documenter-uninstall.sh
 /tmp/omp-documenter-uninstall.sh
@@ -92,7 +92,7 @@ chmod +x /tmp/omp-documenter-uninstall.sh
 For a manual install without the wrapper, download the latest self-contained installer. Use a new directory, then install dependencies and link that directory:
 
 ```bash
-curl -fsSL https://github.com/Geeboh/omp-documenter/releases/latest/download/omp-documenter-2.1.2-install.mjs \
+curl -fsSL https://raw.githubusercontent.com/Geeboh/omp-documenter/v2.1.2/distribution/omp-documenter-2.1.2-install.mjs \
  -o /tmp/omp-documenter-2.1.2-install.mjs
 node /tmp/omp-documenter-2.1.2-install.mjs "$HOME/.local/share/omp-documenter-2.1.2"
 cd "$HOME/.local/share/omp-documenter-2.1.2"

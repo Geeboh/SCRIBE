@@ -10,7 +10,7 @@ Unknown facts remain visible, with their impact and a practical way to resolve t
 Run this from a terminal with Node.js 22 or later, OMP, npm, and curl:
 
 ```bash
-curl -fsSL https://github.com/Geeboh/omp-documenter/releases/latest/download/omp-documenter-install.sh -o /tmp/omp-documenter-install.sh && bash /tmp/omp-documenter-install.sh
+curl -fsSL https://raw.githubusercontent.com/Geeboh/omp-documenter/main/distribution/omp-documenter-install.sh | bash
 ```
 
 The installer verifies the release checksum, installs to `~/.local/share/omp-documenter`, approves only the pinned native build scripts, and links the plugin to your user OMP profile. Start a new OMP session, then run `/documenter initial`.
@@ -24,7 +24,7 @@ bash /tmp/omp-documenter-install.sh --update
 Uninstall without deleting project documentation state:
 
 ```bash
-curl -fsSL https://github.com/Geeboh/omp-documenter/releases/latest/download/omp-documenter-uninstall.sh -o /tmp/omp-documenter-uninstall.sh && bash /tmp/omp-documenter-uninstall.sh
+curl -fsSL https://raw.githubusercontent.com/Geeboh/omp-documenter/main/distribution/omp-documenter-uninstall.sh | bash
 ```
 
 
@@ -73,13 +73,13 @@ The directory passed to `plugin link` must remain available. For a single sessio
 Download the release wrapper directly from GitHub. It verifies the installer checksum, installs into `~/.local/share/omp-documenter`, approves only the four pinned Tree-sitter native scripts, rebuilds them, and links the package to the user OMP profile.
 
 ```bash
-curl -fsSL https://github.com/Geeboh/omp-documenter/releases/latest/download/omp-documenter-install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Geeboh/omp-documenter/main/distribution/omp-documenter-install.sh | bash
 ```
 
 Pin a release when you need reproducibility:
 
 ```bash
-curl -fsSL https://github.com/Geeboh/omp-documenter/releases/download/v2.1.2/omp-documenter-install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Geeboh/omp-documenter/v2.1.2/distribution/omp-documenter-install.sh | bash
 ```
 
 ### Repair or update the installation
@@ -93,7 +93,7 @@ Run `--update` to redownload the verified installer, rebuild dependencies, and r
 Direct update from GitHub:
 
 ```bash
-curl -fsSL https://github.com/Geeboh/omp-documenter/releases/latest/download/omp-documenter-install.sh | bash -s -- --update
+curl -fsSL https://raw.githubusercontent.com/Geeboh/omp-documenter/main/distribution/omp-documenter-install.sh | bash -s -- --update
 ```
 
 Use `--fresh` only when `--update` cannot repair an owned installation:
@@ -109,7 +109,7 @@ Use `--dir /absolute/path` for a separate owned installation. The wrapper migrat
 Download and run the matching latest wrapper. It unlinks the user OMP plugin and removes only an owned stable or legacy installation. Project `.documenter` state remains:
 
 ```bash
-curl -fsSL https://github.com/Geeboh/omp-documenter/releases/latest/download/omp-documenter-uninstall.sh \
+curl -fsSL https://raw.githubusercontent.com/Geeboh/omp-documenter/main/distribution/omp-documenter-uninstall.sh \
   -o /tmp/omp-documenter-uninstall.sh
 chmod +x /tmp/omp-documenter-uninstall.sh
 /tmp/omp-documenter-uninstall.sh
