@@ -1130,7 +1130,7 @@ The sync accepts explicit JSONL usage records, normalizes provider fields into i
 - Automated suite: `npm test`.
 - Result: **161 test cases passed locally on Node.js 24.23.0; other declared runtime rows remain separately qualified.**
 
-The release target is Node.js 22 or later. This release was verified locally on Node.js 24.23.0; CI declares Node.js 22, 24, and 26 matrix rows. Local Tesseract OCR passed the available real fixture. Live OMP workflow qualification remains partial.
+The release target is Node.js 22 or later. This release was verified locally on Node.js 24.23.0; CI declares Node.js 22, 24, and 26 matrix rows. The OCR fixture was not provisioned for this run, so local OCR qualification remains unverified. Live OMP workflow qualification remains partial.
 
 ## What the automated tests establish
 
