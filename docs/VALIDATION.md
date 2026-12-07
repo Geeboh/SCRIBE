@@ -7,7 +7,7 @@
 - Runtime: Node.js v24.23.0 on Linux x64.
 - Runtime dependencies: Node built-ins; Git for Git-repository fixtures; repository-local Android Open Source Project Xberg fixtures under `tests/fixtures/xberg/`.
 - Automated suite: `npm test`.
-- Result: **161 test cases passed locally on Node.js 24.23.0; other declared runtime rows remain separately qualified.**
+- Result: **162 tests passed locally on Node.js 24.23.0; one OCR fixture test was skipped because its fixture was not provisioned.**
 
 The release target is Node.js 22 or later. This release was verified locally on Node.js 24.23.0; CI declares Node.js 22, 24, and 26 matrix rows. The OCR fixture was not provisioned for this run, so local OCR qualification remains unverified. Live OMP workflow qualification remains partial.
 

@@ -164,7 +164,7 @@ Use `--update` to repair the installed package. Use `doctor`, `resume`, and a re
 
 ## Compatibility and v2 lifecycle
 
-Documenter 2.1.2 requires Node.js 22 or later. The local release verification passes 161 tests on Node.js 24.23.0. Node.js 22 and 26 remain CI matrix checks. Live OMP workflow qualification remains partial.
+Documenter 2.1.2 requires Node.js 22 or later. The local release verification passes 162 tests on Node.js 24.23.0, with one OCR fixture test skipped because the fixture was not provisioned. Node.js 22 and 26 remain CI matrix checks. Live OMP workflow qualification remains partial.
 
 The v2 engine retains `scan`, `status`, `record`, `publish`, and `check`. It adds guarded `preview`, `plan`, `overhaul`, `archive`, `stage`, `validate`, `promote`, `resume`, `archives`, `restore`, `page`, `style`, `doctor`, `details`, and `ocr` actions. Use the repository-relative lifecycle documented in [the user guide](docs/USER-GUIDE.md) and [the documentation-set reference](docs/DOCUMENTATION-SET.md).
 
