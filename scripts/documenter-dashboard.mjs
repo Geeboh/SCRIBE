@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import crypto from 'node:crypto';
 import os from 'node:os';
+import fs from 'node:fs';
 import path from 'node:path';
 import { createDashboardApp } from '../lib/intelligence/dashboard.mjs';
 import { runDioOperation } from '../lib/intelligence/runtime.mjs';
