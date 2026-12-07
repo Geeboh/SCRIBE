@@ -4,7 +4,7 @@
       "id": "documenter-help",
       "argv": ["node", "scripts/documenter.mjs", "--help"],
       "expectedExit": 0,
-      "stdoutIncludes": "Documenter"
+      "stdoutIncludes": "SCRIBE"
     },
     {
       "id": "documenter-host-help",
