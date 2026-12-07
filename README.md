@@ -1,10 +1,14 @@
-# OMP Documenter
+# SCRIBE
 
-**Create and maintain repository documentation that describes the code you actually have.**
+**Source-grounded Code Reference & Intelligent Bookkeeping Engine**
 
-OMP Documenter is an Oh My Pi extension package with an agent skill and a deterministic integrity engine. The agent investigates the repository and writes the explanation. The engine inventories files, checks evidence locations and hashes, tracks coverage, and protects existing documentation when pages are published.
+*Your code tells the story. SCRIBE makes it readable.*
 
-Unknown facts remain visible, with their impact and a practical way to resolve them. This repository has also documented itself with OMP Documenter.
+SCRIBE is an Oh My Pi documentation intelligence system: an extension package combining an agent skill with a deterministic integrity engine. The agent investigates the repository and writes clear, human-friendly explanations. The engine inventories files, checks evidence locations and hashes, tracks coverage, and protects existing documentation when pages are published.
+
+Documentation must describe what the code actually does—not what an AI assumes it does. Unknown facts remain visible, with their impact and practical steps to resolve them. This repository has also documented itself using SCRIBE.
+
+> **Compatibility:** SCRIBE is the new project name. The existing `/documenter` command, `omp-documenter` plugin identifiers, installation directories, and `.documenter/` project state are retained for now to avoid breaking existing installations. A future CLI/identifier migration should be explicit, tested, and backward compatible.
 ## Install without coding
 
 Run this from a terminal with Node.js 22 or later, OMP, npm, and curl:
