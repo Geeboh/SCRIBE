@@ -10,7 +10,7 @@ Unknown facts remain visible, with their impact and a practical way to resolve t
 Run this from a terminal with Node.js 22 or later, OMP, npm, and curl:
 
 ```bash
-curl -fsSL https://github.com/Geeboh/omp-documenter/releases/latest/download/omp-documenter-install.sh -o /tmp/omp-documenter-install.sh && bash /tmp/omp-documenter-install.sh
+curl -fsSL https://raw.githubusercontent.com/Geeboh/omp-documenter/main/distribution/omp-documenter-install.sh | bash
 ```
 
 The installer verifies the release checksum, installs to `~/.local/share/omp-documenter`, approves only the pinned native build scripts, and links the plugin to your user OMP profile. Start a new OMP session, then run `/documenter initial`.

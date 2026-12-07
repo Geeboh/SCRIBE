@@ -29,7 +29,7 @@ Unknown facts remain visible, with their impact and a practical way to resolve t
 Run this from a terminal with Node.js 22 or later, OMP, npm, and curl:
 
 ```bash
-curl -fsSL https://github.com/Geeboh/omp-documenter/releases/latest/download/omp-documenter-install.sh -o /tmp/omp-documenter-install.sh && bash /tmp/omp-documenter-install.sh
+curl -fsSL https://raw.githubusercontent.com/Geeboh/omp-documenter/main/distribution/omp-documenter-install.sh | bash
 ```
 
 The installer verifies the release checksum, installs to `~/.local/share/omp-documenter`, approves only the pinned native build scripts, and links the plugin to your user OMP profile. Start a new OMP session, then run `/documenter initial`.
@@ -284,7 +284,7 @@ Use `--dir /absolute/path` for a separate owned installation. The wrapper migrat
 Uninstall the package without touching project `.documenter` state:
 
 ```bash
-curl -fsSL https://github.com/Geeboh/omp-documenter/releases/latest/download/omp-documenter-uninstall.sh \
+curl -fsSL https://raw.githubusercontent.com/Geeboh/omp-documenter/main/distribution/omp-documenter-uninstall.sh \
   -o /tmp/omp-documenter-uninstall.sh
 chmod +x /tmp/omp-documenter-uninstall.sh
 /tmp/omp-documenter-uninstall.sh
@@ -293,7 +293,7 @@ chmod +x /tmp/omp-documenter-uninstall.sh
 For a manual install without the wrapper, download the latest self-contained installer. Use a new directory, then install dependencies and link that directory:
 
 ```bash
-curl -fsSL https://github.com/Geeboh/omp-documenter/releases/latest/download/omp-documenter-2.1.2-install.mjs \
+curl -fsSL https://raw.githubusercontent.com/Geeboh/omp-documenter/v2.1.2/distribution/omp-documenter-2.1.2-install.mjs \
  -o /tmp/omp-documenter-2.1.2-install.mjs
 node /tmp/omp-documenter-2.1.2-install.mjs "$HOME/.local/share/omp-documenter-2.1.2"
 cd "$HOME/.local/share/omp-documenter-2.1.2"
