@@ -63,7 +63,7 @@ The current supported product runtime is Node.js 26.13.1 or later. The active re
 
 | Row | Required checks | Observed state |
 | --- | --- | --- |
-| Node.js 26.13.1 | Product suite, syntax, benchmark, and integrity checks | `not_run` |
+| Node.js 26.13.1 | Product suite, syntax, benchmark, and integrity checks | `passed` |
 | Real OMP host | Load, skill discovery, tool schema, read/write approval classification, and status/scan invocation | `partial` |
 
 A live host run must name the OMP version and source revision. Record adapter versions only when observed. The v2 pack source reference `bf4a54ec5e1ae9ad6eb7a46c52a3ea059e24e329` is not proof that the installed host matches it.

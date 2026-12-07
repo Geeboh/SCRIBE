@@ -1034,12 +1034,12 @@ The sync accepts explicit JSONL usage records, normalizes provider fields into i
 
 - Package version: 2.1.3.
 - Candidate working revision: see the workspace-only `.overhaul/documenter-v2/work/RELEASE-EVIDENCE.md`; release artifacts are generated separately and `.overhaul` is not shipped.
-- Runtime: Node.js v24.23.0 on Linux x64.
+- Runtime: Node.js v26.13.1 on Linux x64.
 - Runtime dependencies: Node built-ins; Git for Git-repository fixtures; repository-local Android Open Source Project Xberg fixtures under `tests/fixtures/xberg/`.
 - Automated suite: `npm test`.
-- Result: **164 tests passed locally on Node.js 24.23.0; one OCR fixture test was skipped because its fixture was not provisioned.**
+- Result: **178 tests passed locally on Node.js 26.13.1; one OCR fixture test was skipped because its fixture was not provisioned.**
 
-The current supported runtime baseline is Node.js 26.13.1 or later. This validation record was captured on Node.js 24.23.0; CI targets Node.js 26.13.1. The OCR fixture was not provisioned for this run, so local OCR qualification remains unverified. Live OMP workflow qualification remains partial.
+The current supported runtime baseline is Node.js 26.13.1 or later. This validation record was captured on Node.js 26.13.1; CI targets Node.js 26.13.1. The OCR fixture was not provisioned for this run, so local OCR qualification remains unverified. Live OMP workflow qualification remains partial.
 
 ## What the automated tests establish
 
@@ -1265,7 +1265,7 @@ The current Tersio transport exposes status, not a stable programmatic query con
 
 | Component | Observed version | DIO use | Status |
 |---|---:|---|---|
-| Node.js | 24.22.3 | ESM runtime and built-in APIs | Verified locally |
+| Node.js | 26.13.1 | ESM runtime and built-in APIs | Verified locally |
 | OMP | 19.3.0 | Agent tool discovery and extension host | Native tools are agent-facing; extension SDK importability is unverified |
 | Tersio | 2.25.23 | Optional owner-mediated CodeGraph status | No verified programmatic owner transport is configured |
 | CodeGraph CLI | 1.6.5 | Read-only audit evidence only | Not invoked by the Documenter runtime |
@@ -1273,7 +1273,7 @@ The current Tersio transport exposes status, not a stable programmatic query con
 | Vale | not verified | Style validation | NOT_RUN when unavailable |
 | lychee | not verified | Remote link validation | NOT_RUN offline |
 
-DIO requires Node.js 26.13.1 or later. This compatibility record was captured on Node.js 24.22.3; the active CI target is Node.js 26.13.1. The current checkout's Node 26 qualification remains pending until that runtime is available locally or in CI.
+DIO requires Node.js 26.13.1 or later. The current checkout passed its baseline checks on Node.js 26.13.1. Optional host and remote-link checks remain unverified when their dependencies are unavailable.
 
 The installed Tersio package owns CodeGraph installation, indexing, watchers and synchronization. DIO does not invoke those lifecycle paths. A future owner-mediated status transport can be injected into the provider; missing transport selects native source analysis.
 
