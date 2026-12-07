@@ -57,6 +57,7 @@ jobs:
           node "$artifact" "${RUNNER_TEMP}/omp-documenter-installed"
           test -f "${RUNNER_TEMP}/omp-documenter-installed/.omp-documenter-install.json"
       - uses: actions/upload-artifact@v4
+        with:
           name: scribe-integrity-evidence
           path: |
             ${{ runner.temp }}/documenter-examples.json
