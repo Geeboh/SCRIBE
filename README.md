@@ -24,7 +24,7 @@ bash /tmp/omp-documenter-install.sh --update
 Uninstall without deleting project documentation state:
 
 ```bash
-curl -fsSL https://github.com/Geeboh/omp-documenter/releases/latest/download/omp-documenter-uninstall.sh -o /tmp/omp-documenter-uninstall.sh && bash /tmp/omp-documenter-uninstall.sh
+curl -fsSL https://raw.githubusercontent.com/Geeboh/omp-documenter/main/distribution/omp-documenter-uninstall.sh | bash
 ```
 
 
@@ -109,7 +109,7 @@ Use `--dir /absolute/path` for a separate owned installation. The wrapper migrat
 Download and run the matching latest wrapper. It unlinks the user OMP plugin and removes only an owned stable or legacy installation. Project `.documenter` state remains:
 
 ```bash
-curl -fsSL https://github.com/Geeboh/omp-documenter/releases/latest/download/omp-documenter-uninstall.sh \
+curl -fsSL https://raw.githubusercontent.com/Geeboh/omp-documenter/main/distribution/omp-documenter-uninstall.sh \
   -o /tmp/omp-documenter-uninstall.sh
 chmod +x /tmp/omp-documenter-uninstall.sh
 /tmp/omp-documenter-uninstall.sh
