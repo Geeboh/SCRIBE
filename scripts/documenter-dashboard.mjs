@@ -42,7 +42,7 @@ const app = createDashboardApp({ root, token, lan, tls, data: {
 const { server, address } = await app.start({ port, host: lan ? '0.0.0.0' : '127.0.0.1' });
 const host = typeof address === 'object' && address ? address.address : lan ? '0.0.0.0' : '127.0.0.1';
 const actualPort = typeof address === 'object' && address ? address.port : port;
-process.stdout.write(`Documenter dashboard listening on ${lan ? 'https' : 'http'}://${host}:${actualPort}/\nToken: ${token}\n`);
+process.stdout.write(`Documenter dashboard listening on ${lan ? 'https' : 'http'}://${host}:${actualPort}/\nOpen: ${lan ? 'https' : 'http'}://${host}:${actualPort}/#token=${encodeURIComponent(token)}\nToken: ${token}\n`);
 const stop = () => server.close(() => process.exit(0));
 process.once('SIGINT', stop);
 process.once('SIGTERM', stop);

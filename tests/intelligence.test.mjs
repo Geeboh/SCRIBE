@@ -33,6 +33,7 @@ test('intelligence snapshots exclude source symlinks', t => {
   fs.symlinkSync('app.js', path.join(root, 'src', 'link.js'));
   const snapshot = buildRunSnapshot(root);
   assert.equal(snapshot.paths.some(entry => entry.relativePath === 'src/link.js'), false);
+  assert.equal(snapshot.untrackedIncluded.includes('src/link.js'), false);
 });
 
 test('native provider returns source-traceable verified symbol evidence', async () => {

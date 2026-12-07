@@ -23,6 +23,9 @@ test('LAN root does not embed backend data before authentication', async () => {
   assert.equal(response.status, 200);
   assert.equal(response.body.includes('hidden'), false);
 });
+test('LAN dashboard shell can fetch authenticated data from the token fragment', () => {
+  assert.match(dashboardHtml(), /fetch\('\/api\/'\+key/);
+});
 
 test('dashboard path authorization rejects traversal and symlink escape', () => {
   const app = createDashboardApp({ token: 'secret', allowedRoots: ['/tmp/project'] });
