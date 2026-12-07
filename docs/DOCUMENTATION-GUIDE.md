@@ -183,7 +183,7 @@ Use `--update` to repair the installed package. Use `doctor`, `resume`, and a re
 
 ## Compatibility and v2 lifecycle
 
-Documenter 2.1.2 requires Node.js 22 or later. The local release verification passes 162 tests on Node.js 24.23.0, with one OCR fixture test skipped because the fixture was not provisioned. Node.js 22 and 26 remain CI matrix checks. Live OMP workflow qualification remains partial.
+Documenter 2.1.2 requires Node.js 22 or later. The local release verification passes 164 tests on Node.js 24.23.0, with one OCR fixture test skipped because the fixture was not provisioned. Node.js 22 and 26 remain CI matrix checks. Live OMP workflow qualification remains partial.
 
 The v2 engine retains `scan`, `status`, `record`, `publish`, and `check`. It adds guarded `preview`, `plan`, `overhaul`, `archive`, `stage`, `validate`, `promote`, `resume`, `archives`, `restore`, `page`, `style`, `doctor`, `details`, and `ocr` actions. Use the repository-relative lifecycle documented in [the user guide](USER-GUIDE.md) and [the documentation-set reference](DOCUMENTATION-SET.md).
 
@@ -1128,7 +1128,7 @@ The sync accepts explicit JSONL usage records, normalizes provider fields into i
 - Runtime: Node.js v24.23.0 on Linux x64.
 - Runtime dependencies: Node built-ins; Git for Git-repository fixtures; repository-local Android Open Source Project Xberg fixtures under `tests/fixtures/xberg/`.
 - Automated suite: `npm test`.
-- Result: **162 tests passed locally on Node.js 24.23.0; one OCR fixture test was skipped because its fixture was not provisioned.**
+- Result: **164 tests passed locally on Node.js 24.23.0; one OCR fixture test was skipped because its fixture was not provisioned.**
 
 The release target is Node.js 22 or later. This release was verified locally on Node.js 24.23.0; CI declares Node.js 22, 24, and 26 matrix rows. The OCR fixture was not provisioned for this run, so local OCR qualification remains unverified. Live OMP workflow qualification remains partial.
 
