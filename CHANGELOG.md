@@ -5,6 +5,10 @@
 - Rebranded public documentation as SCRIBE while retaining `/documenter`, `omp-documenter`, and legacy installation names for compatibility.
 - Added guidance for canonical `.scribe/` state migration, retained `.documenter/` history, conflict handling, and recovery limitations.
 - Added ownership-aware installation reconciliation, retained rollback backups, and Doctor cleanup previews for verified duplicate legacy installations.
+## 2.1.3 — 7 December 2026
+
+- Shipped the SCRIBE identity migration, canonical `.scribe` state, Doctor recovery, and ownership-aware installation reconciliation.
+
 ## 2.1.2 — 7 December 2026
 
 - Fixed v2 promotion so unmanaged existing pages cannot be overwritten.

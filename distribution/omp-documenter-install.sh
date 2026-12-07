@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-VERSION='2.1.2'
+VERSION='2.1.3'
 PACKAGE='omp-documenter'
 BASE_URL="${SCRIBE_RELEASE_BASE_URL:-${DOCUMENTER_RELEASE_BASE_URL:-https://github.com/Geeboh/SCRIBE/releases/download/v${VERSION}}}"
 DEFAULT_DIR="${HOME}/.local/share/omp-documenter"

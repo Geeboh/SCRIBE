@@ -32,7 +32,7 @@ test('v2 dry-run resolves Existing style and destination without state writes', 
 });
 test('doctor reports the package version', t => {
   const root = fixture(t);
-  assert.equal(runOperation('doctor', { root }).version, '2.1.2');
+  assert.equal(runOperation('doctor', { root }).version, '2.1.3');
 });
 
 test('v2 plan through promotion preserves exact staged bytes and generation identity', t => {

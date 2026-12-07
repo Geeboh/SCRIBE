@@ -110,7 +110,7 @@ A passing mechanical check verifies only its implemented integrity conditions. I
 
 # SCRIBE user guide
 
-Version 2.1.2 · 7 December 2026
+Version 2.1.3 · 7 December 2026
 
 ## Contents
 
@@ -165,10 +165,10 @@ Download the latest wrapper directly from GitHub. The install wrapper verifies t
 curl -fsSL https://raw.githubusercontent.com/Geeboh/SCRIBE/main/distribution/omp-documenter-install.sh | bash
 ```
 
-Pin `v2.1.2` when you need a reproducible release:
+Pin `v2.1.3` when you need a reproducible release:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Geeboh/SCRIBE/v2.1.2/distribution/omp-documenter-install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Geeboh/SCRIBE/v2.1.3/distribution/omp-documenter-install.sh | bash
 ```
 
 Repair or update an owned installation with `--update`. The wrapper redownloads the verified installer, rebuilds dependencies, and promotes a staged replacement with rollback protection:
@@ -202,10 +202,10 @@ chmod +x /tmp/omp-documenter-uninstall.sh
 For a manual install without the wrapper, download the latest self-contained installer. Use a new directory, then install dependencies and link that directory:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Geeboh/SCRIBE/v2.1.2/distribution/omp-documenter-2.1.2-install.mjs \
- -o /tmp/omp-documenter-2.1.2-install.mjs
-node /tmp/omp-documenter-2.1.2-install.mjs "$HOME/.local/share/omp-documenter-2.1.2"
-cd "$HOME/.local/share/omp-documenter-2.1.2"
+curl -fsSL https://raw.githubusercontent.com/Geeboh/SCRIBE/v2.1.3/distribution/omp-documenter-2.1.3-install.mjs \
+ -o /tmp/omp-documenter-2.1.3-install.mjs
+node /tmp/omp-documenter-2.1.3-install.mjs "$HOME/.local/share/omp-documenter-2.1.3"
+cd "$HOME/.local/share/omp-documenter-2.1.3"
 npm install --omit=dev --ignore-scripts
 omp plugin link --scope=user "$PWD"
 ```
@@ -1032,7 +1032,7 @@ The sync accepts explicit JSONL usage records, normalizes provider fields into i
 
 ## Current SCRIBE candidate
 
-- Package version: 2.1.2.
+- Package version: 2.1.3.
 - Candidate working revision: see the workspace-only `.overhaul/documenter-v2/work/RELEASE-EVIDENCE.md`; release artifacts are generated separately and `.overhaul` is not shipped.
 - Runtime: Node.js v24.23.0 on Linux x64.
 - Runtime dependencies: Node built-ins; Git for Git-repository fixtures; repository-local Android Open Source Project Xberg fixtures under `tests/fixtures/xberg/`.
