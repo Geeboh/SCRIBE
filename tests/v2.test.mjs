@@ -285,6 +285,7 @@ test('diagnostic retention reports unavailable tails honestly', t => {
   assert.equal(details.complete, false);
   assert.ok(details.unavailableTail > 0);
   assert.equal(details.hasMore, true);
+  assert.ok(Buffer.byteLength(JSON.stringify(details)) <= 64 * 1024);
 });
 
 test('fault injection leaves resumable lifecycle state', t => {
