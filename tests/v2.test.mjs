@@ -30,6 +30,10 @@ test('v2 dry-run resolves Existing style and destination without state writes', 
   assert.equal(result.style.origin, 'existing-derived');
   assert.equal(fs.existsSync(path.join(root, '.documenter')), false);
 });
+test('doctor reports the package version', t => {
+  const root = fixture(t);
+  assert.equal(runOperation('doctor', { root }).version, '2.1.2');
+});
 
 test('v2 plan through promotion preserves exact staged bytes and generation identity', t => {
   const root = fixture(t);
@@ -67,6 +71,17 @@ test('v2 page lifecycle accepts edits then releases, renames and retires with hi
   assert.equal(fs.existsSync(path.join(root, 'docs/documenter/operator-guide.md')), true);
   const state = JSON.parse(fs.readFileSync(path.join(root, '.documenter/sets/default/pages.json'), 'utf8'));
   assert.equal(state.history.length, 2);
+});
+test('fresh promotion preserves pre-existing pages in its destination', t => {
+  const root = fixture(t);
+  const page = path.join(root, 'docs/documenter/guide.md');
+  const original = fs.readFileSync(page, 'utf8');
+  const planned = runOperation('plan', { root, input: { dest: 'docs/documenter', style: 'fresh' } });
+  runOperation('archive', { root, input: { runId: planned.runId } });
+  runOperation('stage', { root, input: { runId: planned.runId, pages: [{ path: 'docs/documenter/guide.md', content: '# Generated replacement\n' }] } });
+  runOperation('validate', { root, input: { runId: planned.runId } });
+  assert.throws(() => runOperation('promote', { root, input: { runId: planned.runId } }), /existing page|human-managed|human-owned/i);
+  assert.equal(fs.readFileSync(page, 'utf8'), original);
 });
 
 test('v2 ownership migration retires legacy hashes and checks accepted v2 pages', t => {
@@ -241,6 +256,36 @@ test('broken-link diagnostics are item-bounded and retrievable by cursor', t => 
   const details = runOperation('details', { root, input: { resultId: result.links.detailResultId, offset: 10, limit: 5 } });
   assert.equal(details.total, 1000);
   assert.equal(details.items.length, 5);
+});
+test('broken-link diagnostics honor the byte budget for long findings', t => {
+  const root = fixture(t);
+  const target = `missing-${'x'.repeat(900)}.md`;
+  const links = Array.from({ length: 1000 }, (_, index) => `[Missing ${index}](${target}-${index})`).join('\n');
+  const page = `${Array.from({ length: 4 }, (_, index) => `segment-${index}-${'p'.repeat(150)}`).join('/')}/long-links.md`;
+  put(root, page, `# Links\n\n${links}\n`);
+  const result = runOperation('check', { root });
+  assert.equal(result.links.totalFailures, 1000);
+  assert.ok(result.links.failures.length < 100);
+  assert.equal(result.links.detailByteLimited, true);
+  assert.ok(result.links.detailBytes <= 64 * 1024);
+  const details = runOperation('details', { root, input: { resultId: result.links.detailResultId, limit: 100 } });
+  assert.equal(details.total, 1000);
+  assert.ok(details.items.length < 100);
+  assert.equal(details.byteLimited, true);
+  assert.ok(details.bytes <= 64 * 1024);
+  assert.ok(details.nextOffset > 0);
+});
+test('diagnostic retention reports unavailable tails honestly', t => {
+  const root = fixture(t);
+  const links = Array.from({ length: 12000 }, (_, index) => `[Missing ${index}](missing-${index}.md)`).join('\n');
+  put(root, 'docs/documenter/links.md', `# Links\n\n${links}\n`);
+  const result = runOperation('check', { root });
+  const details = runOperation('details', { root, input: { resultId: result.links.detailResultId, limit: 100 } });
+  assert.equal(details.total, 12000);
+  assert.equal(details.complete, false);
+  assert.ok(details.unavailableTail > 0);
+  assert.equal(details.hasMore, true);
+  assert.ok(Buffer.byteLength(JSON.stringify(details)) <= 64 * 1024);
 });
 
 test('fault injection leaves resumable lifecycle state', t => {

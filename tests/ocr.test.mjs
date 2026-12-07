@@ -38,6 +38,17 @@ test('model provisioning is atomic, idempotent by identity, verifiable and remov
   assert.equal(removeOcrModel(root, 'eng').removed, true);
   fs.rmSync(root, { recursive: true, force: true });
 });
+test('corrupt OCR manifest fails closed', t => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'documenter-ocr-corrupt-'));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  fs.mkdirSync(path.join(root, '.documenter', 'ocr'), { recursive: true });
+  fs.writeFileSync(path.join(root, '.documenter', 'ocr', 'models.json'), '{broken');
+  const target = path.join(root, '.documenter', 'ocr', 'models', 'eng.traineddata');
+  fs.mkdirSync(path.dirname(target), { recursive: true });
+  fs.writeFileSync(target, 'model');
+  assert.throws(() => removeOcrModel(root, 'eng'), /Cannot read OCR model manifest/);
+  assert.equal(fs.existsSync(target), true);
+});
 test('missing verified model returns explicit OCR_REQUIRED', () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'documenter-ocr-missing-'));
   const empty = fs.mkdtempSync(path.join(os.tmpdir(), 'documenter-ocr-empty-models-'));

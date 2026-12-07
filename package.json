@@ -1,6 +1,6 @@
 {
   "name": "omp-documenter",
-  "version": "2.1.1",
+  "version": "2.1.2",
   "description": "Evidence-led repository documentation, maintenance, coverage and safe publishing for Oh My Pi",
   "type": "module",
   "private": true,

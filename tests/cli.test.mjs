@@ -23,6 +23,21 @@ test("CLI keeps read-only status separate from strict incomplete exit status", (
     assert.equal(fs.existsSync(path.join(root, ".documenter", "inventory.json")), true);
   } finally { fs.rmSync(root, { recursive: true, force: true }); }
 });
+test('CLI retains link details across processes', () => {
+  const root = fs.mkdtempSync(path.join(tmpdir(), 'doc-cli-details-'));
+  try {
+    fs.mkdirSync(path.join(root, 'docs', 'documenter'), { recursive: true });
+    fs.writeFileSync(path.join(root, 'docs', 'documenter', 'links.md'), '# Links\n\n[Missing](missing.md)\n');
+    const check = run(['check', '--root', root]);
+    assert.equal(check.status, 2, check.stderr);
+    const result = JSON.parse(check.stdout);
+    const details = run(['details', '--root', root, '--result-id', result.links.detailResultId]);
+    assert.equal(details.status, 0, details.stderr);
+    const page = JSON.parse(details.stdout);
+    assert.equal(page.expired, undefined);
+    assert.equal(page.items[0].target, 'missing.md');
+  } finally { fs.rmSync(root, { recursive: true, force: true }); }
+});
 
 test("CLI rejects malformed options and missing record input", () => {
   assert.equal(run(["record"]).status, 1);

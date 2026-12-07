@@ -5,7 +5,6 @@ import crypto from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { pathToFileURL } from "node:url";
 
-const FALLBACK_PRODUCT_VERSION = "2.1.1";
 const FALLBACK_PACK_VERSION = "1.0.0";
 const FALLBACK_NODE_MAJORS = [22, 24, 26];
 
@@ -145,7 +144,7 @@ export function createReleaseEvidence({ root = process.cwd() } = {}) {
   const packageJson = readJson(packageFile);
   const decisionsFile = path.join(repositoryRoot, ".overhaul", "documenter-v2", "contracts", "decisions.json");
   const decisionsJson = regularFile(decisionsFile) ? readJson(decisionsFile) : null;
-  const productVersion = decisionsJson?.targetVersion || packageJson.version || FALLBACK_PRODUCT_VERSION;
+  const productVersion = decisionsJson?.targetVersion || packageJson.version;
   const packVersion = decisionsJson?.packVersion || FALLBACK_PACK_VERSION;
   const nodeMajors = Array.isArray(decisionsJson?.runtime?.qualificationNodeMajors) && decisionsJson.runtime.qualificationNodeMajors.length
     ? decisionsJson.runtime.qualificationNodeMajors

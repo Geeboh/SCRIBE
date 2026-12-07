@@ -17,11 +17,12 @@ test('example receipts record environment, revision and bounded output evidence'
     examples: [{
       id: 'metadata',
       argv: [process.execPath, '-e', "process.stdout.write(process.env.DOCUMENTER_EXAMPLE_LABEL + 'x'.repeat(8))"],
-      environment: { DOCUMENTER_EXAMPLE_LABEL: 'ok' }
+      environment: { DOCUMENTER_EXAMPLE_LABEL: 'ok', API_TOKEN: 'super-secret' }
     }]
   }, { maxOutputBytes: 4 });
   const example = result.results[0];
-  assert.equal(example.environment.DOCUMENTER_EXAMPLE_LABEL, 'ok');
+  assert.equal(example.environment.DOCUMENTER_EXAMPLE_LABEL, '[REDACTED]');
+  assert.equal(example.environment.API_TOKEN, '[REDACTED]');
   assert.equal(example.environment.CI, '1');
   assert.equal(example.environmentInherited, true);
   assert.ok(example.revision === null || /^[a-f0-9]{40,64}$/.test(example.revision));
