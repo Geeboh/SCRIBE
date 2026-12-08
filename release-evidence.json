@@ -1,14 +1,14 @@
 {
   "schemaVersion": 2,
   "productVersion": "2.1.5",
-  "sourceCommit": "f510a7d3c5eeab1f080986981746f2ceb876d08e",
+  "sourceCommit": "2fe59d46672ed456cd54aa60d8577795ca292dec",
   "workingTree": {
-    "dirty": true,
-    "status": "\" M .github/workflows/ci.yml\"\n\" M README.md\"\n\" M distribution/omp-documenter-2.1.5-install.mjs\"\n\" M distribution/omp-documenter-2.1.5-install.mjs.sha256\"\n\" M distribution/omp-documenter-install.sh\"\n\" M distribution/omp-documenter-uninstall.sh\"\n\" M docs/DOCUMENTATION-GUIDE.md\"\n\" M docs/RELEASE-CHECKLIST.md\"\n\" M docs/ROADMAP.md\"\n\" M docs/SCRIBE-2.1.4-MAINTENANCE.md\"\n\" M docs/USER-GUIDE.md\"\n\" M docs/VALIDATION.md\"\n\" M docs/dio/COMPATIBILITY.md\"\n\" M docs/dio/RELEASE-NOTES.md\"\n\" M lib/engine.mjs\"\n\" M lib/installation.mjs\"\n\" M lib/intelligence/dashboard.mjs\"\n\" M lib/intelligence/ledger.mjs\"\n\" M lib/intelligence/provider.mjs\"\n\" M lib/intelligence/runtime.mjs\"\n\" M lib/intelligence/settings.mjs\"\n\" M lib/optional-capabilities.mjs\"\n\" M lib/state.mjs\"\n\" M lib/token-usage.mjs\"\n\" M package.json\"\n\" M release-evidence.json\"\n\" M scripts/benchmark.mjs\"\n\" M scripts/build-distribution.mjs\"\n\" M scripts/documenter-dashboard.mjs\"\n\" M scripts/documenter.mjs\"\n\" M scripts/omp-host-matrix.mjs\"\n\" M scripts/release-evidence.mjs\"\n\" M src/index.js\"\n\" M tests/benchmark.test.mjs\"\n\" M tests/dashboard.test.mjs\"\n\" M tests/extension.test.mjs\"\n\" M tests/host-wrapper.test.mjs\"\n\" M tests/install-wrapper.test.mjs\"\n\" M tests/installation-reconciliation.test.mjs\"\n\" M tests/optional-capabilities.test.mjs\"\n\"?? qualification/current-2026-12-08.json\"\n\"?? qualification/emulated-omp-2026-12-08.json\"\n\"?? scripts/omp-host-emulator.mjs\"\n\"?? tests/omp-host-emulator.test.mjs\"",
+    "dirty": false,
+    "status": "",
     "digest": "b53d12334f014fc63d95ac9c59926429b8655a951d1c0247273712de76b475b8",
     "digestScope": "Packaged candidate file paths and contents, including ignored packaged files, excluding .codegraph, release-evidence.json, qualification receipts, generated documentation guide and distribution artifacts."
   },
-  "generatedAt": "2026-12-08T06:30:20.620Z",
+  "generatedAt": "2026-12-08T06:32:09.292Z",
   "implementationStatus": "checkpointed",
   "qualificationStatus": "not-qualified",
   "runtimeResults": [
@@ -48,7 +48,7 @@
   "decisions": [
     "Handoff pack version 1.0.0; product target version is 2.1.5.",
     "Package metadata reports version 2.1.5.",
-    "Source revision is f510a7d3c5eeab1f080986981746f2ceb876d08e.",
+    "Source revision is 2fe59d46672ed456cd54aa60d8577795ca292dec.",
     "Generator runtime is v24.23.0 on linux/x64; this is an observation, not product qualification.",
     "Pack integrity qualification is separate from product implementation and host qualification.",
     "Product qualification is not claimed by this metadata generator.",
