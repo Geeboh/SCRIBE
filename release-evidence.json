@@ -1,14 +1,14 @@
 {
   "schemaVersion": 2,
   "productVersion": "2.1.5",
-  "sourceCommit": "12c6853d0e5ec07394805cf0a806527ec80ea8fb",
+  "sourceCommit": "3b651cf70d03f6cf12e6875588a61e74b35c8813",
   "workingTree": {
     "dirty": true,
-    "status": "\" M README.md\"\n\" M distribution/omp-documenter-install.sh\"\n\" M docs/DOCUMENTATION-GUIDE.md\"",
-    "digest": "83460b9c198b47de436b328638cf5f53bb59d02df9cf1d85c64fe6bf5c0643b0",
+    "status": "\" M README.md\"\n\" M distribution/omp-documenter-install.sh\"\n\" M docs/DOCUMENTATION-GUIDE.md\"\n\" M release-evidence.json\"",
+    "digest": "74c1b3a92af50067bb87063b8145ecfc7ffd0348eed38d69ffefffede7b741e1",
     "digestScope": "Packaged candidate file paths and contents, including ignored packaged files, excluding .codegraph, release-evidence.json, qualification receipts, generated documentation guide and distribution artifacts."
   },
-  "generatedAt": "2026-12-08T06:33:52.330Z",
+  "generatedAt": "2026-12-08T06:37:30.490Z",
   "implementationStatus": "checkpointed",
   "qualificationStatus": "not-qualified",
   "runtimeResults": [
@@ -48,7 +48,7 @@
   "decisions": [
     "Handoff pack version 1.0.0; product target version is 2.1.5.",
     "Package metadata reports version 2.1.5.",
-    "Source revision is 12c6853d0e5ec07394805cf0a806527ec80ea8fb.",
+    "Source revision is 3b651cf70d03f6cf12e6875588a61e74b35c8813.",
     "Generator runtime is v24.23.0 on linux/x64; this is an observation, not product qualification.",
     "Pack integrity qualification is separate from product implementation and host qualification.",
     "Product qualification is not claimed by this metadata generator.",

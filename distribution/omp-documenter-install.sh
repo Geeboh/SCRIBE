@@ -3,9 +3,9 @@ set -euo pipefail
 
 VERSION='2.1.5'
 PACKAGE='omp-documenter'
-DEFAULT_BASE_URL="https://github.com/Geeboh/SCRIBE/releases/download/v2.1.5-revised.1"
+DEFAULT_BASE_URL="https://github.com/Geeboh/SCRIBE/releases/download/v2.1.5-revised.2"
 BASE_URL="${SCRIBE_RELEASE_BASE_URL:-${DOCUMENTER_RELEASE_BASE_URL:-$DEFAULT_BASE_URL}}"
-RELEASE_SHA256='dec96801f1018aadf74be90ffcc4c5bfdb8859d4607bd1706deed8042519b032'
+RELEASE_SHA256='134d7c04584f462784418cbbbd9bc997ce1b7e870e73e27264024414663a7141'
 DEFAULT_DIR="${HOME}/.local/share/omp-documenter"
 BACKUP_ROOT="${HOME}/.local/share/scribe-install-backups"
 LEGACY_VERSIONS=("$VERSION" '2.1.4' '2.1.3' '2.1.2' '2.1.1' '2.1.0' '2.0.3' '2.0.2' '2.0.1')
