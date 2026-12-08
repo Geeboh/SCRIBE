@@ -8,10 +8,10 @@ SCRIBE is the documentation intelligence extension for Oh My Pi (OMP). Its skill
 
 ## Install
 
-Install release `v2.1.5` with Node.js 26.13.1 or later, OMP, npm, and curl:
+Install release `v2.1.5-revised.1` with Node.js 26.13.1 or later, OMP, npm, and curl:
 
 ```bash
-curl -fsSLo /tmp/omp-documenter-install.sh https://raw.githubusercontent.com/Geeboh/SCRIBE/v2.1.5/distribution/omp-documenter-install.sh
+curl -fsSLo /tmp/omp-documenter-install.sh https://raw.githubusercontent.com/Geeboh/SCRIBE/v2.1.5-revised.1/distribution/omp-documenter-install.sh
 bash /tmp/omp-documenter-install.sh
 ```
 
@@ -26,7 +26,7 @@ bash /tmp/omp-documenter-install.sh --update
 Uninstall the owned extension without deleting project state or published documentation:
 
 ```bash
-curl -fsSLo /tmp/omp-documenter-uninstall.sh https://raw.githubusercontent.com/Geeboh/SCRIBE/v2.1.5/distribution/omp-documenter-uninstall.sh
+curl -fsSLo /tmp/omp-documenter-uninstall.sh https://raw.githubusercontent.com/Geeboh/SCRIBE/v2.1.5-revised.1/distribution/omp-documenter-uninstall.sh
 bash /tmp/omp-documenter-uninstall.sh
 ```
 

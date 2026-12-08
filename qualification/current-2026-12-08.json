@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "kind": "manual-qualification",
   "productVersion": "2.1.5",
-  "sourceCommit": "2fe59d46672ed456cd54aa60d8577795ca292dec",
-  "workingTreeDigest": "b53d12334f014fc63d95ac9c59926429b8655a951d1c0247273712de76b475b8",
+  "sourceCommit": "12c6853d0e5ec07394805cf0a806527ec80ea8fb",
+  "workingTreeDigest": "83460b9c198b47de436b328638cf5f53bb59d02df9cf1d85c64fe6bf5c0643b0",
   "workingTreeDigestScope": "Packaged candidate file paths and contents, including ignored packaged files, excluding .codegraph, release-evidence.json, qualification receipts, generated documentation guide and distribution artifacts.",
   "execution": {
     "runtime": "v26.13.1",
