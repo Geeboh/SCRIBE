@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import { main, qualifyBenchmark } from '../scripts/benchmark.mjs';
+import { benchmark, main, qualifyBenchmark } from '../scripts/benchmark.mjs';
 import { runBenchmark, summarizeBenchmark } from '../lib/intelligence/benchmark.mjs';
 
 function qualificationFixture(overrides = {}) {
@@ -82,4 +82,9 @@ test('benchmark summary exposes observed range without fabricated speedup', () =
   const summary = summarizeBenchmark({ runs: [{ variant: 'a', elapsedMs: 10 }, { variant: 'a', elapsedMs: 20 }, { variant: 'b', elapsedMs: 15 }] });
   assert.deepEqual(summary.a, { count: 2, minMs: 10, maxMs: 20, meanMs: 15, p95Ms: 10 });
   assert.equal(summary.b.meanMs, 15);
+});
+test('benchmark counts documentation pages reported in operation scope', () => {
+  const report = benchmark();
+  assert.equal(report.qualification.passed, true, JSON.stringify(report.qualification.checks.filter(check => !check.passed)));
+  assert.ok(report.runs.filter(run => run.operation === 'check').every(run => run.documentationPages === 1));
 });
