@@ -3,9 +3,16 @@ set -euo pipefail
 
 VERSION='2.1.5'
 PACKAGE='omp-documenter'
-BASE_URL="${SCRIBE_RELEASE_BASE_URL:-${DOCUMENTER_RELEASE_BASE_URL:-https://github.com/Geeboh/SCRIBE/releases/download/v${VERSION}}}"
+DEFAULT_BASE_URL="https://github.com/Geeboh/SCRIBE/releases/download/v${VERSION}"
+BASE_URL="${SCRIBE_RELEASE_BASE_URL:-${DOCUMENTER_RELEASE_BASE_URL:-$DEFAULT_BASE_URL}}"
+RELEASE_SHA256='e8cd04a23c0b8a7bb23a3dab6ae2151f3a6f0ef3703b3d643639723445f1cd50'
 DEFAULT_DIR="${HOME}/.local/share/omp-documenter"
 BACKUP_ROOT="${HOME}/.local/share/scribe-install-backups"
+LEGACY_VERSIONS=("$VERSION" '2.1.4' '2.1.3' '2.1.2' '2.1.1' '2.1.0' '2.0.3' '2.0.2' '2.0.1')
+LEGACY_DIRS=()
+for version in "${LEGACY_VERSIONS[@]}"; do
+  LEGACY_DIRS+=("${HOME}/.local/share/${PACKAGE}-${version}")
+done
 DEST="$DEFAULT_DIR"
 FRESH=0
 UPDATE=0
@@ -89,7 +96,7 @@ owned_package() {
 cleanup_owned_legacy() {
   local candidate
   for candidate in "${LEGACY_DIRS[@]}"; do
-    [[ "$candidate" == "$LEGACY_SOURCE" ]] && continue
+    [[ "$candidate" == "$LEGACY_SOURCE" || "$candidate" == "$DEST" ]] && continue
     if [[ -e "$candidate" ]] && owned_package "$candidate"; then
       rm -rf -- "$candidate"
       printf 'Removed verified obsolete installation: %s\n' "$candidate"
@@ -125,24 +132,25 @@ trap cleanup EXIT
 if [[ "$FRESH" == 0 && ( -e "$DEST" || -n "$LEGACY_SOURCE" ) ]]; then
   [[ "$UPDATE" == 1 ]] || { echo "SCRIBE is already installed at ${LEGACY_SOURCE:-$DEST}. Use --update or --fresh." >&2; exit 2; }
   upgrade=1
-  staging="${DEST}.staging.$$"
-elif [[ -e "$DEST" ]]; then
-  omp plugin uninstall "$PACKAGE" --scope=user >/dev/null 2>&1 || true
-  rm -rf -- "$DEST"
 fi
+staging="${DEST}.staging.$$"
 
 mkdir -p "$(dirname "$DEST")"
 installer="$work/omp-documenter-${VERSION}-install.mjs"
 checksum="$work/omp-documenter-${VERSION}-install.mjs.sha256"
 curl -fsSL "$BASE_URL/omp-documenter-${VERSION}-install.mjs" -o "$installer"
-curl -fsSL "$BASE_URL/omp-documenter-${VERSION}-install.mjs.sha256" -o "$checksum"
-expected=$(awk 'NR == 1 { print $1 }' "$checksum")
+if [[ "$BASE_URL" == "$DEFAULT_BASE_URL" ]]; then
+  expected="$RELEASE_SHA256"
+else
+  curl -fsSL "$BASE_URL/omp-documenter-${VERSION}-install.mjs.sha256" -o "$checksum"
+  expected=$(awk 'NR == 1 { print $1 }' "$checksum")
+fi
 actual=$(sha256sum "$installer" | awk '{ print $1 }')
 [[ -n "$expected" && "$actual" == "$expected" ]] || { echo 'SCRIBE installer checksum mismatch.' >&2; exit 1; }
 
 node "$installer" "$staging"
 cd "$staging"
-npm install --omit=dev --ignore-scripts
+npm ci --omit=dev --ignore-scripts
 npm install-scripts approve \
   tree-sitter@0.21.1 \
   tree-sitter-javascript@0.23.1 \
@@ -152,25 +160,30 @@ npm install-scripts approve \
 npm rebuild tree-sitter tree-sitter-javascript tree-sitter-python tree-sitter-typescript
 printf '{"schemaVersion":1,"package":"%s","version":"%s","managedBy":"omp-documenter-install.sh"}\n' "$PACKAGE" "$VERSION" > "$staging/.omp-documenter-install.json"
 
-if [[ "$upgrade" == 1 ]]; then
-  cd /
-  old="$DEST"
-  if [[ -n "$LEGACY_SOURCE" ]]; then old="$LEGACY_SOURCE"; fi
+old="$DEST"
+if [[ -n "$LEGACY_SOURCE" ]]; then old="$LEGACY_SOURCE"; fi
+if [[ -e "$old" ]]; then
   mkdir -p "$BACKUP_ROOT"
   backup="$BACKUP_ROOT/omp-documenter-${VERSION}-$(date +%s)-$$"
   mv "$old" "$backup"
-  mv "$staging" "$DEST"
-  staging="$DEST"
-  if ! omp plugin link --scope=user "$DEST"; then
-    rm -rf -- "$DEST"
+fi
+if ! mv "$staging" "$DEST"; then
+  if [[ -n "$backup" ]]; then mv "$backup" "$old"; fi
+  exit 1
+fi
+staging="$DEST"
+if ! omp plugin link --scope=user "$DEST"; then
+  echo 'SCRIBE plugin link failed; rolling back the staged installation.' >&2
+  rm -rf -- "$DEST"
+  if [[ -n "$backup" ]]; then
     mv "$backup" "$old"
     omp plugin link --scope=user "$old" >/dev/null 2>&1 || true
-    exit 1
   fi
+  exit 1
+fi
+if [[ "$upgrade" == 1 ]]; then
   cleanup_owned_legacy
   node -e 'const fs=require("node:fs");const [file,previous,backup]=process.argv.slice(1);fs.writeFileSync(file,JSON.stringify({schemaVersion:1,phase:"cleanup-complete",identity:"SCRIBE",previousPath:previous,rollbackBackup:backup,legacyCleanup:"verified-owned-only",projectStateRetention:"preserve",completedAt:new Date().toISOString()},null,2)+"\n",{mode:0o600})' "$DEST/.scribe-install-receipt.json" "${LEGACY_SOURCE:-$DEST}" "$backup"
-else
-  omp plugin link --scope=user "$DEST"
 fi
 
 if [[ "$upgrade" == 1 ]]; then
@@ -179,3 +192,4 @@ else
   printf 'Installed SCRIBE %s at %s (omp-documenter package compatibility)\n' "$VERSION" "$DEST"
 fi
 printf 'Run a new OMP session, then use /scribe status. /documenter remains compatible.\n'
+

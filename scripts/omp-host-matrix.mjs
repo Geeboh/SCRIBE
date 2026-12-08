@@ -31,16 +31,35 @@ function parseArgs(argv) {
 
 function run(command, args) {
   const result = spawnSync(command, args, { encoding: 'utf8', timeout: 30_000, shell: false, stdio: ['ignore', 'pipe', 'pipe'] });
-  return {
+  const stdout = String(result.stdout || '');
+  const capture = {
     args,
     status: result.status,
     signal: result.signal,
-    stdout: String(result.stdout || '').slice(0, 16_384),
+    stdout: stdout.slice(0, 16_384),
     stderr: String(result.stderr || '').slice(0, 16_384),
     error: result.error ? { code: result.error.code, message: result.error.message } : null,
     timedOut: result.error?.code === 'ETIMEDOUT',
   };
+  Object.defineProperty(capture, 'hasDocumenterReport', { value: hasDocumenterReport(stdout) });
+  return capture;
 }
+
+function hasDocumenterReport(stdout) {
+  const lines = stdout.split(/\r?\n/).filter(line => line.trim());
+  if (!lines.length) return false;
+  try {
+    return lines.map(line => JSON.parse(line)).some(event =>
+      event?.type === 'message_start' &&
+      event.message?.role === 'custom' &&
+      event.message.customType === 'documenter-report' &&
+      typeof event.message.content === 'string'
+    );
+  } catch {
+    return false;
+  }
+}
+
 
 function probe(options) {
   const version = run(options.command, ['--version']);
@@ -49,8 +68,8 @@ function probe(options) {
   ]);
   const scribe = load('/scribe status');
   const documenter = load('/documenter status');
-  const versionAvailable = version.status === 0 && !version.error;
-  const usable = result => result.status === 0 && !result.error && /scribe-report|documenter-report|scribe|documenter/i.test(result.stdout);
+  const versionAvailable = version.status === 0 && !version.error && /\bomp(?:\/\d+(?:\.\d+)*|\s+v?\d+(?:\.\d+)*)\b/i.test(version.stdout);
+  const usable = result => result.status === 0 && !result.error && result.hasDocumenterReport;
   const extensionLoaded = usable(scribe) && usable(documenter);
   return {
     schemaVersion: 1,

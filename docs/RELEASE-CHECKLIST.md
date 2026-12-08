@@ -4,17 +4,20 @@ Use this checklist to separate pack evidence, product checks, host qualification
 
 ## Identity and scope
 
-- [x] Record product version `2.1.1` and exact source revision.
+- [x] Historical 2.1.1 handoff recorded product version and source revision.
 - [x] Record handoff pack version `1.0.0` separately from product version.
 - [x] Record working-tree state and artifact hashes.
 - [x] State implemented core, optional adapters, and unsupported scope.
 - [x] Licence selected as MIT in `LICENSE`; third-party provenance remains explicit.
-## 2.1.1 implementation evidence
 
-- [x] `release-2.1.1-evidence.json` records current checks, installer lifecycle smoke, artifact hash and documentation sources.
-- [x] `npm run check`, `npm test`, wrapper syntax/help, generated-guide validation and release-evidence generation passed in the clean release worktree.
-- [x] Install, `--update`, and uninstall passed against a local artifact server with a fake OMP host. Project state was not touched.
-- [ ] Node.js 22 and 26 clean-worktree reruns, Bun, Vale, lychee, remote links and full live OMP host qualification remain deferred.
+## Historical 2.1.1 implementation evidence
+
+The entries below describe the earlier 2.1.1 release work. They are retained as historical records and do not qualify current package version 2.1.5.
+
+- [x] `release-2.1.1-evidence.json` records checks, installer lifecycle smoke, artifact hash and documentation sources for that release.
+- [x] The recorded clean release worktree ran `npm run check`, `npm test`, wrapper syntax/help, generated-guide validation and release-evidence generation.
+- [x] Install, `--update`, and uninstall were exercised against a local artifact server with a fake OMP host. Project state was not touched.
+- [ ] Node.js 22 and 26 clean-worktree reruns, Bun, Vale, lychee, remote links and full live OMP host qualification were deferred at that time.
 
 Generate a metadata skeleton from repository facts:
 
@@ -59,14 +62,25 @@ These commands establish only the checks that actually ran. A pack verifier esta
 
 ## Qualify the runtime and host
 
-The current supported product runtime is Node.js 26.13.1 or later. The active release matrix targets Node.js 26.13.1. Record `passed`, `failed`, `not_run`, or `unsupported` for the row. Never convert an unavailable row into a pass.
+The package declares Node.js `>=26.13.1`. The current manual receipt records a passed Node.js 26.13.1 run on a temporary copy of the current working tree. A clean release checkout still requires a separately bound receipt.
 
 | Row | Required checks | Observed state |
 | --- | --- | --- |
-| Node.js 26.13.1 | Product suite, syntax, benchmark, and integrity checks | `passed` |
-| Real OMP host | Load, skill discovery, tool schema, read/write approval classification, and status/scan invocation | `partial` |
+| Node.js 26 | Product suite, syntax, benchmark, and integrity checks | `passed with limitations`; see `qualification/current-2026-12-08.json` |
+| Real OMP host | Load, skill discovery, tool schema, read/write approval classification, and status/scan invocation | Limited isolated observation only |
 
-A live host run must name the OMP version and source revision. Record adapter versions only when observed. The v2 pack source reference `bf4a54ec5e1ae9ad6eb7a46c52a3ea059e24e329` is not proof that the installed host matches it.
+The checked-in manual receipt records OMP `19.4.8` project-scoped discovery, read/write tool calls and named matrix checks. It does not qualify general OMP compatibility, interactive scheduling, approval prompts, worker execution or fallback. Earlier OMP `19.2.1` and `19.4.7` results are historical. A live host run must name the OMP version and source revision. Record adapter versions only when observed. The v2 pack source reference `bf4a54ec5e1ae9ad6eb7a46c52a3ea059e24e329` is not proof that the installed host matches it.
+
+## Record emulator evidence separately
+
+Run the explicit host emulator to check the adapter contract. Treat its result as emulation only, not as a real OMP host result.
+
+- [ ] Confirm the receipt sets `evidenceClass` to `emulated-host`, `qualificationStatus` to `emulated-only`, and `liveObserved` to `false`.
+- [ ] Confirm the receipt names covered interactions and limitations.
+- [ ] Keep the receipt out of the real-host matrix and live-host qualification claims.
+
+The emulator covers the host API shape supplied to the adapter, including registration, prompt scheduling decisions, bounded roots, error handling, and synthetic tool decisions. It does not qualify real OMP loading, schema acceptance, approval enforcement, interactive model turns, worker execution, fallback, dashboards, status output, or unrelated-plugin compatibility. Qualify those behaviors against a named live OMP host and version.
+
 
 ## Verify lifecycle and readers
 

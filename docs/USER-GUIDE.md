@@ -28,14 +28,14 @@ The plugin has three parts. The **skill** explains how to investigate and write.
 
 Clear writing is a required outcome. Procedures should tell the reader where to run commands, what is needed first, what each action does, what success looks like and how to recover when it fails. An API reference should explain the contract and examples, not merely repeat a function name.
 
-SCRIBE’s core engine has one pinned runtime dependency, `@xberg-io/xberg` 1.5.4, for broad document extraction. Markdown and plain-text workflows remain usable when its native backend is unavailable. SCRIBE does not install project dependencies or start applications on its own.
+SCRIBE’s core engine has pinned runtime dependencies: `@xberg-io/xberg` 1.5.4 for document extraction, plus Tree-sitter 0.21.1 with JavaScript 0.23.1, Python 0.23.3 and TypeScript 0.23.2 grammars. Markdown and plain-text workflows remain usable when its native backend is unavailable. SCRIBE does not install project dependencies or start applications on its own.
 
 ## 2. Install the plugin
 
 ### Prerequisites
 
 - An existing OMP installation supporting the extension interfaces listed in [validation](VALIDATION.md).
-- Node.js 26.13.1 or later for the supplied installer, standalone CLI and package tests.
+- Node.js 26.13.1 or later, as required by the package metadata. The current manual receipt covers a temporary copy of the working tree; clean-release and interactive OMP qualification remain separate. See [validation](VALIDATION.md).
 - Read access to the repository, and write access to the chosen documentation and state directories.
 - Git available on `PATH` when the target is a Git repository. Non-Git folders are supported with a filesystem inventory.
 

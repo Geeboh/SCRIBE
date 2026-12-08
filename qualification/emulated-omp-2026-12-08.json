@@ -1,0 +1,449 @@
+{
+  "schemaVersion": 1,
+  "kind": "omp-emulation-receipt",
+  "evidenceClass": "emulated-host",
+  "qualificationStatus": "emulated-only",
+  "qualification": {
+    "mode": "emulated",
+    "liveOmp": false,
+    "liveQualification": "not-run",
+    "modelExecution": "not-run",
+    "workerExecution": "simulated",
+    "fallbackExecution": "simulated"
+  },
+  "liveObserved": false,
+  "root": "<provided>",
+  "limitations": [
+    "In-process emulation only; no live OMP host, model, worker, approval service, or fallback was observed or enforced.",
+    "Allowed tool calls return synthetic adapter results and never execute SCRIBE operations.",
+    "Worker failure and coordinator fallback events are synthetic scenarios, not runtime observations."
+  ],
+  "events": [
+    {
+      "schemaVersion": 1,
+      "order": 1,
+      "type": "tool-registered",
+      "source": "omp-host-emulator",
+      "simulated": true,
+      "live": false,
+      "name": "documenter_state",
+      "label": "SCRIBE",
+      "approval": "write",
+      "description": "SCRIBE operations with write-classified host approval.",
+      "parameters": {
+        "action": {
+          "type": "enum",
+          "values": [
+            "scan",
+            "record",
+            "publish",
+            "plan",
+            "overhaul",
+            "archive",
+            "stage",
+            "validate",
+            "promote",
+            "resume",
+            "restore",
+            "page",
+            "scan-v2",
+            "intelligence",
+            "style",
+            "ocr"
+          ]
+        },
+        "root": {
+          "type": "string",
+          "optional": true
+        },
+        "inputJson": {
+          "type": "string",
+          "optional": true
+        },
+        "strict": {
+          "type": "boolean",
+          "optional": true
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "order": 2,
+      "type": "tool-registered",
+      "source": "omp-host-emulator",
+      "simulated": true,
+      "live": false,
+      "name": "documenter_inspect",
+      "label": "SCRIBE inspection",
+      "approval": "read",
+      "description": "SCRIBE inspection operations with read-classified host approval.",
+      "parameters": {
+        "action": {
+          "type": "enum",
+          "values": [
+            "status",
+            "check",
+            "preview",
+            "archives",
+            "doctor",
+            "details",
+            "style",
+            "ocr",
+            "intelligence"
+          ]
+        },
+        "root": {
+          "type": "string",
+          "optional": true
+        },
+        "inputJson": {
+          "type": "string",
+          "optional": true
+        },
+        "strict": {
+          "type": "boolean",
+          "optional": true
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "order": 3,
+      "type": "command-registered",
+      "source": "omp-host-emulator",
+      "simulated": true,
+      "live": false,
+      "name": "scribe"
+    },
+    {
+      "schemaVersion": 1,
+      "order": 4,
+      "type": "command-registered",
+      "source": "omp-host-emulator",
+      "simulated": true,
+      "live": false,
+      "name": "documenter"
+    },
+    {
+      "schemaVersion": 1,
+      "order": 5,
+      "type": "command-scheduled",
+      "source": "omp-host-emulator",
+      "simulated": true,
+      "live": false,
+      "command": "scribe",
+      "mode": "initial",
+      "idle": true,
+      "scheduling": "immediate",
+      "deliverAs": null
+    },
+    {
+      "schemaVersion": 1,
+      "order": 6,
+      "type": "model-handoff",
+      "source": "omp-host-emulator",
+      "simulated": true,
+      "live": false,
+      "command": "scribe",
+      "execution": "not-run",
+      "modelResponse": "not-observed"
+    },
+    {
+      "schemaVersion": 1,
+      "order": 7,
+      "type": "command-scheduled",
+      "source": "omp-host-emulator",
+      "simulated": true,
+      "live": false,
+      "command": "scribe",
+      "mode": "initial",
+      "idle": false,
+      "scheduling": "followUp",
+      "deliverAs": "followUp"
+    },
+    {
+      "schemaVersion": 1,
+      "order": 8,
+      "type": "model-handoff",
+      "source": "omp-host-emulator",
+      "simulated": true,
+      "live": false,
+      "command": "scribe",
+      "execution": "not-run",
+      "modelResponse": "not-observed"
+    },
+    {
+      "schemaVersion": 1,
+      "order": 9,
+      "type": "tool-requested",
+      "source": "omp-host-emulator",
+      "simulated": true,
+      "live": false,
+      "name": "documenter_inspect",
+      "approval": "read",
+      "action": "status"
+    },
+    {
+      "schemaVersion": 1,
+      "order": 10,
+      "type": "approval-requested",
+      "source": "omp-host-emulator",
+      "simulated": true,
+      "live": false,
+      "name": "documenter_inspect",
+      "approval": "read",
+      "decision": "approved"
+    },
+    {
+      "schemaVersion": 1,
+      "order": 11,
+      "type": "approval-decided",
+      "source": "omp-host-emulator",
+      "simulated": true,
+      "live": false,
+      "name": "documenter_inspect",
+      "approval": "read",
+      "decision": "approved"
+    },
+    {
+      "schemaVersion": 1,
+      "order": 12,
+      "type": "tool-adapter-result",
+      "source": "omp-host-emulator",
+      "simulated": true,
+      "live": false,
+      "name": "documenter_inspect",
+      "approval": "read",
+      "decision": "approved",
+      "action": "status",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"ok\": true,\n  \"emulated\": true,\n  \"tool\": \"documenter_inspect\",\n  \"action\": \"status\",\n  \"approvalDecision\": \"approved\"\n}"
+          }
+        ],
+        "details": {
+          "ok": true,
+          "emulated": true,
+          "tool": "documenter_inspect",
+          "action": "status",
+          "approvalDecision": "approved"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "order": 13,
+      "type": "tool-completed",
+      "source": "omp-host-emulator",
+      "simulated": true,
+      "live": false,
+      "name": "documenter_inspect",
+      "approval": "read",
+      "decision": "approved",
+      "action": "status",
+      "isError": false
+    },
+    {
+      "schemaVersion": 1,
+      "order": 14,
+      "type": "tool-requested",
+      "source": "omp-host-emulator",
+      "simulated": true,
+      "live": false,
+      "name": "documenter_state",
+      "approval": "write",
+      "action": "scan"
+    },
+    {
+      "schemaVersion": 1,
+      "order": 15,
+      "type": "approval-requested",
+      "source": "omp-host-emulator",
+      "simulated": true,
+      "live": false,
+      "name": "documenter_state",
+      "approval": "write",
+      "decision": "approved"
+    },
+    {
+      "schemaVersion": 1,
+      "order": 16,
+      "type": "approval-decided",
+      "source": "omp-host-emulator",
+      "simulated": true,
+      "live": false,
+      "name": "documenter_state",
+      "approval": "write",
+      "decision": "approved"
+    },
+    {
+      "schemaVersion": 1,
+      "order": 17,
+      "type": "tool-adapter-result",
+      "source": "omp-host-emulator",
+      "simulated": true,
+      "live": false,
+      "name": "documenter_state",
+      "approval": "write",
+      "decision": "approved",
+      "action": "scan",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"ok\": true,\n  \"emulated\": true,\n  \"tool\": \"documenter_state\",\n  \"action\": \"scan\",\n  \"approvalDecision\": \"approved\"\n}"
+          }
+        ],
+        "details": {
+          "ok": true,
+          "emulated": true,
+          "tool": "documenter_state",
+          "action": "scan",
+          "approvalDecision": "approved"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "order": 18,
+      "type": "tool-completed",
+      "source": "omp-host-emulator",
+      "simulated": true,
+      "live": false,
+      "name": "documenter_state",
+      "approval": "write",
+      "decision": "approved",
+      "action": "scan",
+      "isError": false
+    },
+    {
+      "schemaVersion": 1,
+      "order": 19,
+      "type": "tool-requested",
+      "source": "omp-host-emulator",
+      "simulated": true,
+      "live": false,
+      "name": "documenter_state",
+      "approval": "write",
+      "action": "scan"
+    },
+    {
+      "schemaVersion": 1,
+      "order": 20,
+      "type": "approval-requested",
+      "source": "omp-host-emulator",
+      "simulated": true,
+      "live": false,
+      "name": "documenter_state",
+      "approval": "write",
+      "decision": "denied"
+    },
+    {
+      "schemaVersion": 1,
+      "order": 21,
+      "type": "approval-decided",
+      "source": "omp-host-emulator",
+      "simulated": true,
+      "live": false,
+      "name": "documenter_state",
+      "approval": "write",
+      "decision": "denied"
+    },
+    {
+      "schemaVersion": 1,
+      "order": 22,
+      "type": "tool-blocked",
+      "source": "omp-host-emulator",
+      "simulated": true,
+      "live": false,
+      "name": "documenter_state",
+      "approval": "write",
+      "decision": "denied",
+      "action": "scan",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Emulated approval denied."
+          }
+        ],
+        "details": {
+          "ok": false,
+          "emulated": true,
+          "approvalDecision": "denied"
+        },
+        "isError": true
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "order": 23,
+      "type": "tool-completed",
+      "source": "omp-host-emulator",
+      "simulated": true,
+      "live": false,
+      "name": "documenter_state",
+      "approval": "write",
+      "decision": "denied",
+      "action": "scan",
+      "isError": true
+    },
+    {
+      "schemaVersion": 1,
+      "order": 24,
+      "type": "tool-error",
+      "source": "omp-host-emulator",
+      "simulated": true,
+      "live": false,
+      "scenario": "malformed-json",
+      "error": "Expected property name or '}' in JSON at position 1 (line 1 column 2)",
+      "isError": true
+    },
+    {
+      "schemaVersion": 1,
+      "order": 25,
+      "type": "tool-error",
+      "source": "omp-host-emulator",
+      "simulated": true,
+      "live": false,
+      "scenario": "cancelled",
+      "error": "Documentation operation cancelled before execution.",
+      "isError": true
+    },
+    {
+      "schemaVersion": 1,
+      "order": 26,
+      "type": "tool-error",
+      "source": "omp-host-emulator",
+      "simulated": true,
+      "live": false,
+      "scenario": "root-boundary",
+      "error": "SCRIBE repository root must be the session directory or a directory beneath it. Start OMP in the intended repository root.",
+      "isError": true
+    },
+    {
+      "schemaVersion": 1,
+      "order": 27,
+      "type": "worker-failure",
+      "source": "omp-host-emulator",
+      "simulated": true,
+      "live": false,
+      "synthetic": true,
+      "worker": "emulated-worker",
+      "error": "Synthetic worker failure."
+    },
+    {
+      "schemaVersion": 1,
+      "order": 28,
+      "type": "coordinator-fallback",
+      "source": "omp-host-emulator",
+      "simulated": true,
+      "live": false,
+      "synthetic": true,
+      "coordinator": "emulated-coordinator",
+      "cause": "Synthetic worker failure."
+    }
+  ]
+}

@@ -25,6 +25,15 @@ test('installation discovery separates active, owned duplicates, and unknown pat
     assert.ok(result.unknown.some(entry => entry.path === unknown));
   } finally { fs.rmSync(home, { recursive: true, force: true }); }
 });
+test('current versioned installations are discovered as active', () => {
+  const home = fs.mkdtempSync(path.join(os.tmpdir(), 'scribe-current-install-'));
+  try {
+    const current = install(home, '2.1.5');
+    const result = discoverInstallations({ home });
+    assert.equal(result.active.path, current);
+    assert.equal(result.active.version, '2.1.5');
+  } finally { fs.rmSync(home, { recursive: true, force: true }); }
+});
 
 test('cleanup dry-run preserves files and apply removes only verified duplicates', () => {
   const home = fs.mkdtempSync(path.join(os.tmpdir(), 'scribe-cleanup-'));

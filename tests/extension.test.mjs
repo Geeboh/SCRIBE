@@ -103,6 +103,19 @@ test("malformed arguments and aborted tools return errors without state writes",
     assert.deepEqual(readdirSync(dir), []);
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
+test("read-only Doctor inspection rejects state and installation mutations", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "documenter-host-readonly-doctor-"));
+  try {
+    const { captured, ctx } = host();
+    const tool = captured.tools[1];
+    for (const input of [{ migrate: true }, { cleanup: true }, { repairState: true }, { restoreBackup: "legacy" }]) {
+      const result = await tool.execute("doctor", { action: "doctor", inputJson: JSON.stringify(input) }, undefined, undefined, ctx(dir));
+      assert.equal(result.isError, true);
+      assert.match(result.details.error, /Read-only Doctor inspection/);
+    }
+    assert.deepEqual(readdirSync(dir), []);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
 
 test("status command inspects a fresh repository and displays a report without launching an agent", async () => {
   const dir = mkdtempSync(join(tmpdir(), "documenter-host-status-"));

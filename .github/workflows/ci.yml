@@ -4,6 +4,9 @@ on:
   push:
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   node:
     strategy:
@@ -12,8 +15,8 @@ jobs:
         node: [26.13.1]
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: ${{ matrix.node }}
       - run: sudo apt-get update && sudo apt-get install -y tesseract-ocr tesseract-ocr-eng tesseract-ocr-osd poppler-utils python3-pil
@@ -36,29 +39,43 @@ jobs:
   integrity:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 26.13.1
       - run: sudo apt-get update && sudo apt-get install -y tesseract-ocr tesseract-ocr-eng tesseract-ocr-osd poppler-utils python3-pil
       - run: npm ci
       - run: node scripts/verify-examples.mjs --input .github/fixtures/documenter-examples.json --output "$RUNNER_TEMP/documenter-examples.json"
       - run: node scripts/renderer-check.mjs --root .
-      - run: node scripts/omp-host-matrix.mjs --output "$RUNNER_TEMP/omp-host-matrix.json"
+      - name: Probe OMP host
+        env:
+          DOCUMENTER_OMP_COMMAND: ${{ vars.DOCUMENTER_OMP_COMMAND }}
+        run: |
+          if [[ -n "${DOCUMENTER_OMP_COMMAND:-}" ]]; then
+            node scripts/omp-host-matrix.mjs --command "$DOCUMENTER_OMP_COMMAND" --require-host --output "$RUNNER_TEMP/omp-host-matrix.json"
+          else
+            node scripts/omp-host-matrix.mjs --output "$RUNNER_TEMP/omp-host-matrix.json"
+            echo "::warning::OMP host is not provisioned; live host qualification remains unqualified."
+          fi
+      - run: node scripts/benchmark.mjs --output "$RUNNER_TEMP/benchmark-qualification.json"
       - run: npm test
       - run: npm run check
       - run: |
           artifact="${RUNNER_TEMP}/omp-documenter-install.mjs"
           node scripts/build-distribution.mjs "$artifact"
+          cmp "$artifact" distribution/omp-documenter-2.1.5-install.mjs
+          test "$(sha256sum "$artifact" | awk '{print $1}')" = "$(awk 'NR == 1 { print $1 }' distribution/omp-documenter-2.1.5-install.mjs.sha256)"
+          sha256sum -c distribution/omp-documenter-2.1.5-install.mjs.sha256
           bash -n distribution/omp-documenter-install.sh
           bash -n distribution/omp-documenter-uninstall.sh
           bash -n distribution/scribe-install.sh
           bash -n distribution/scribe-uninstall.sh
           node "$artifact" "${RUNNER_TEMP}/omp-documenter-installed"
           test -f "${RUNNER_TEMP}/omp-documenter-installed/.omp-documenter-install.json"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@65462800fd760344b1a7b4382951275a0abb4808 # v4.3.3
         with:
           name: scribe-integrity-evidence
           path: |
             ${{ runner.temp }}/documenter-examples.json
             ${{ runner.temp }}/omp-host-matrix.json
+            ${{ runner.temp }}/benchmark-qualification.json

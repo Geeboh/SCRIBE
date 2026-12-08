@@ -20,4 +20,4 @@ Back up `.documenter` before migration. Run the provider probe. Run focused test
 
 ## Known limits
 
-Node.js 22 and 26 qualification is not available on the current host. Vale and lychee status is `NOT_RUN` when those binaries are absent. A verified Tersio owner transport is not configured. Remote link checks remain offline.
+Node.js 22 qualification is not available on the current host. Node.js 26.13.1 package qualification is recorded as passed with limitations in `qualification/current-2026-12-08.json` from a temporary copy; clean-release and interactive OMP qualification remain separate. Vale and lychee status is `NOT_RUN` when those binaries are absent. A verified Tersio owner transport is not configured. Remote link checks remain offline.

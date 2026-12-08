@@ -4,12 +4,21 @@
 
 - Package version: 2.1.5.
 - Candidate working revision: see the workspace-only `.overhaul/documenter-v2/work/RELEASE-EVIDENCE.md`; release artifacts are generated separately and `.overhaul` is not shipped.
-- Runtime: Node.js v26.13.1 on Linux x64.
+- Declared runtime requirement: Node.js `>=26.13.1`, from `package.json`.
+- Current Node.js 26 qualification: **passed with limitations** in `qualification/current-2026-12-08.json`. The receipt covers a temporary copy of the current working tree on Node.js 26.13.1 with 196 tests passed, no failures and one unavailable OCR fixture skipped; clean-release qualification remains separate.
 - Runtime dependencies: Node built-ins; Git for Git-repository fixtures; repository-local Android Open Source Project Xberg fixtures under `tests/fixtures/xberg/`.
-- Automated suite: `npm test`.
-- Result: **178 tests passed locally on Node.js 26.13.1; one OCR fixture test was skipped because its fixture was not provisioned.**
+- Automated suite command: `npm test`.
 
-The current supported runtime baseline is Node.js 26.13.1 or later. This validation record was captured on Node.js 26.13.1; CI targets Node.js 26.13.1. The OCR fixture was not provisioned for this run, so local OCR qualification remains unverified. Live OMP workflow qualification remains partial.
+The current Node.js 26 receipt covers the package suite, syntax, benchmark, example, renderer, host-matrix and distribution checks. It does not qualify interactive OMP scheduling, worker execution or fallback.
+
+## Historical validation records
+
+The following results describe prior runs and must not be read as current candidate qualification:
+
+- The recorded 178-test run passed locally on Node.js 26.13.1; one OCR fixture test was skipped because its fixture was not provisioned.
+- The recorded CI configuration selected Node.js 26.13.1. That configuration is not evidence that the current checkout was tested.
+
+The current runtime requirement remains Node.js 26.13.1 or later. Live OMP workflow qualification remains partial.
 
 ## What the automated tests establish
 
@@ -34,15 +43,26 @@ The current supported runtime baseline is Node.js 26.13.1 or later. This validat
 | CLI | Exit codes distinguish success, invalid input and incomplete/conflicting results. |
 | Distribution | The installer reproduces every packaged file byte-for-byte, refuses existing destinations and refuses symlinked destination parents. |
 
-Tests establish these observed cases, not correctness for all possible repositories or concurrent filesystem behavior.
+These test descriptions are records from earlier runs, not results of a current test run. Tests establish only the observed cases, not correctness for all possible repositories or concurrent filesystem behavior.
+## Explicit host-emulator evidence
+
+The explicit emulator is adapter-contract evidence. It models the host API shape used by the adapter and records which emulated interactions completed. It does not load SCRIBE into OMP or observe a live host.
+The current deterministic receipt is `qualification/emulated-omp-2026-12-08.json`.
+
+The modeled contract covers extension registration and startup side effects; command and tool registration; prompt delivery for idle and busy sessions; bounded session roots; malformed and cancelled operations. These checks show how the adapter responds to the supplied mock host. They do not show that a real host accepts the API or enforces its metadata.
+
+Every emulator receipt must set `evidenceClass` to `emulated-host`, `qualificationStatus` to `emulated-only`, and `liveObserved` to `false`. The receipt must state its limitations. Do not use it as a real-host matrix result or as evidence of live OMP qualification.
+
+The emulator does not qualify OMP extension loading, real tool schemas or approval enforcement, interactive scheduling, model turns, worker execution, fallback, dashboard behavior, or compatibility with unrelated plugins. Those claims require separate evidence from the named live host and version.
+
 
 ## Roadmap adapter qualification
 
-- `scripts/omp-host-matrix.mjs` passed against the installed `omp/19.2.1` executable. It records version and isolated extension-load results without shell interpretation. Missing hosts remain `unavailable` unless `--require-host` is supplied.
-- `lib/symbols.mjs` now uses Tree-sitter `0.21.1` with JavaScript `0.23.1`, Python `0.23.3` and TypeScript `0.23.2` grammars when available, with lexical fallback and explicit non-exhaustive semantic limits.
+- The checked-in manual receipt records OMP `19.4.8` project-scoped plugin discovery, read and write tool calls, and the named host matrix. The matrix only checks extension loading and named status commands; it does not qualify general OMP compatibility, interactive scheduling, approval prompts, worker execution or fallback. Missing hosts remain `unavailable` unless `--require-host` is supplied.
+- `lib/symbols.mjs` uses Tree-sitter `0.21.1` with JavaScript `0.23.1`, Python `0.23.3` and TypeScript `0.23.2` grammars when available, with lexical fallback and explicit non-exhaustive semantic limits.
 - `lib/optional-capabilities.mjs` provides explicit dependency/impact traversal, baseline-preserving Markdown section merge receipts, and content-addressed lexical indexing with add/change/remove invalidation.
 - `lib/verification.mjs` records bounded argv-example execution receipts and detects MkDocs, Docusaurus and Sphinx configuration. Renderer execution remains explicit and unclaimed until a project command runs.
-- `.github/workflows/ci.yml` includes an `integrity` job for example receipts, renderer detection, host probing, tests and syntax checks.
+- `.github/workflows/ci.yml` includes an `integrity` job for example receipts, renderer detection, host probing, tests and syntax checks. Workflow configuration does not itself establish that a current job passed.
 - Current documentation target is GitHub-rendered Markdown with images and local links. Full site creation and hosted renderer execution are deferred to the long-distance roadmap.
 - Semantic search remains disabled without a measured semantic backend. Indexed lexical search is the supported deterministic fallback.
 
@@ -64,9 +84,9 @@ Median aggregate average latency was 0.268 ms for overlap and 10.825 ms for weig
 
 Overlap remains the default ranking. Weighted-v1 stays opt-in because ranking gains justify retaining a candidate, not changing the default. Evidence is in `.overhaul/documenter-v2/work/REAL-REPO-LEXICAL-EVIDENCE.json`.
 
-## Normal OMP profile qualification
+## Historical normal OMP profile qualification
 
-Normal OMP `19.2.1` status, check and initial dry-run dispatch completed without an error result. Interactive fixture attempts emitted only session and extension notices, with no model turn, tool call, approval event or worker event. Busy scheduling, approval prompts, worker execution and worker fallback remain unqualified. No unrelated OMP plugins were modified. Evidence is `.overhaul/documenter-v2/work/NORMAL-OMP-QUALIFICATION.json`.
+The earlier OMP `19.2.1` status, check and initial dry-run dispatch observations are historical. Interactive fixture attempts emitted only session and extension notices, with no model turn, tool call, approval event or worker event. Busy scheduling, approval prompts, worker execution and worker fallback were not qualified. Evidence is `.overhaul/documenter-v2/work/NORMAL-OMP-QUALIFICATION.json`.
 
 ## Independent skill exercise
 
@@ -84,14 +104,14 @@ This small exercise is evidence that the skill can follow the workflow on a real
 
 The adapter follows current upstream documentation for an extension factory, `omp.extensions`, conventional sibling skills, command/tool registration, injected `pi.zod`, `sendUserMessage` scheduling and `isError` results. Relevant source links are listed in [architecture](ARCHITECTURE.md#upstream-references).
 
-The adapter's mock-host tests are supplemented by live OMP 19.2.1 extension loading and read/write tool invocations. An unrelated auto-loaded plugin reports an API compatibility error; busy scheduling, approval prompts, and worker fallback remain unqualified. Bun 1.4.5 is qualified for the product suite.
+The adapter's mock-host tests are supplemented by historical isolated OMP extension-loading records. Earlier OMP `19.2.1` and `19.4.7` references are historical. The current manual receipt records OMP `19.4.8` project-scoped discovery and read/write tool calls. Busy scheduling, approval prompts, worker execution and fallback remain unqualified. The historical product suite recorded Bun 1.4.5, which does not qualify the current Node.js 26 candidate.
 The isolated OMP launcher returned public OCR `status` and `doctor` reports and a live `documenter_inspect status` tool result in JSON mode using the repository-local fixture. Normal-profile scheduling, approval prompts, worker fallback and unrelated-plugin compatibility remain partial.
 
 ## Benchmark qualification
 
-The starting profile uses 50 source files and 100 broken links, five alternating repetitions per operation, a three-worker controller, a four-core benchmark budget, a 1 GiB memory budget and a 1 MiB result limit. Pass thresholds are five successful repetitions, status median under 100 ms, check median under 150 ms, RSS delta under 64 MiB, and exact fixture totals.
+The qualification command is `node scripts/benchmark.mjs --output PATH`. It creates 50 source files and one documentation page with 100 broken links, then runs `status` and `check` in five alternating repetitions. Its benchmark-only receipt checks exact run shape, fixture totals, status median under 100 ms, check median under 150 ms, maximum RSS delta under 64 MiB and maximum serialized result under 1 MiB. It does not enforce worker, core or total-memory budgets.
 
-On Node.js v24.22.3 Linux x64 with 16 logical CPUs, 384 GiB RAM and no swap, `status` measured a 7.837 ms median and `check` a 13.609 ms median. Maximum RSS deltas were 4.0 MiB and 3.4 MiB. The fixture is synthetic. Host load was elevated by a concurrent local llama server, so these are smoke thresholds, not capacity claims. CPU profiling identified engine traversal plus synchronous filesystem and process work as the observed limiter.
+The earlier Node.js v24.22.3 measurements are historical smoke data from a different benchmark implementation. They do not qualify the current five-run receipt or the Node.js 26 candidate.
 
 ## Limits that must remain visible
 
@@ -125,4 +145,5 @@ To create a new self-contained installer from the installed source:
 node scripts/build-distribution.mjs /absolute/path/to/new-installer.mjs
 ```
 
-The output path must not already exist. The build includes code, skill references, templates, tests and user documentation; it does not include `.scribe` or retained `.documenter` state, a `.git` directory, dependencies or unrelated workspace files.
+The output path must not already exist. The build includes code, skill references, templates, tests, qualification receipts and user documentation; it does not include `.scribe` or retained `.documenter` state, a `.git` directory, dependencies or unrelated workspace files.
+

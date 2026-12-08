@@ -1,11 +1,16 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-VERSION='2.1.2'
+VERSION='2.1.5'
 PACKAGE='omp-documenter'
 DEFAULT_DIR="${HOME}/.local/share/omp-documenter"
-LEGACY_DIRS=("${HOME}/.local/share/omp-documenter-${VERSION}" "${HOME}/.local/share/omp-documenter-2.1.1" "${HOME}/.local/share/omp-documenter-2.1.0" "${HOME}/.local/share/omp-documenter-2.0.3" "${HOME}/.local/share/omp-documenter-2.0.2" "${HOME}/.local/share/omp-documenter-2.0.1")
+LEGACY_VERSIONS=("$VERSION" '2.1.4' '2.1.3' '2.1.2' '2.1.1' '2.1.0' '2.0.3' '2.0.2' '2.0.1')
+LEGACY_DIRS=()
+for version in "${LEGACY_VERSIONS[@]}"; do
+  LEGACY_DIRS+=("${HOME}/.local/share/${PACKAGE}-${version}")
+done
 CUSTOM_DIR=0
+DEST="$DEFAULT_DIR"
 
 usage() {
   cat <<'EOF'

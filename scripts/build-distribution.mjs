@@ -6,7 +6,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 const packageRoot = fileURLToPath(new URL("../", import.meta.url));
 const sha256 = value => crypto.createHash("sha256").update(value).digest("hex");
-const included = ["package.json", "package-lock.json", "README.md", "CHANGELOG.md", "LICENSE", ".gitignore", "src", "lib", "scripts", "skills", "templates", "docs", "tests"];
+export const included = ["package.json", "package-lock.json", "README.md", "CHANGELOG.md", "LICENSE", ".gitignore", "src", "lib", "scripts", "skills", "templates", "docs", "qualification", "tests"];
 
 export function collectPackage(root = packageRoot) {
   const files = [];
@@ -54,14 +54,17 @@ function ensureSafeParents(destination) {
     if (stat.isSymbolicLink() || !stat.isDirectory()) throw new Error("Destination parent must be a normal directory: " + current);
   }
 }
-
+let createdDestination = false;
+let destination;
+let staging;
 try {
   const args = process.argv.slice(2);
   if (args.length === 1 && ["--help", "-h"].includes(args[0])) {
     process.stdout.write("Usage: node omp-documenter-" + distribution.version + "-install.mjs [new-destination-directory]\\nInstalls SCRIBE without network requests, subprocesses, package installation or OMP configuration changes. The omp-documenter installer path remains supported.\\n");
   } else {
     if (args.length > 1) throw new Error("Expected at most one destination directory. Use --help.");
-    const destination = path.resolve(args[0] || path.join(os.homedir(), ".local", "share", "omp-documenter-" + distribution.version));
+    destination = path.resolve(args[0] || path.join(os.homedir(), ".local", "share", "omp-documenter-" + distribution.version));
+    staging = destination + ".staging-" + process.pid;
     let exists = false;
     try { fs.lstatSync(destination); exists = true; } catch (error) { if (error.code !== "ENOENT") throw error; }
     if (exists) throw new Error("Destination already exists; no files were changed. Choose a new directory: " + destination);
@@ -72,17 +75,23 @@ try {
       if (hash(Buffer.from(file.base64, "base64")) !== file.sha256) throw new Error("Package content check failed: " + file.path);
     }
     ensureSafeParents(path.dirname(destination));
-    fs.mkdirSync(destination, { mode: 0o700 });
+    fs.mkdirSync(staging, { mode: 0o700 });
+    createdDestination = true;
     for (const file of distribution.files) {
-      const absolute = path.join(destination, ...file.path.split("/"));
+      const absolute = path.join(staging, ...file.path.split("/"));
       ensureSafeParents(path.dirname(absolute));
       fs.writeFileSync(absolute, Buffer.from(file.base64, "base64"), { flag: "wx", mode: file.mode });
       if (hash(fs.readFileSync(absolute)) !== file.sha256) throw new Error("Installed content check failed: " + file.path);
     }
-    fs.writeFileSync(path.join(destination, ".omp-documenter-install.json"), JSON.stringify({ schemaVersion: 1, package: distribution.name, version: distribution.version, managedBy: "omp-documenter-installer" }) + "\\n", { flag: "wx", mode: 0o600 });
+    fs.writeFileSync(path.join(staging, ".omp-documenter-install.json"), JSON.stringify({ schemaVersion: 1, package: distribution.name, version: distribution.version, managedBy: "omp-documenter-installer" }) + "\\n", { flag: "wx", mode: 0o600 });
+    fs.renameSync(staging, destination);
+    createdDestination = false;
     process.stdout.write("Installed SCRIBE " + distribution.version + " (" + (distribution.files.length + 1) + " files) in:\\n" + destination + "\\n\\nNext: run omp plugin link with this directory as its argument, then start OMP in your project and run /scribe initial. The legacy /documenter command remains supported.\\n");
   }
 } catch (error) {
+  if (createdDestination && staging) {
+    try { fs.rmSync(staging, { recursive: true, force: true }); } catch {}
+  }
   process.stderr.write("SCRIBE installer: " + error.message + "\\n");
   process.exitCode = 1;
 }

@@ -2,7 +2,7 @@
 
 import { readFileSync, statSync } from "node:fs";
 import { resolve } from "node:path";
-import { runOperation } from "../lib/engine.mjs";
+import { runOperation, VERSION } from "../lib/engine.mjs";
 const actions = new Set([
   "scan", "status", "record", "publish", "check",
   "preview", "plan", "initial", "maintain", "overhaul",
@@ -23,7 +23,7 @@ const valueFields = {
   "--package-sha256": "packageSha256", "--restore-backup": "restoreBackup"
 };
 const booleanFields = { "--migration-status": "migrationStatus", "--migrate": "migrate", "--verify-state": "verifyState", "--repair-state": "repairState", "--backups": "backups", "--verify-backups": "verifyBackups", "--legacy": "legacy", "--cleanup": "cleanup" };
-const help = `SCRIBE (Source-grounded Code Reference & Intelligent Bookkeeping Engine) 2.1.2
+const help = `SCRIBE (Source-grounded Code Reference & Intelligent Bookkeeping Engine) ${VERSION}
 
 Your code tells the story. SCRIBE makes it readable.
 

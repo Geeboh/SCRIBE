@@ -156,4 +156,15 @@ test('external output requires explicit authority and refuses overwrite', t => {
   const result = publishExternalFiles({ destination: root, allowExternalOutput: true, files: [{ path: 'guide.md', content: '# Guide\n' }] });
   assert.equal(result.written.length, 1);
   assert.throws(() => publishExternalFiles({ destination: root, allowExternalOutput: true, files: [{ path: 'guide.md', content: '# Changed\n' }] }), /refuses overwrite/);
+  fs.writeFileSync(path.join(root, 'later.md'), 'existing\n');
+  assert.throws(() => publishExternalFiles({
+    destination: root,
+    allowExternalOutput: true,
+    files: [
+      { path: 'first.md', content: 'first\n' },
+      { path: 'later.md', content: 'replacement\n' }
+    ]
+  }), /refuses overwrite/);
+  assert.equal(fs.existsSync(path.join(root, 'first.md')), false);
+  assert.equal(fs.readFileSync(path.join(root, 'later.md'), 'utf8'), 'existing\n');
 });

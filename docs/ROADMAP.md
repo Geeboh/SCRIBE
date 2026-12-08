@@ -10,7 +10,7 @@ The following increments are implemented in the current worktree. Each remains b
 
 | Priority | Addition | Status | Benefit | Acceptance evidence |
 | --- | --- | --- | --- | --- |
-| 1 | Real OMP host compatibility matrix | Complete | Probe named OMP versions and isolated extension loading without shell interpretation. | `scripts/omp-host-matrix.mjs`, live OMP 19.2.1 matrix receipt, host-wrapper tests. |
+| 1 | Isolated OMP host compatibility probe | Limited observation | Probe a named OMP version and isolated extension loading without shell interpretation. | Current receipt records OMP 19.4.8 project discovery, read/write tools and named matrix checks. It does not qualify general OMP compatibility, interactive scheduling, approval prompts, worker execution or fallback. See [validation](VALIDATION.md#roadmap-adapter-qualification). |
 | 2 | Language-aware symbol adapters | Complete with limits | Report stable JavaScript/TypeScript and Python declaration metadata. | Symbol tests cover exports, private names, decorators, inheritance and overload-like declarations. |
 | 3 | Explicit dependency and impact graph | Complete with conservative fallback | Recheck changed interfaces and dependents while exposing unknown dynamic/configuration edges. | Dependency graph tests cover interface edges, changes, config records and all-files fallback. |
 | 4 | Baseline-preserving section merges | Complete with limits | Merge non-overlapping generated sections while preserving current content on conflicts and interruption. | Merge tests cover anchors, moves, insertions, conflicts and interruption. |

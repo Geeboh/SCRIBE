@@ -1,6 +1,8 @@
-# SCRIBE 2.1.4 maintenance report
+# SCRIBE 2.1.4 maintenance report (historical)
 
-This page records the current maintain run for the SCRIBE repository. It is a companion report, not a replacement for the existing user, architecture, engine, migration, or validation pages.
+This page records a prior maintain run for the SCRIBE repository at the revision and source snapshot below. It is a historical companion report, not current release evidence and not a replacement for the existing user, architecture, engine, migration, or validation pages.
+
+The package is now version 2.1.5. Current qualification status is described in [validation](VALIDATION.md), not inferred from this report.
 
 ## Run boundary
 
@@ -11,22 +13,20 @@ This page records the current maintain run for the SCRIBE repository. It is a co
 - Inventory: 139 eligible text files, 17 Markdown documentation pages, 6 disclosed scan gaps, and no nested repository boundaries.
 - Exclusions: ignored `.codegraph` state and `node_modules`; these are not documentation evidence.
 
-Current persisted coverage contains 139/139 eligible file reviews and 17/17 documentation-page reviews. Eight source files currently map to supported claims and documentation; documented coverage remains partial.
+The report recorded persisted coverage of 139/139 eligible file reviews and 17/17 documentation-page reviews. Eight source files then mapped to supported claims and documentation; documented coverage remained partial.
 
-## Current release facts
+## Release facts recorded by this historical run
 
-- `package.json` and the root lockfile report version `2.1.4` and require Node.js `>=26.13.1`.
-- CI selects Node.js `26.13.1` for both the product and integrity jobs.
-- The current installer artifact is `distribution/omp-documenter-2.1.4-install.mjs`; its committed checksum is verified.
-- The current installed OMP probe observed `omp/19.4.7`. The isolated host matrix reported `/scribe status` and the legacy `/documenter status` path as available and passed. This does not qualify interactive scheduling, approval prompts, or worker fallback.
+- `package.json` and the root lockfile reported version `2.1.4` and required Node.js `>=26.13.1`.
+- CI selected Node.js `26.13.1` for both the product and integrity jobs. This was configuration evidence, not a test result.
+- The installer artifact at that time was `distribution/omp-documenter-2.1.4-install.mjs`; its committed checksum was verified by that run.
+- The installed OMP probe observed `omp/19.4.7`. Its isolated host matrix reported `/scribe status` and legacy `/documenter status` as available. This did not qualify interactive scheduling, approval prompts, worker execution or fallback.
 
 ## Historical material
 
-Prior release evidence, prior installer artifacts, and older OMP qualification records remain historical records. They are not silently rewritten by this maintenance run. Current guidance is in [the user guide](USER-GUIDE.md), [validation](VALIDATION.md), and [DIO compatibility](dio/COMPATIBILITY.md).
+Prior release evidence, installer artifacts, and OMP qualification records remain historical records. Do not treat them as qualification of the 2.1.5 candidate. Current guidance is in [the user guide](USER-GUIDE.md), [validation](VALIDATION.md), and [DIO compatibility](dio/COMPATIBILITY.md).
 
-The DIO compatibility table still records OMP `19.3.0`; the `omp/19.4.7` result above is a newer observation from this run. The existing table remains preserved until a safe, evidence-backed page update is authorized.
-
-Several existing pages retain older scope or qualification wording. The migration pages refer to `docs/documenter` as the default destination while the configured documentation root for this run is `docs`. Validation, roadmap and DIO release-note pages also retain dated OMP or Node qualification records. Those statements remain preserved as historical or unresolved material until their intended scope is confirmed.
+Some older records retain the scope of their original run. For example, the recorded Node.js 26 test and CI statements do not establish a current Node.js 26 result. The isolated OMP matrix also does not establish broad host compatibility.
 
 ## Core behavior review
 

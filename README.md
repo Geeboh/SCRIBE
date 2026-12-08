@@ -8,27 +8,29 @@ SCRIBE is the documentation intelligence extension for Oh My Pi (OMP). Its skill
 
 ## Install
 
-Install the latest release from [Geeboh/SCRIBE](https://github.com/Geeboh/SCRIBE) with Node.js 26.13.1 or later, OMP, npm, and curl:
+Install release `v2.1.5` with Node.js 26.13.1 or later, OMP, npm, and curl:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Geeboh/SCRIBE/main/distribution/omp-documenter-install.sh | bash
+curl -fsSLo /tmp/omp-documenter-install.sh https://raw.githubusercontent.com/Geeboh/SCRIBE/v2.1.5/distribution/omp-documenter-install.sh
+bash /tmp/omp-documenter-install.sh
 ```
 
-The installer verifies the release checksum, installs the owned package, and links it to the user OMP profile. Start a new OMP session, then run `/scribe initial`.
+The default release installer is verified against an embedded SHA-256 digest. Override the release base URL only when supplying its matching checksum file. The installer stages a new package before linking or replacing an existing installation.
 
 Update an owned installation with:
 
 ```bash
-/tmp/omp-documenter-install.sh --update
+bash /tmp/omp-documenter-install.sh --update
 ```
 
 Uninstall the owned extension without deleting project state or published documentation:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Geeboh/SCRIBE/main/distribution/omp-documenter-uninstall.sh | bash
+curl -fsSLo /tmp/omp-documenter-uninstall.sh https://raw.githubusercontent.com/Geeboh/SCRIBE/v2.1.5/distribution/omp-documenter-uninstall.sh
+bash /tmp/omp-documenter-uninstall.sh
 ```
 
-The release keeps `omp-documenter` package and wrapper names for compatibility. See [name and command migration](docs/SCRIBE-MIGRATION.md) before changing existing installations.
+The uninstall wrapper validates ownership before deleting the installation.
 
 During an update, SCRIBE keeps one active implementation, retains a verified rollback backup, and removes only verified owned duplicate installations. Use `scribe doctor --legacy` to inspect candidates and `scribe doctor --cleanup --dry-run` before cleanup.
 
@@ -83,6 +85,4 @@ Published pages remain under `docs/documenter/` by default, or under the configu
 - [Roadmap](docs/ROADMAP.md)
 - [OMP skill](skills/omp-documenter/SKILL.md)
 
-## Limits
-
-A passing mechanical check verifies only its implemented integrity conditions. It does not prove semantic correctness, exhaustive symbol discovery, example execution, or security. Local checks do not qualify every OMP host or dashboard. Treat interactive host and dashboard support as unverified unless a receipt covers the exact environment.
+The package declares Node.js 26.13.1 or later. A manual Node.js 26.13.1 qualification receipt covers a temporary copy of the current working tree; clean-release and interactive OMP qualification remain separate. See [validation and limits](docs/VALIDATION.md).

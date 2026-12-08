@@ -4,9 +4,11 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { pathToFileURL } from "node:url";
+import { included } from "./build-distribution.mjs";
 
 const FALLBACK_PACK_VERSION = "1.0.0";
 const FALLBACK_NODE_MAJORS = [26];
+const CONTENT_DIGEST_SCOPE = "Packaged candidate file paths and contents, including ignored packaged files, excluding .codegraph, release-evidence.json, qualification receipts, generated documentation guide and distribution artifacts.";
 function usage() {
   return [
     "Usage: node scripts/release-evidence.mjs [options]",
@@ -61,9 +63,10 @@ function sha256File(file) {
   return crypto.createHash("sha256").update(fs.readFileSync(file)).digest("hex");
 }
 
-function gitOutput(root, args) {
+function gitOutput(root, args, { trim = true } = {}) {
   try {
-    return execFileSync("git", ["-C", root, ...args], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim();
+    const output = execFileSync("git", ["-C", root, ...args], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
+    return trim ? output.trim() : output;
   } catch (error) {
     const detail = error.stderr?.toString().trim() || error.message;
     throw new Error(`Cannot determine repository fact with git: ${detail}`);
@@ -76,12 +79,58 @@ function sourceRevision(root) {
   return revision;
 }
 
+function workingTreeContentDigest(root) {
+  const excluded = relative => relative === "release-evidence.json" || relative === "docs/DOCUMENTATION-GUIDE.md" || relative === "qualification" || relative.startsWith("qualification/");
+  const files = [];
+  const visit = relative => {
+    const absolute = path.join(root, relative);
+    let stat;
+    try { stat = fs.lstatSync(absolute); } catch (error) {
+      if (error.code === "ENOENT") return;
+      throw error;
+    }
+    if (excluded(relative)) return;
+    if (stat.isDirectory()) for (const child of fs.readdirSync(absolute).sort()) visit(`${relative}/${child}`);
+    else if (stat.isSymbolicLink()) files.push({ relative, type: "symlink" });
+    else if (stat.isFile()) files.push({ relative, type: "file" });
+    else files.push({ relative, type: `special:${stat.mode}` });
+  };
+  for (const item of included) visit(item);
+  files.sort((left, right) => left.relative < right.relative ? -1 : left.relative > right.relative ? 1 : 0);
+  const hash = crypto.createHash("sha256");
+  const append = value => {
+    const bytes = Buffer.isBuffer(value) ? value : Buffer.from(value);
+    const length = Buffer.allocUnsafe(8);
+    length.writeBigUInt64BE(BigInt(bytes.length));
+    hash.update(length);
+    hash.update(bytes);
+  };
+  for (const file of files) {
+    append(file.relative);
+    append(file.type);
+    if (file.type === "file") append(fs.readFileSync(path.join(root, file.relative)));
+    else if (file.type === "symlink") append(fs.readlinkSync(path.join(root, file.relative)));
+  }
+  return hash.digest("hex");
+}
+
 function workingTree(root) {
-  const status = gitOutput(root, ["status", "--porcelain=v1", "--untracked-files=all"]);
+  const records = gitOutput(root, ["status", "--porcelain=v1", "-z", "--untracked-files=all"], { trim: false }).split("\0").filter(Boolean);
+  const kept = [];
+  for (let index = 0; index < records.length; index += 1) {
+    const record = records[index];
+    const paths = [record.slice(3)];
+    if (/[RC]/.test(record.slice(0, 2)) && records[index + 1] !== undefined) paths.push(records[++index]);
+    for (const entry of paths) {
+      if (entry !== ".codegraph" && !entry.startsWith(".codegraph/")) kept.push(`${record.slice(0, 2)} ${entry}`);
+    }
+  }
+  const status = kept.map(record => JSON.stringify(record)).join("\n");
   return {
     dirty: Boolean(status),
     status,
-    digest: crypto.createHash("sha256").update(status).digest("hex")
+    digest: workingTreeContentDigest(root),
+    digestScope: CONTENT_DIGEST_SCOPE
   };
 }
 

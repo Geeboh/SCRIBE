@@ -1,41 +1,24 @@
 {
   "schemaVersion": 2,
-  "productVersion": "2.1.1",
-  "sourceCommit": "7b6c41bb766b185ddb243921fe285824a1bba7f4",
+  "productVersion": "2.1.5",
+  "sourceCommit": "f510a7d3c5eeab1f080986981746f2ceb876d08e",
   "workingTree": {
     "dirty": true,
-    "status": "M CHANGELOG.md\n M README.md\n M distribution/omp-documenter-install.sh\n M distribution/omp-documenter-uninstall.sh\n M docs/DOCUMENTATION-GUIDE.md\n M docs/RELEASE-CHECKLIST.md\n M docs/USER-GUIDE.md\n M docs/VALIDATION.md\n M docs/release-2.1.0-evidence.json\n M package-lock.json\n M package.json\n M release-evidence.json\n M scripts/documenter.mjs\n M scripts/release-evidence.mjs\n?? distribution/omp-documenter-2.1.1-install.mjs\n?? distribution/omp-documenter-2.1.1-install.mjs.sha256\n?? release-2.1.1-evidence.json",
-    "digest": "b6f66cbba6e0859c576b9dbee8409ce31c9545a10fea4c72717d72c0f64659bc"
+    "status": "\" M .github/workflows/ci.yml\"\n\" M README.md\"\n\" M distribution/omp-documenter-2.1.5-install.mjs\"\n\" M distribution/omp-documenter-2.1.5-install.mjs.sha256\"\n\" M distribution/omp-documenter-install.sh\"\n\" M distribution/omp-documenter-uninstall.sh\"\n\" M docs/DOCUMENTATION-GUIDE.md\"\n\" M docs/RELEASE-CHECKLIST.md\"\n\" M docs/ROADMAP.md\"\n\" M docs/SCRIBE-2.1.4-MAINTENANCE.md\"\n\" M docs/USER-GUIDE.md\"\n\" M docs/VALIDATION.md\"\n\" M docs/dio/COMPATIBILITY.md\"\n\" M docs/dio/RELEASE-NOTES.md\"\n\" M lib/engine.mjs\"\n\" M lib/installation.mjs\"\n\" M lib/intelligence/dashboard.mjs\"\n\" M lib/intelligence/ledger.mjs\"\n\" M lib/intelligence/provider.mjs\"\n\" M lib/intelligence/runtime.mjs\"\n\" M lib/intelligence/settings.mjs\"\n\" M lib/optional-capabilities.mjs\"\n\" M lib/state.mjs\"\n\" M lib/token-usage.mjs\"\n\" M package.json\"\n\" M release-evidence.json\"\n\" M scripts/benchmark.mjs\"\n\" M scripts/build-distribution.mjs\"\n\" M scripts/documenter-dashboard.mjs\"\n\" M scripts/documenter.mjs\"\n\" M scripts/omp-host-matrix.mjs\"\n\" M scripts/release-evidence.mjs\"\n\" M src/index.js\"\n\" M tests/benchmark.test.mjs\"\n\" M tests/dashboard.test.mjs\"\n\" M tests/extension.test.mjs\"\n\" M tests/host-wrapper.test.mjs\"\n\" M tests/install-wrapper.test.mjs\"\n\" M tests/installation-reconciliation.test.mjs\"\n\" M tests/optional-capabilities.test.mjs\"\n\"?? qualification/current-2026-12-08.json\"\n\"?? qualification/emulated-omp-2026-12-08.json\"\n\"?? scripts/omp-host-emulator.mjs\"\n\"?? tests/omp-host-emulator.test.mjs\"",
+    "digest": "b53d12334f014fc63d95ac9c59926429b8655a951d1c0247273712de76b475b8",
+    "digestScope": "Packaged candidate file paths and contents, including ignored packaged files, excluding .codegraph, release-evidence.json, qualification receipts, generated documentation guide and distribution artifacts."
   },
-  "generatedAt": "2026-11-30T08:16:05.000Z",
+  "generatedAt": "2026-12-08T06:30:20.620Z",
   "implementationStatus": "checkpointed",
   "qualificationStatus": "not-qualified",
   "runtimeResults": [
     {
       "runtime": "node (generator runtime)",
-      "version": "v24.22.3",
+      "version": "v24.23.0",
       "status": "not_run",
       "artifactPaths": [],
       "limitations": [
-        "Observed v24.22.3 on linux/x64; this generator did not run product checks."
-      ]
-    },
-    {
-      "runtime": "Node.js 22 qualification matrix",
-      "version": "22.x",
-      "status": "not_run",
-      "artifactPaths": [],
-      "limitations": [
-        "No Documenter product qualification run was recorded on Node.js 22."
-      ]
-    },
-    {
-      "runtime": "Node.js 24 qualification matrix",
-      "version": "24.x",
-      "status": "not_run",
-      "artifactPaths": [],
-      "limitations": [
-        "No Documenter product qualification run was recorded on Node.js 24."
+        "Observed v24.23.0 on linux/x64; this generator did not run product checks."
       ]
     },
     {
@@ -60,13 +43,13 @@
   "acceptanceResults": [],
   "readerJourneys": [],
   "artifactHashes": {
-    "package.json": "39e590b8cec833899e7484835d4fc465331737e714ef53aef509a369cc3a405d"
+    "package.json": "ab44287f81cb5ce0c59bf07832241569ad4f0fea18a7bf1c138ec2f18d97913c"
   },
   "decisions": [
-    "Handoff pack version 1.0.0; product target version is 2.1.1.",
-    "Package metadata reports version 2.1.1.",
-    "Source revision is 7b6c41bb766b185ddb243921fe285824a1bba7f4.",
-    "Generator runtime is v24.22.3 on linux/x64; this is an observation, not product qualification.",
+    "Handoff pack version 1.0.0; product target version is 2.1.5.",
+    "Package metadata reports version 2.1.5.",
+    "Source revision is f510a7d3c5eeab1f080986981746f2ceb876d08e.",
+    "Generator runtime is v24.23.0 on linux/x64; this is an observation, not product qualification.",
     "Pack integrity qualification is separate from product implementation and host qualification.",
     "Product qualification is not claimed by this metadata generator.",
     "No licensing or third-party provenance decision is asserted by this skeleton."
@@ -74,8 +57,6 @@
   "remainingGaps": [
     "Pack integrity checks are not run by this metadata generator.",
     "Product implementation checks are not run; implementation status remains checkpointed.",
-    "Node.js 22 product qualification is not_run.",
-    "Node.js 24 product qualification is not_run.",
     "Node.js 26 product qualification is not_run.",
     "Real OMP host qualification is not_run. Run plugin load, skill discovery, tool schema, command scheduling, approval, read-only, and worker fallback checks.",
     "Licensing and third-party provenance remain an owner decision before publication."

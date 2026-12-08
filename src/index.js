@@ -118,7 +118,7 @@ export default function documenter(pi) {
   if (!pi.zod || typeof pi.registerTool !== "function" || typeof pi.registerCommand !== "function") throw new Error("SCRIBE requires the OMP extension API with pi.zod, registerTool and registerCommand. Usage: load a compatible OMP extension or use the standalone Node CLI. The legacy OMP Documenter extension remains compatible.");
   const z = pi.zod;
   const readActions = ["status", "check", "preview", "archives", "doctor", "details", "style", "ocr", "intelligence"];
-  const writeActions = [...actions.filter(action => !readActions.includes(action) && !["initial", "maintain"].includes(action)), "intelligence", "style", "ocr"];
+  const writeActions = [...actions.filter(action => !readActions.includes(action) && !["initial", "maintain"].includes(action)), "doctor", "intelligence", "style", "ocr"];
   const parameters = allowed => z.object({ action: z.enum(allowed), root: z.string().optional(), inputJson: z.string().optional(), strict: z.boolean().optional() });
   const registerStateTool = (name, label, approval, allowed) => pi.registerTool({
     name, label, description: `${label} operations with ${approval}-classified host approval.`, approval,
@@ -132,6 +132,7 @@ export default function documenter(pi) {
         if (name === "documenter_inspect" && params.action === "intelligence" && ["claim", "invalidate", "unknown"].includes(input?.ledgerOperation)) throw new Error("Read-only intelligence inspection does not permit ledger mutations.");
         if (name === "documenter_inspect" && params.action === "style" && input?.operation !== "show") throw new Error("Read-only style inspection accepts operation show only.");
         if (name === "documenter_inspect" && params.action === "ocr" && ["models-install", "models-remove"].includes(input?.operation)) throw new Error("Read-only OCR inspection does not permit model installation or removal.");
+        if (name === "documenter_inspect" && params.action === "doctor" && (input?.migrate || input?.cleanup || input?.repairState || input?.restoreBackup)) throw new Error("Read-only Doctor inspection does not permit state or installation mutations.");
         const result = await runOperation(params.action, { root, input, strict: params.strict ?? false, signal, onUpdate: _onUpdate });
         return { content: [{ type: "text", text: rendered(result) }], details: result, ...(result.ok === false ? { isError: true } : {}) };
       } catch (error) {
