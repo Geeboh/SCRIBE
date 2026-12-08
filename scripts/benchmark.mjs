@@ -35,7 +35,7 @@ export function benchmark({ files = PROFILE.fixture.files, pageLinks = PROFILE.f
         const result = runOperation(operation, { root });
         const cpuAfter = process.resourceUsage();
         const rssAfter = process.memoryUsage().rss;
-        runs.push({ operation, repeat: repeat + 1, elapsedMs: Math.round((performance.now() - started) * 1000) / 1000, userCpuMicros: cpuAfter.userCPUTime - cpuBefore.userCPUTime, systemCpuMicros: cpuAfter.systemCPUTime - cpuBefore.systemCPUTime, rssDeltaBytes: rssAfter - rssBefore, eligibleFiles: result.scope?.eligibleFiles ?? result.inventory?.eligible ?? result.scope?.eligible ?? 0, documentationPages: result.inventory?.documents?.filter(document => document.eligible).length ?? result.documents?.filter(document => document.eligible).length ?? 0, linkFailures: result.links?.totalFailures ?? result.links?.failures?.length ?? 0, resultBytes: Buffer.byteLength(JSON.stringify(result)) });
+        runs.push({ operation, repeat: repeat + 1, elapsedMs: Math.round((performance.now() - started) * 1000) / 1000, userCpuMicros: cpuAfter.userCPUTime - cpuBefore.userCPUTime, systemCpuMicros: cpuAfter.systemCPUTime - cpuBefore.systemCPUTime, rssDeltaBytes: rssAfter - rssBefore, eligibleFiles: result.scope?.eligibleFiles ?? result.inventory?.eligible ?? result.scope?.eligible ?? 0, documentationPages: result.scope?.documentationPages ?? result.inventory?.documents?.filter(document => document.eligible).length ?? result.documents?.filter(document => document.eligible).length ?? 0, linkFailures: result.links?.totalFailures ?? result.links?.failures?.length ?? 0, resultBytes: Buffer.byteLength(JSON.stringify(result)) });
       }
     }
     const tokenUsage = readUsageStats({ root: process.cwd() });
