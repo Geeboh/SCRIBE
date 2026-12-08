@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { spawn } from 'node:child_process';
 import { runOperation } from '../lib/engine.mjs';
 
 function fixture() {
@@ -17,6 +18,32 @@ function write(root, rel, value) {
 }
 function config() {
   return JSON.stringify({ version: 1, docsRoot: 'docs/documenter', exclude: [], maxFileBytes: 2 * 1024 * 1024, gitPolicy: { branchMode: 'manual', branchPrefix: 'docs/' }, parallel: { mode: 'auto', maxWorkers: 3 } });
+}
+
+function spawnNode(script, env) {
+  return spawn(process.execPath, ['--input-type=module', '-e', script], { env: { ...process.env, ...env }, stdio: ['ignore', 'pipe', 'pipe'] });
+}
+function childResult(child) {
+  return new Promise((resolve, reject) => {
+    let stdout = '';
+    let stderr = '';
+    child.stdout.setEncoding('utf8').on('data', value => { stdout += value; });
+    child.stderr.setEncoding('utf8').on('data', value => { stderr += value; });
+    child.once('error', reject);
+    child.once('close', (code, signal) => resolve({ code, signal, stdout, stderr }));
+  });
+}
+function waitForFile(file, child) {
+  return new Promise((resolve, reject) => {
+    const deadline = Date.now() + 5000;
+    const check = () => {
+      if (fs.existsSync(file)) return resolve();
+      if (child.exitCode !== null) return reject(new Error(`Child exited before creating ${file}`));
+      if (Date.now() >= deadline) return reject(new Error(`Timed out waiting for ${file}`));
+      setTimeout(check, 10);
+    };
+    check();
+  });
 }
 
 test('read-only status does not create state and mutation initializes .scribe', () => {
@@ -58,6 +85,54 @@ test('valid legacy state migrates once and preserves source bytes', () => {
     runOperation('scan', { root });
     assert.equal(JSON.parse(fs.readFileSync(path.join(root, '.scribe/migration-receipt.json'), 'utf8')).migrationId, migrationId);
   } finally { fs.rmSync(root, { recursive: true, force: true }); }
+});
+
+test('migration blocks canonical writers until the legacy writer releases its lock', async t => {
+  const root = fixture();
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  write(root, '.documenter/config.json', config());
+  const ready = path.join(root, 'migration-ready');
+  const release = path.join(root, 'migration-release');
+  const engine = JSON.stringify(new URL('../lib/engine.mjs', import.meta.url).href);
+  const migrator = spawnNode(`
+    import fs from 'node:fs';
+    import { runOperation } from ${engine};
+    const rename = fs.renameSync;
+    fs.renameSync = (from, to) => {
+      const result = rename(from, to);
+      if (String(from).endsWith('.scribe.migration') && String(to).endsWith('.scribe')) {
+        fs.writeFileSync(process.env.READY, '1');
+        while (!fs.existsSync(process.env.RELEASE)) Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 20);
+      }
+      return result;
+    };
+    runOperation('scan', { root: process.env.ROOT });
+  `, { ROOT: root, READY: ready, RELEASE: release });
+  try {
+    await waitForFile(ready, migrator);
+    const contender = spawnNode(`
+      import { runOperation } from ${engine};
+      try {
+        const result = runOperation('scan', { root: process.env.ROOT });
+        process.stdout.write(JSON.stringify({ ok: result.ok }));
+      } catch (error) {
+        process.stdout.write(JSON.stringify({ error: error.message }));
+      }
+    `, { ROOT: root });
+    const result = await childResult(contender);
+    assert.equal(result.code, 0, result.stderr);
+    const blocked = JSON.parse(result.stdout);
+    assert.equal(typeof blocked.error, 'string', result.stdout);
+    assert.match(blocked.error, /State write lock exists at \.documenter\/write\.lock/);
+    assert.equal(fs.existsSync(path.join(root, '.scribe/write.lock')), false);
+    assert.equal(fs.existsSync(path.join(root, '.documenter/write.lock')), true);
+  } finally {
+    fs.writeFileSync(release, '1');
+    const result = await childResult(migrator);
+    assert.equal(result.code, 0, result.stderr);
+  }
+  assert.equal(fs.existsSync(path.join(root, '.scribe/inventory.json')), true);
+  assert.equal(runOperation('scan', { root }).ok, true);
 });
 
 test('unproven dual state blocks mutation without overwriting either directory', () => {

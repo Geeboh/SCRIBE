@@ -51,6 +51,7 @@ test('v2 plan through promotion preserves exact staged bytes and generation iden
   const promoted = runOperation('promote', { root, input: { runId } });
   assert.equal(promoted.status, 'active');
   assert.equal(fs.readFileSync(path.join(root, 'docs/api/api.md'), 'utf8'), content);
+  assert.equal(fs.statSync(path.join(root, 'docs/api/api.md')).mode & 0o777, 0o666 & ~process.umask());
   assert.equal(JSON.parse(fs.readFileSync(path.join(root, `.scribe/runs/${runId}/manifest.json`), 'utf8')).status, 'active');
 });
 
@@ -64,8 +65,10 @@ test('v2 page lifecycle accepts edits then releases, renames and retires with hi
   assert.equal(accept.ok, true);
   const release = runOperation('page', { root, input: { operation: 'release', path: 'docs/documenter/guide.md', expectedSha256: sha256(accepted), reason: 'Human maintains this page.' } });
   assert.equal(release.ok, true);
+  fs.chmodSync(page, 0o640);
   const renamed = runOperation('page', { root, input: { operation: 'rename', path: 'docs/documenter/guide.md', newPath: 'docs/documenter/operator-guide.md', expectedSha256: sha256(accepted) } });
   assert.equal(renamed.ok, true);
+  assert.equal(fs.statSync(path.join(root, 'docs/documenter/operator-guide.md')).mode & 0o777, 0o640);
   const retired = runOperation('page', { root, input: { operation: 'retire', path: 'docs/documenter/operator-guide.md', expectedSha256: sha256(accepted), reason: 'Replaced by the API guide.' } });
   assert.equal(retired.ok, true);
   assert.equal(fs.existsSync(path.join(root, 'docs/documenter/operator-guide.md')), true);
@@ -193,9 +196,11 @@ test('restore requires live hashes and rejects non-document archive paths', t =>
   assert.equal(fs.readFileSync(pagePath, 'utf8'), '# Human edit\\n');
   fs.writeFileSync(pagePath, originalContent);
   assert.throws(() => runOperation('restore', { root, input: { archiveId: archived.archiveId, restoreState: true, expectedStateHashes: staleStateHashes, expectedDocumentHashes: { 'docs/documenter/guide.md': sha256(originalContent) } } }), /State changed during restore/);
+  fs.chmodSync(pagePath, 0o640);
   const restored = runOperation('restore', { root, input: { archiveId: archived.archiveId, restoreState: true, expectedStateHashes, expectedDocumentHashes: { 'docs/documenter/guide.md': sha256(originalContent) } } });
   assert.equal(restored.ok, true);
   assert.equal(restored.status, 'restored');
+  assert.equal(fs.statSync(pagePath).mode & 0o777, 0o640);
   assert.ok(restored.runId);
   assert.ok(restored.restoredState.length > 0);
   const manifestPath = path.join(root, `.scribe/archives/${archived.archiveId}/manifest.json`);

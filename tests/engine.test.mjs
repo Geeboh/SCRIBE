@@ -168,6 +168,19 @@ test('owned replacement creates a recoverable backup and guards concurrent chang
   assert.match(stale.reason, /changed after/);
 });
 
+test('published pages use readable modes and preserve existing permissions', t => {
+  const root = fixture(t);
+  const target = path.join(root, 'docs/documenter/api.md');
+  const first = op(root, 'publish', { path: 'docs/documenter/api.md', content: page, expectedSha256: null });
+  assert.equal(first.ok, true);
+  assert.equal(fs.statSync(target).mode & 0o777, 0o666 & ~process.umask());
+  fs.chmodSync(target, 0o640);
+  const replaced = op(root, 'publish', { path: 'docs/documenter/api.md', content: '# Updated API\n', expectedSha256: first.sha256 });
+  assert.equal(replaced.ok, true);
+  assert.equal(fs.statSync(target).mode & 0o777, 0o640);
+  assert.equal(fs.statSync(path.join(root, '.scribe/ownership.json')).mode & 0o777, 0o600);
+});
+
 test('a manual edit during replacement preparation is preserved', { skip: process.platform !== 'linux' }, t => {
   const root = fixture(t);
   op(root, 'publish', { path: 'docs/documenter/api.md', content: page, expectedSha256: null });
